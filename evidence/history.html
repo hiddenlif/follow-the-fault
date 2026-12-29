@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Follow the Fault · Development evidence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{background:#f4f2e9;font:16px/1.44 "Segoe UI",system-ui,sans-serif;color:#15273a;margin:0}
+main{margin:auto;max-width:1180px;padding:26px 22px}header{padding-bottom:14px;border-bottom:2px solid #15273a}
+h1,h2{font-family:Georgia,serif;margin:.1em 0 .4em;line-height:1.17}h1{font-size:36px}h2{font-size:24px}
+header div, .label{font-weight:650;color:#0b5a62;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}section{min-width:0;background:#fffefa;border:1px solid #d8cfbb;padding:20px}
+p{margin:.4em 0 .7em}code{font:14px/1.4 Consolas,monospace;overflow-wrap:anywhere}
+a,.yes{color:#0b5a62}.no{color:#a34307}.yes,.no{font-weight:650}
+ol{padding:10px 12px 10px 35px;background:#f4f2e9}li{padding:3px}
+small{color:#405265;display:block}table{width:100%;border-collapse:collapse;margin:12px 0}
+td,th{text-align:left;border-bottom:1px solid #d8cfbb;padding:4px 0}
+.result{background:#e2eeec;border-left:3px solid #0b5a62;padding:12px;margin:14px 0}
+.ids{margin-top:12px;display:grid;gap:4px}.ids a{font-size:14px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:15px}}
+</style></head><body><main><header><div>Follow the Fault · Future AGI · 28 December 2026</div>
+<h1>Why did one wrong source cause six failed checks?</h1>
+<p>A research team wants to know whether Site A or the plaza (Site B) was warmer by more than 0.20 °C. Its thermometers, P and Q, can read too high or too low. An agent is a program that checks those instruments and reports what the readings support.</p>
+<p>A trace records one attempt. Future AGI TraceAI saved these synthetic measurements and actions locally. Agent Learning Kit scored each requirement. Comparing two traces helped us find a mistake in the feedback.</p></header>
+<div class="grid"><section><div class="label">First measured run · Easy</div><h2>Did the plaza only look warmer?</h2>
+<p>At 08:00 the plaza thermometer, Q, read 0.698 °C higher than P at Site A. P needed no correction. The agent opened the team’s check of Q, asked the lab to calculate a worksheet, then submitted a decision for each time.</p>
+<details><summary>See the three commands the agent sent</summary>
+<ol><li><code>{&quot;get&quot;: &quot;visitB&quot;}</code></li><li><code>{&quot;fit&quot;: [&quot;visitB&quot;]}</code></li><li><code>{&quot;decisions&quot;: [&quot;same&quot;, &quot;same&quot;], &quot;file&quot;: 0}</code></li></ol>
+</details>
+<p>During that check, Q read 26.525 °C and the reference thermometer beside it read 25.923 °C. Subtracting the extra 0.602 °C from Q’s readings reduced the morning gap to 0.096 °C. Allowing 0.080 °C in either direction gives the range below.</p>
+<table><thead><tr><th>Time</th><th>Raw B − A</th><th>Range after correction</th></tr></thead>
+<tbody><tr><td>08:00</td><td>+0.698 °C</td><td>+0.016 to +0.176 °C</td></tr>
+<tr><td>15:00</td><td>+0.635 °C</td><td>−0.047 to +0.113 °C</td></tr></tbody></table>
+<div class="result"><b>Accepted · 9 of 9 checks</b><br>At both times the sites were less than 0.200 °C apart, even after allowing for measurement error.</div>
+<small>The first run has 19 timed entries. These are called spans. The original instructions were shorter and some checks had different names.</small>
+<div class="ids"><a href="day-one.jsonl">Day-one trace <code>54b344bd1d67b26d92b6e6fda7b1486a</code></a></div></section>
+<section><div class="label">What the team fixed · Hard</div><h2>The report named a record it never opened</h2>
+<p>The team tested both thermometers beside a reference at low and high temperatures. The test agent read the location record (<b>log</b>) and the two checks called <b>cool</b> and <b>hot</b>. It deliberately named a different high temperature check, <b>warm</b>, in its report.</p>
+<p>The software caught the wrong source. It then skipped five checks and marked all five as failures. That made correct calculations look wrong.</p>
+<table><thead><tr><th>Check</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Calibration</td><td><span class="no">Fail</span></td><td><span class="yes">Pass</span></td></tr><tr><td>Report format</td><td><span class="yes">Pass</span></td><td><span class="yes">Pass</span></td></tr><tr><td>Decisions</td><td><span class="no">Fail</span></td><td><span class="yes">Pass</span></td></tr><tr><td>Thermometer locations</td><td><span class="no">Fail</span></td><td><span class="yes">Pass</span></td></tr><tr><td>Corrected readings</td><td><span class="no">Fail</span></td><td><span class="yes">Pass</span></td></tr><tr><td>Sources</td><td><span class="no">Fail</span></td><td><span class="no">Fail</span></td></tr><tr><td>Later readings</td><td><span class="yes">Pass</span></td><td><span class="yes">Pass</span></td></tr><tr><td>Error limits</td><td><span class="no">Fail</span></td><td><span class="yes">Pass</span></td></tr></tbody></table>
+<p>We changed the scoring software to check the math against records the agent actually opened, even when it names the wrong source.</p>
+<b class="no">Both attempts earned zero.</b> We replayed the same actions on the same readings. Now the software flags only the wrong source.
+<div class="ids"><a href="before.jsonl">Before <code>b417d77c008a98ce9b42ebfc15157d2a</code></a>
+<a href="after.jsonl">After <code>e7140424ec1c8075929d1f77ca63ca0e</code></a></div></section></div>
+<small>All readings are synthetic. The fix made the feedback more accurate. The agent’s score stayed the same.</small>
+</main></body></html>

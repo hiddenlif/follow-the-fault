@@ -1,0 +1,452 @@
+{
+  "cases": 216,
+  "sha256": "bf96b03bc265a378318a237d619ed9e56b41dfcae2e769918707e248d054518b",
+  "scored": 576,
+  "replays": 576,
+  "spans": 27052,
+  "accepted": {
+    "archive": {
+      "easy": {
+        "jobs": 24,
+        "full": 24,
+        "first": 16
+      },
+      "medium": {
+        "jobs": 24,
+        "full": 24,
+        "first": 18
+      },
+      "hard": {
+        "jobs": 24,
+        "full": 24,
+        "first": 18
+      }
+    },
+    "unresolved": {
+      "easy": {
+        "jobs": 24,
+        "full": 24,
+        "point": 8,
+        "uniform": 24
+      },
+      "medium": {
+        "jobs": 24,
+        "full": 24,
+        "point": 8,
+        "uniform": 24
+      },
+      "hard": {
+        "jobs": 24,
+        "full": 24,
+        "point": 8,
+        "uniform": 24
+      }
+    },
+    "clear": {
+      "easy": {
+        "jobs": 24,
+        "full": 24,
+        "point": 24,
+        "uniform": 0
+      },
+      "medium": {
+        "jobs": 24,
+        "full": 24,
+        "point": 24,
+        "uniform": 0
+      },
+      "hard": {
+        "jobs": 24,
+        "full": 24,
+        "point": 24,
+        "uniform": 24
+      }
+    }
+  },
+  "first_choice": {
+    "easy": {
+      "one_bad_record": [
+        10,
+        18
+      ],
+      "all_usable": [
+        6,
+        6
+      ]
+    },
+    "medium": {
+      "one_bad_record": [
+        12,
+        18
+      ],
+      "all_usable": [
+        6,
+        6
+      ]
+    },
+    "hard": {
+      "one_bad_record": [
+        12,
+        18
+      ],
+      "all_usable": [
+        6,
+        6
+      ]
+    }
+  },
+  "request_only": {
+    "scored": 126,
+    "replays": 126,
+    "spans": 4542,
+    "results": {
+      "standard": [
+        0,
+        72
+      ],
+      "hold": [
+        27,
+        27
+      ],
+      "restore": [
+        0,
+        27
+      ]
+    },
+    "paired": [
+      0,
+      27
+    ],
+    "plan_sha256": "8222c041754ecf2bd8b126026ae57095c35d6a98a207e28e31a3631e97f80107"
+  },
+  "paired_controls": {
+    "scored": 162,
+    "replays": 162,
+    "spans": 5604,
+    "paired": {
+      "idle": [
+        0,
+        27
+      ],
+      "repeat": [
+        0,
+        27
+      ],
+      "miscite": [
+        0,
+        27
+      ]
+    },
+    "results": {
+      "idle": {
+        "hold": [
+          0,
+          27
+        ],
+        "restore": [
+          0,
+          27
+        ]
+      },
+      "repeat": {
+        "hold": [
+          0,
+          27
+        ],
+        "restore": [
+          0,
+          27
+        ]
+      },
+      "miscite": {
+        "hold": [
+          27,
+          27
+        ],
+        "restore": [
+          0,
+          27
+        ]
+      }
+    },
+    "by_reason": {
+      "idle": {
+        "medium/repeat_A": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "hard/repeat_high": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "hard/tighten": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "hard/recover_log": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "medium/repeat_B": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "easy/tighten": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "easy/repeat_B": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "medium/tighten": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "hard/repeat_low": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        }
+      },
+      "repeat": {
+        "medium/repeat_A": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "hard/repeat_high": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "hard/tighten": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "hard/recover_log": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "medium/repeat_B": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "easy/tighten": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "easy/repeat_B": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "medium/tighten": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "hard/repeat_low": {
+          "hold": [
+            0,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        }
+      },
+      "miscite": {
+        "medium/repeat_A": {
+          "hold": [
+            3,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "hard/repeat_high": {
+          "hold": [
+            3,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "hard/tighten": {
+          "hold": [
+            3,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "hard/recover_log": {
+          "hold": [
+            3,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "medium/repeat_B": {
+          "hold": [
+            3,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "easy/tighten": {
+          "hold": [
+            3,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "easy/repeat_B": {
+          "hold": [
+            3,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "medium/tighten": {
+          "hold": [
+            3,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        },
+        "hard/repeat_low": {
+          "hold": [
+            3,
+            3
+          ],
+          "restore": [
+            0,
+            3
+          ]
+        }
+      }
+    },
+    "plan_sha256": "3b601183c0489f47d7b72b41af0ffe36a57e4f883bdac4892b702af01c1d43be"
+  }
+}

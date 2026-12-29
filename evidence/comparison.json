@@ -1,0 +1,43 @@
+{
+  "easy": {
+    "displays": {
+      "matched_times": 18,
+      "times": 36,
+      "matched_cases": 10,
+      "cases": 24,
+      "ties": 0
+    }
+  },
+  "medium": {
+    "displays": {
+      "matched_times": 35,
+      "times": 60,
+      "matched_cases": 9,
+      "cases": 24,
+      "ties": 0
+    }
+  },
+  "hard": {
+    "displays": {
+      "matched_times": 36,
+      "times": 64,
+      "matched_cases": 5,
+      "cases": 24,
+      "ties": 0
+    },
+    "low_only": {
+      "matched_times": 25,
+      "times": 64,
+      "matched_cases": 2,
+      "cases": 24,
+      "ties": 0
+    },
+    "fixed_sites": {
+      "matched_times": 44,
+      "times": 64,
+      "matched_cases": 7,
+      "cases": 24,
+      "ties": 0
+    }
+  }
+}

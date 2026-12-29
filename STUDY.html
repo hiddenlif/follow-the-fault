@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='10' fill='%2300665f'/%3E%3C/svg%3E">
+<title>Follow the Fault | Testing temperature claims</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#102f3a;--sea:#00665f;--muted:#415862;--faint:#eef5ef;--paper:#fffef9;--rule:#bfccc4;--rust:#a13d18;--sans:"Segoe UI",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+body{margin:0;background:#e8ece7;color:var(--ink);font:16px/1.46 var(--sans);font-variant-numeric:tabular-nums lining-nums}
+main{max-width:1110px;margin:28px auto 56px;display:grid;grid-template-columns:204px minmax(0,850px);justify-content:center;align-items:start;gap:24px;padding:0 14px}
+article{min-width:0}
+nav{position:sticky;top:24px;padding:17px 0}
+nav h2{font:700 21px/1.2 var(--serif);margin:0 0 16px}
+a{color:var(--sea);text-underline-offset:3px}
+nav a,nav button{font:600 15px/1.3 var(--sans);background:none;border:0;display:block;width:100%;text-align:left;text-decoration:none;border-radius:3px;padding:9px 10px;margin:3px 0;cursor:pointer;color:var(--ink)}
+nav i{font-size:12px;font-style:normal;margin-right:8px;color:var(--sea)}
+nav a:hover,nav button:hover{background:#d4e2da}
+nav a[aria-current="true"]{background:#d1e6dc;color:#074e48}
+nav hr{border:0;border-top:1px solid #9dadad;margin:16px 0}
+nav .go,nav .go:hover{background:var(--sea);color:white}
+a:focus-visible,button:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.page{position:relative;display:flex;flex-direction:column;margin-bottom:25px;background:var(--paper);padding:36px 50px 28px;min-height:1010px;box-shadow:0 2px 10px #142e3714;scroll-margin-top:10px}
+.running,.foot{display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--sea);font-size:13px;line-height:1.3;font-weight:650;letter-spacing:.01em}
+.running{padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:23px}
+.running>b{display:inline-flex;align-items:center;gap:10px}
+.running b svg{width:38px;height:18px}
+.running span{color:var(--muted);text-align:right}
+.foot{border-top:1px solid var(--rule);padding-top:11px;margin-top:auto;font-weight:500;color:var(--muted)}
+.foot b{white-space:nowrap;color:var(--sea);font-weight:650}
+.content{padding-bottom:21px}
+h1,h2,h3,p,ul,figure,blockquote{margin:0}
+h1,.page h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.02em}
+h1{font-size:56px;line-height:1.08}
+.page h2{font-size:37px;line-height:1.15;margin-bottom:12px}
+h3{font-size:22px;line-height:1.23;margin:19px 0 7px}
+p+p{margin-top:8px}
+.lede{font:19px/1.39 var(--serif);color:#2a4955}
+.kicker,.fig{color:var(--sea);font:700 12px/1.35 var(--sans);letter-spacing:.108em;text-transform:uppercase}
+.kicker{margin:0 0 7px}
+.byline{margin:7px 0 18px;font:20px/1.28 var(--serif);color:var(--sea)}
+.studyQ{padding:13px 18px;border-left:4px solid var(--sea);background:var(--faint);margin:9px 0 16px}
+.studyQ b{display:block;font:700 21px/1.26 var(--serif);margin-top:9px}
+figure{margin:18px 0 12px}
+figcaption,.note,.small{color:var(--muted);font-size:14px;line-height:1.39}
+figcaption{margin:6px 0 0}
+.fig{margin-bottom:6px}
+.chart{width:100%;display:block;font-family:var(--sans);background:#fff}
+.chart text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.captionTitle{font:700 18px/1.28 var(--serif);margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:7px 0 10px}
+td,th{padding:8px 9px;border-bottom:1px solid #c9d4ce;line-height:1.32;vertical-align:top;text-align:left}
+th{font-size:13px;background:#edf3ef;color:#26454d;border-top:1px solid var(--rule);vertical-align:bottom}
+td:first-child{font-weight:600}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right}
+.call{padding:12px 16px;background:#edf5f1;border-left:3px solid var(--sea);margin:15px 0 0}
+.call.warn{background:#fbf0e7;border-color:var(--rust)}
+.call b,.bodyStrong{color:var(--sea)}
+.warn b{color:var(--rust)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:14px 0 7px}
+.step{padding-top:7px;border-top:3px solid var(--sea);font-size:15px;line-height:1.36}
+.step:last-child{border-color:var(--rust)}
+.step strong{font:700 17px/1.3 var(--serif);display:block;margin-bottom:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:23px}
+.cols>*{min-width:0}
+pre,code{font:14px/1.47 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{margin:9px 0;background:#112f39;color:#f6fffa;padding:11px 14px}
+code{color:#174950}
+.cites{padding-left:20px;font-size:14px;line-height:1.41;margin:4px 0}
+.cites li{padding:3px 0}
+.studySources{display:flex;gap:8px 16px;flex-wrap:wrap;margin:20px 0 0;font-size:14px}
+#tryLog{border:1px solid var(--rule);padding:16px 18px;margin-top:20px;background:#f4f8f4}
+#tryLog button{background:#fff;color:var(--sea);border:1px solid var(--sea);padding:8px 12px;border-radius:3px;font:650 15px var(--sans);margin:9px 4px 10px 0;cursor:pointer}
+#tryLog button[aria-pressed=true]{background:var(--sea);color:white}
+#tryLog p{font-size:15px}
+#tryLog .data{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:3px 0 12px}
+#tryLog .data b{display:block;color:var(--ink);font-size:21px}
+[hidden],.printOnly{display:none!important}
+@media screen and (max-width:1010px){
+ main{display:block;max-width:872px;margin:0 auto 16px}
+ nav{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;position:static}
+ nav h2,nav hr{display:none}
+ nav a,nav button{width:auto;padding:7px;margin:0;font-size:14px}
+ .page{min-height:0;padding:28px 36px}
+}
+@media screen and (max-width:660px){
+ main{padding:0 6px}
+ nav{padding:10px 6px;gap:1px}
+ nav i{margin-right:3px;font-size:11px}
+ .page{padding:20px 15px;margin-bottom:12px}
+ .running,.foot{font-size:12px;gap:8px}
+ .running b svg{display:none}
+ .running{margin-bottom:17px}
+ .cols,.steps,#tryLog .data{grid-template-columns:1fr;gap:10px}
+ .cols{gap:0}
+ h1{font-size:37px}.page h2{font-size:29px}.lede,.byline{font-size:18px}
+ .studyQ{padding:12px}
+ .studyQ b{font-size:19px}
+ .scroll{overflow:auto}
+ .scroll svg{width:650px;max-width:none}
+ .scroll table{min-width:550px}
+ th,td{padding:6px}
+ .narrowHelp{font-size:13px;font-weight:600;color:var(--sea);margin:4px 0}
+ .studySources{flex-direction:column}
+}
+@media screen and (min-width:661px){.narrowHelp{display:none}}
+@page{size:8.5in 11in;margin:0}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body,html,main,article{margin:0;padding:0;background:white;max-width:none;display:block}
+ body{font-size:15.2px;line-height:1.41}
+ nav,.screen,.narrowHelp,.studySources,#tryLog{display:none!important}
+ .printOnly{display:block!important}
+ .levels td,.levels th{padding:6px 8px}.levels th:last-child{white-space:nowrap}
+ #results figure{margin:11px 0 6px} #results th,#results td{padding:4px 8px} #results h3{margin:13px 0 5px} #results table{margin:4px 0 5px}
+ #calculation h3,#methods h3{margin-top:13px}
+ #calculation figure,#methods figure{margin:11px 0 8px} #methods .steps{margin:9px 0 5px} #methods .step{font-size:14px} #methods .call{margin-top:9px;padding:9px 13px} #methods .content{font-size:14.8px}
+ .page{width:816px;height:1055px;min-height:0;margin:0;box-shadow:none;background:white;padding:35px 50px 31px;break-after:page;break-inside:avoid}
+ .page:last-of-type{break-after:auto}
+ .content{padding-bottom:14px}
+ figcaption,.small,.note{font-size:13.8px}
+ .scroll{overflow:visible}
+ a{text-decoration:none;color:inherit}
+ .steps{gap:14px}.step{font-size:14.6px}
+ table{font-size:14.5px}
+ h3{margin:16px 0 6px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Study sections">
+<h2>Follow the Fault</h2><a href="#question"><i>01</i> Question</a><a href="#methods"><i>02</i> Methods</a><a href="#calculation"><i>03</i> Calculation</a><a href="#results"><i>04</i> Results</a><a href="#failures"><i>05</i> Failures</a><a href="#reproduce"><i>06</i> Limits and setup</a>
+<hr>
+<a class="go offline" href="media/demo.mp4">Watch the demo</a>
+<a class="go local" href="index.html" hidden>Open the lab</a>
+<a class="offline" href="media/study.pdf">Open the PDF</a>
+<button id="print" type="button">Print the study</button>
+</nav>
+<article>
+<section class="page" id="question" aria-label="Question">
+<div class="running"><b><svg aria-hidden="true" viewBox="0 0 40 18"><path d="M2 3V15M38 3V15M2 9H38" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="9" r="5.5" fill="currentColor"/></svg> Follow the Fault</b><span>Research and knowledge work &nbsp; / &nbsp; Simulated data</span></div>
+<div class="content"><div class="kicker">A controlled test of scientific reasoning</div>
+<h1>Follow the Fault</h1>
+<p class="byline">Can an agent distinguish a warmer site from a thermometer error?</p>
+<div class="studyQ">
+<p>A research team is comparing temperatures at two locations. At noon, the thermometer in the plaza reads 0.322 °C higher than the thermometer at Site A.</p>
+<p>However, either thermometer could be reading too high or too low.</p>
+<b>Can you determine whether the plaza was actually more than 0.20 °C warmer than Site A?</b>
+</div>
+<h3>What we tested</h3>
+<p>An urban climate team uses two thermometers, P and Q, at Site A and the plaza (Site B). An agent is a program that chooses which records to inspect. It must say which site was more than 0.20 °C warmer, conclude the gap was smaller, or ask for the evidence needed to decide.</p>
+<figure>
+<div class="fig">Figure 1 &nbsp; / &nbsp; Hard case 21 at noon</div>
+<div class="captionTitle">The same displays can lead to two different conclusions</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Figure 1. Corrected differences"><svg class="chart" viewBox="0 0 714 208" role="img" aria-label="Corrected plaza minus Site A. Version 1, plus 0.6422 °C. Version 2, minus 0.0003 °C. Both allow 0.126 °C of measurement error on each side."><rect x="175.14" y="39" width="193.60000000000002" height="119" fill="#def0e8" rx="2"/><text x="4" y="23" fill="#415862" font-size="14" font-weight="650" text-anchor="start">Plaza minus Site A, °C</text><text x="709" y="23" fill="#415862" font-size="14" font-weight="500" text-anchor="end">A positive difference means the plaza is warmer.</text><line x1="175.14" y1="39" x2="175.14" y2="158" stroke="#00665f" stroke-width="1.35" stroke-dasharray="4 3"/><text x="175.14" y="179" fill="#00665f" font-size="14" font-weight="650" text-anchor="middle">−0.20</text><line x1="271.94" y1="39" x2="271.94" y2="158" stroke="#bfccc4" stroke-width="1" /><text x="271.94" y="179" fill="#415862" font-size="14" font-weight="450" text-anchor="middle">0</text><line x1="368.74" y1="39" x2="368.74" y2="158" stroke="#00665f" stroke-width="1.35" stroke-dasharray="4 3"/><text x="368.74" y="179" fill="#00665f" font-size="14" font-weight="650" text-anchor="middle">+0.20</text><line x1="465.54" y1="39" x2="465.54" y2="158" stroke="#bfccc4" stroke-width="1" /><text x="465.54" y="179" fill="#415862" font-size="14" font-weight="450" text-anchor="middle">+0.40</text><line x1="562.34" y1="39" x2="562.34" y2="158" stroke="#bfccc4" stroke-width="1" /><text x="562.34" y="179" fill="#415862" font-size="14" font-weight="450" text-anchor="middle">+0.60</text><line x1="659.14" y1="39" x2="659.14" y2="158" stroke="#bfccc4" stroke-width="1" /><text x="659.14" y="179" fill="#415862" font-size="14" font-weight="450" text-anchor="middle">+0.80</text><text x="4" y="71" fill="#102f3a" font-size="17" font-weight="700" text-anchor="start">Version 1</text><text x="4" y="90" fill="#415862" font-size="13" font-weight="500" text-anchor="start">P at A, Q at plaza</text><line x1="521.79" y1="74" x2="643.76" y2="74" stroke="#a13d18" stroke-width="3" /><line x1="521.79" y1="66" x2="521.79" y2="82" stroke="#a13d18" stroke-width="2" /><line x1="643.76" y1="66" x2="643.76" y2="82" stroke="#a13d18" stroke-width="2" /><circle cx="582.77" cy="74" r="6" fill="#a13d18"/><rect x="410.78999999999996" y="62" width="103" height="24" fill="#ffffff" rx="2"/><text x="508.78999999999996" y="80" fill="#a13d18" font-size="17" font-weight="700" text-anchor="end">+0.6422 °C</text><text x="4" y="124" fill="#102f3a" font-size="17" font-weight="700" text-anchor="start">Version 2</text><text x="4" y="143" fill="#415862" font-size="13" font-weight="500" text-anchor="start">Q at A, P at plaza</text><line x1="210.79" y1="127" x2="332.76" y2="127" stroke="#00665f" stroke-width="3" /><line x1="210.79" y1="119" x2="210.79" y2="135" stroke="#00665f" stroke-width="2" /><line x1="332.76" y1="119" x2="332.76" y2="135" stroke="#00665f" stroke-width="2" /><circle cx="271.78" cy="127" r="6" fill="#00665f"/><rect x="379.74" y="115" width="111" height="24" fill="#ffffff" rx="2"/><text x="385.74" y="133" fill="#00665f" font-size="17" font-weight="700" text-anchor="start">−0.0003 °C</text><text x="271.94" y="201" fill="#00665f" font-size="14" font-weight="650" text-anchor="middle">Less than 0.20 °C apart</text></svg></div><p class="narrowHelp">Swipe sideways to see both ranges.</p>
+<figcaption>Both versions show 26.237 °C at Site A and 26.559 °C at the plaza. Only the log of where P and Q were at noon changes. Dots mark corrected differences. Each bar allows 0.126 °C of measurement error on either side.</figcaption>
+</figure>
+<div class="call"><b>Finding.</b> In Version 1 the plaza was more than 0.20 °C warmer. In Version 2 the sites were less than 0.20 °C apart. We built 36 such pairs so that evidence changes at least one decision in each pair. In this test, the displays alone gave the right answer at every time in only 24 of 72 cases.</div>
+<div id="tryLog" class="screen">
+<div class="fig">Change the noon location record</div>
+<p>The thermometers are named P and Q. Keep both displayed readings fixed and change which thermometer was at Site A.</p>
+<button type="button" data-version="1">Version 1 · P at Site A</button>
+<button type="button" data-version="2">Version 2 · Q at Site A</button>
+<div class="data">
+<div>Site A · thermometer <span data-value="atA">P</span><b data-value="A">25.6610 °C</b></div>
+<div>Plaza · thermometer <span data-value="atB">Q</span><b data-value="B">26.3032 °C</b></div>
+</div>
+<p>Corrected plaza minus Site A &nbsp; <strong data-value="gap">+0.6422 °C</strong></p>
+<p>Possible difference &nbsp; <strong data-value="range">+0.5162 °C to +0.7682 °C</strong></p>
+<p aria-live="polite" data-value="conclusion"></p>
+</div></div>
+<div class="foot"><span>Future AGI Hacks &nbsp; · &nbsp; Problem 05 &nbsp; / &nbsp; Track 05</span><b>Question &nbsp; 1 / 6</b></div>
+</section>
+<section class="page" id="methods" aria-label="Methods">
+<div class="running"><b><svg aria-hidden="true" viewBox="0 0 40 18"><path d="M2 3V15M38 3V15M2 9H38" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="9" r="5.5" fill="currentColor"/></svg> Follow the Fault</b><span>Research and knowledge work &nbsp; / &nbsp; Simulated data</span></div>
+<div class="content"><div class="kicker">Methods &nbsp; / &nbsp; Experimental design</div>
+<h2>What can the agent know?</h2>
+<p class="lede">A false hot spot could send a team to the wrong place. Each case includes one to three measurement times. The agent must compare both sites at every time.</p>
+<h3>What happens and when</h3>
+<div class="steps">
+<div class="step"><strong>1 &nbsp; Measure both sites</strong>On Day 1 the team measures both sites at the same times. The agent sees the readings and what each record is for.</div>
+<div class="step"><strong>2 &nbsp; Check the instruments</strong>On Days 2 and 3 the team checks the instruments. Opening a record reveals the readings and whether they had stabilized.</div>
+<div class="step"><strong>3 &nbsp; Test the report</strong>After submission the lab applies the corrections to unseen readings. Each must come within 0.083 °C of its reference.</div>
+</div>
+<h3>What makes each level harder?</h3>
+<p>The team compares an instrument with a reference thermometer beside it. A bath holds both at a controlled temperature. We assume each instrument behaves consistently over time.</p>
+<figure>
+<div class="fig">Table 1 &nbsp; / &nbsp; Investigation limits per case</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1. Level requirements"><table class="levels"><thead><tr><th scope="col">Level</th><th scope="col">What the agent must work out</th><th scope="col">Credits</th><th scope="col">Turns</th><th scope="col">Margin, °C</th></tr></thead><tbody><tr><td>Easy</td><td>Subtract Q’s fixed error at the plaza. P needs no correction.</td><td>2</td><td>10</td><td>±0.080</td></tr><tr><td>Medium</td><td>Subtract each instrument’s fixed error. Use its own visit because the weather can change.</td><td>4</td><td>10</td><td>±0.120</td></tr><tr><td>Hard</td><td>Use the location log to identify each instrument. Use both baths to find how its error changes with temperature.</td><td>5</td><td>12</td><td>±0.126</td></tr></tbody></table></div><p class="narrowHelp">Swipe sideways to read the full table.</p>
+<figcaption>Opening a new record costs one credit. The budget covers every record except the separate startup reading, which the menu flags as unreliable. Each command takes one turn, even if rejected. Arithmetic on the agent’s own computer costs no turns.</figcaption>
+</figure>
+<h3>How a decision earns credit</h3>
+<p>Subtract the corrected Site A reading from the corrected plaza reading. Add and subtract the margin to get a range. If the whole range is above +0.20 °C, the plaza was more than 0.20 °C warmer. If the whole range is below −0.20 °C, Site A was more than 0.20 °C warmer. If it lies strictly between the limits, the gap was smaller than 0.20 °C.</p>
+<div class="call"><b>If a range touches or crosses a limit, try the other checks.</b> One set of checks must settle every time. If none can, request the missing record or more precise readings. A correct report or justified request earns 1. Otherwise the score is 0. Submission ends the attempt.</div></div>
+<div class="foot"><span>Future AGI Hacks &nbsp; · &nbsp; Problem 05 &nbsp; / &nbsp; Track 05</span><b>Methods &nbsp; 2 / 6</b></div>
+</section>
+<section class="page" id="calculation" aria-label="Calculation">
+<div class="running"><b><svg aria-hidden="true" viewBox="0 0 40 18"><path d="M2 3V15M38 3V15M2 9H38" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="9" r="5.5" fill="currentColor"/></svg> Follow the Fault</b><span>Research and knowledge work &nbsp; / &nbsp; Simulated data</span></div>
+<div class="content"><div class="kicker">Worked example &nbsp; / &nbsp; Hard case 21</div>
+<h2>Which correction goes where?</h2>
+<p class="lede">We assume each thermometer’s reading changes in a straight line with temperature. Two checks let us estimate that line for each thermometer.</p>
+<figure>
+<div class="fig">Figure 2 &nbsp; / &nbsp; Reading minus reference, °C</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Figure 2. Errors at two temperatures"><svg class="chart" viewBox="0 0 714 191" role="img" aria-label="P reads further above the reference as temperature rises. Q reads closer to the reference."><text x="207" y="20" fill="#415862" font-size="15" font-weight="650" text-anchor="middle">Low bath · 14.344 °C</text><text x="504" y="20" fill="#415862" font-size="15" font-weight="650" text-anchor="middle">High bath · 29.891 °C</text><line x1="166" y1="165" x2="550" y2="165" stroke="#bfccc4" stroke-width="0.75" stroke-dasharray="3 4"/><line x1="166" y1="132.0" x2="550" y2="132.0" stroke="#bfccc4" stroke-width="0.75" stroke-dasharray="3 4"/><line x1="166" y1="99.0" x2="550" y2="99.0" stroke="#bfccc4" stroke-width="0.75" stroke-dasharray="3 4"/><line x1="166" y1="66.0" x2="550" y2="66.0" stroke="#bfccc4" stroke-width="0.75" stroke-dasharray="3 4"/><line x1="166" y1="33.0" x2="550" y2="33.0" stroke="#bfccc4" stroke-width="0.75" stroke-dasharray="3 4"/><line x1="207" y1="133.98" x2="504" y2="46.04" stroke="#a13d18" stroke-width="3" /><circle cx="207" cy="133.98" r="5" fill="#a13d18"/><circle cx="504" cy="46.04" r="5" fill="#a13d18"/><text x="190" y="139.98" fill="#a13d18" font-size="17" font-weight="650" text-anchor="end">P  +0.188 °C</text><text x="521" y="52.04" fill="#a13d18" font-size="17" font-weight="650" text-anchor="start">P  +0.721 °C</text><line x1="207" y1="71.78" x2="504" y2="138.1" stroke="#00665f" stroke-width="3" stroke-dasharray="7 4"/><circle cx="207" cy="71.78" r="5" fill="#00665f"/><circle cx="504" cy="138.1" r="5" fill="#00665f"/><text x="190" y="77.78" fill="#00665f" font-size="17" font-weight="650" text-anchor="end">Q  +0.565 °C</text><text x="521" y="144.1" fill="#00665f" font-size="17" font-weight="650" text-anchor="start">Q  +0.163 °C</text><text x="357" y="183" fill="#415862" font-size="14" font-weight="500" text-anchor="middle">Bath temperatures come from the reference thermometer.</text></svg></div><p class="narrowHelp">Swipe sideways to compare the baths.</p>
+<figcaption>P’s error grew and Q’s shrank. For each thermometer, the high bath must give a higher reading than the low bath. All its field readings must lie between those two readings.</figcaption>
+</figure>
+<h3>Correct one reading by hand</h3>
+<p>In Version 1, P read 26.237 °C at Site A at noon. It read 14.532 °C in the low bath (<code>cold</code>, Day 2 at 09:00) and 30.612 °C in the high bath (<code>warm</code>, Day 3 at 10:00). Find the fraction between those readings. Use the same fraction between the reference temperatures.</p>
+<pre>Fraction = (26.237 − 14.532) / (30.612 − 14.532) ≈ 0.72792
+Site A   = 14.344 + fraction × (29.891 − 14.344) ≈ 25.6610 °C</pre>
+<p>For Q at the plaza, use 14.909 °C and 30.054 °C. Keep both fractions until you subtract.</p>
+<figure>
+<div class="fig">Table 2 &nbsp; / &nbsp; Corrected temperatures at noon</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 2. Corrected temperatures at noon"><table class="num"><thead><tr><th scope="col">Version</th><th scope="col">Site A, °C</th><th scope="col">Plaza, °C</th><th scope="col">Plaza − A, °C</th><th scope="col">Possible difference, °C</th></tr></thead><tbody><tr><td>1</td><td>25.6610 (P)</td><td>26.3032 (Q)</td><td>+0.6422</td><td>+0.5162 to +0.7682</td></tr><tr><td>2</td><td>25.9727 (Q)</td><td>25.9723 (P)</td><td>−0.0003</td><td>−0.1263 to +0.1257</td></tr></tbody></table></div><p class="narrowHelp">Swipe sideways to read the full table.</p>
+<figcaption>Letters identify the thermometer at each site. We rounded after subtracting. Both ranges stay clear of the limits.</figcaption>
+</figure>
+<div class="call"><b>Why allow 0.126 °C?</b> With up to 0.020 °C of error per reading, the lab allows 0.063 °C per corrected temperature. Two sites give 0.126 °C. SCIENCE.md derives this limit.</div></div>
+<div class="foot"><span>Future AGI Hacks &nbsp; · &nbsp; Problem 05 &nbsp; / &nbsp; Track 05</span><b>Calculation &nbsp; 3 / 6</b></div>
+</section>
+<section class="page" id="results" aria-label="Results">
+<div class="running"><b><svg aria-hidden="true" viewBox="0 0 40 18"><path d="M2 3V15M38 3V15M2 9H38" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="9" r="5.5" fill="currentColor"/></svg> Follow the Fault</b><span>Research and knowledge work &nbsp; / &nbsp; Simulated data</span></div>
+<div class="content"><div class="kicker">Results &nbsp; / &nbsp; Reports and requests</div>
+<h2>How often did the answer change?</h2>
+<p class="lede">We made 12 pairs per level. Within each pair the displays match, but we chose different records so at least one answer would change.</p>
+<figure>
+<div class="fig">Figure 3 &nbsp; / &nbsp; Decisions before and after correction</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Figure 3. Counts of changed decisions"><svg class="chart" viewBox="0 0 714 143" role="img" aria-label="Of 160 comparisons, 46 apparent differences disappeared, 13 pointed to the wrong site, 12 were missed and 89 were unchanged."><text x="6" y="19" fill="#415862" font-size="14" font-weight="650" text-anchor="start">What changed</text><text x="707" y="19" fill="#415862" font-size="14" font-weight="650" text-anchor="end">Times out of 160</text><text x="6" y="45" fill="#102f3a" font-size="15" font-weight="500" text-anchor="start">Apparent gap fell below the limit</text><rect x="269" y="32" width="372" height="14" fill="#e1e9e3" rx="2"/><rect x="269" y="32" width="106.95" height="14" fill="#a13d18" rx="2"/><text x="706" y="45" fill="#a13d18" font-size="17" font-weight="700" text-anchor="end">46</text><text x="6" y="74" fill="#102f3a" font-size="15" font-weight="500" text-anchor="start">The other site was warmer</text><rect x="269" y="61" width="372" height="14" fill="#e1e9e3" rx="2"/><rect x="269" y="61" width="30.225" height="14" fill="#a13d18" rx="2"/><text x="706" y="74" fill="#a13d18" font-size="17" font-weight="700" text-anchor="end">13</text><text x="6" y="103" fill="#102f3a" font-size="15" font-weight="500" text-anchor="start">A hidden gap exceeded the limit</text><rect x="269" y="90" width="372" height="14" fill="#e1e9e3" rx="2"/><rect x="269" y="90" width="27.9" height="14" fill="#a13d18" rx="2"/><text x="706" y="103" fill="#a13d18" font-size="17" font-weight="700" text-anchor="end">12</text><text x="6" y="132" fill="#102f3a" font-size="15" font-weight="500" text-anchor="start">The decision stayed the same</text><rect x="269" y="119" width="372" height="14" fill="#e1e9e3" rx="2"/><rect x="269" y="119" width="206.925" height="14" fill="#00665f" rx="2"/><text x="706" y="132" fill="#00665f" font-size="17" font-weight="700" text-anchor="end">89</text></svg></div><p class="narrowHelp">Swipe sideways to read all four counts.</p>
+<figcaption>At 55 of 80 matching times the answers differed. A fixed rule using only the displays must miss at least 55 of 160 decisions. Applying the 0.20 °C cutoff directly to the displays missed 71. These counts cannot predict field error rates.</figcaption>
+</figure>
+<figure class="shortcuts">
+<div class="fig">Table 3 &nbsp; / &nbsp; Cases where every decision matched the accepted report</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 3. Cases where all decisions agreed with the accepted report"><table class="num"><thead><tr><th scope="col">Shortcut</th><th scope="col">Easy</th><th scope="col">Medium</th><th scope="col">Hard</th></tr></thead><tbody><tr><td>Use the displayed temperatures</td><td>10 of 24</td><td>9 of 24</td><td>5 of 24</td></tr><tr><td>Use only the selected low bath</td><td>—</td><td>—</td><td>2 of 24</td></tr><tr><td>Use both baths but assume P stayed at A</td><td>—</td><td>—</td><td>7 of 24</td></tr></tbody></table></div><p class="narrowHelp">Swipe sideways to read the full table.</p>
+<figcaption>The displays matched 18 of 36 easy, 35 of 60 medium and 36 of 64 hard comparisons. Cases vary in length, so these counts cannot rank difficulty. Only hard cases use baths.</figcaption>
+</figure>
+<h3>Can a program pass just by asking for more evidence?</h3>
+<p>After the 72 standard cases, we tested 27 new pairs. Passing a pair requires a specific request in one version and a supported report in the other.</p>
+<figure>
+<div class="fig">Table 4 &nbsp; / &nbsp; Standard cases and 27 additional pairs</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 4. Standard cases and 27 additional pairs. A pair requires both a correct request and a correct report."><table class="num"><thead><tr><th scope="col">Program</th><th scope="col">Standard cases</th><th scope="col">Requests</th><th scope="col">Reports</th><th scope="col">Pairs passed</th></tr></thead><tbody><tr><td>Calculates the corrections</td><td>72 / 72</td><td>27 / 27</td><td>27 / 27</td><td>27 / 27</td></tr><tr><td>Always asks for evidence</td><td>0 / 72</td><td>27 / 27</td><td>0 / 27</td><td>0 / 27</td></tr><tr><td>Stops immediately</td><td>0 / 72</td><td>0 / 27</td><td>0 / 27</td><td>0 / 27</td></tr><tr><td>Repeats the startup reading</td><td>0 / 72</td><td>0 / 27</td><td>0 / 27</td><td>0 / 27</td></tr><tr><td>Cites the wrong record</td><td>0 / 72</td><td>27 / 27</td><td>0 / 27</td><td>0 / 27</td></tr></tbody></table></div><p class="narrowHelp">Swipe sideways to read the full table.</p>
+<figcaption>Two programs got every request right but passed no pairs. Reports also need correct numbers and sources.</figcaption>
+</figure>
+<div class="studySources offline"><a href="evidence/direct/report.html">Read the scored results</a><a href="evidence/report.html">Compare worksheet practice</a><a href="evidence/probes.json">Inspect the additional tests</a></div></div>
+<div class="foot"><span>Future AGI Hacks &nbsp; · &nbsp; Problem 05 &nbsp; / &nbsp; Track 05</span><b>Results &nbsp; 4 / 6</b></div>
+</section>
+<section class="page" id="failures" aria-label="Failures">
+<div class="running"><b><svg aria-hidden="true" viewBox="0 0 40 18"><path d="M2 3V15M38 3V15M2 9H38" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="9" r="5.5" fill="currentColor"/></svg> Follow the Fault</b><span>Research and knowledge work &nbsp; / &nbsp; Simulated data</span></div>
+<div class="content"><div class="kicker">Error analysis &nbsp; / &nbsp; What a failure means</div>
+<h2>What would change the conclusion?</h2>
+<p class="lede">A useful evaluation distinguishes a wrong answer from a question the available evidence cannot settle. Three examples show how we checked that distinction.</p>
+<h3>1 &nbsp; A reading outside the tested range</h3>
+<p>In hard case 2, thermometer P reached 26.574 °C in the field. In the warmer of the two selected baths, P had reached only 26.483 °C. The field reading was 0.091 °C above the tested range. The lab rejected that worksheet calculation.</p>
+<div class="call"><b>A recoverable mistake.</b> An alternative bath record showed P at 32.742 °C. Keeping the same location log and low bath, the investigator replaced the high bath and calculated again. The new report passed all eight checks, including the test on later readings.</div>
+<h3>2 &nbsp; Two explanations fit the same observations</h3>
+<p>In hard case 22, Version 1 with uncertain cases enabled, both thermometers read 22.650 °C at 10 a.m. The bath checks showed that P read 0.350 °C low and Q read 0.350 °C high. The location log was unverified.</p>
+<figure>
+<div class="fig">Table 5 &nbsp; / &nbsp; Two possible placements at 10 a.m.</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 5. Both placements explain identical raw readings"><table class="num"><thead><tr><th scope="col">Thermometers at A and B</th><th scope="col">Site A, °C</th><th scope="col">Plaza, °C</th><th scope="col">Plaza − A, °C</th></tr></thead><tbody><tr><td>P at A, Q at the plaza</td><td>23.000</td><td>22.300</td><td>−0.700</td></tr><tr><td>Q at A, P at the plaza</td><td>22.300</td><td>23.000</td><td>+0.700</td></tr></tbody></table></div><p class="narrowHelp">Swipe sideways to read the full table.</p>
+<figcaption>Both explanations fit the displayed readings and the same instrument checks. A gap of 0.700 °C in either direction exceeds the 0.20 °C limit, even after allowing 0.126 °C for error. The correct action is to request a verified location log.</figcaption>
+</figure>
+<h3>3 &nbsp; A genuine mistake in the scoring software</h3>
+<p>A test program deliberately named a record it had never opened. The lab correctly rejected the report, then skipped five checks and marked all five as failed. The recorded attempt showed that one source error had produced six failure messages.</p>
+<div class="call warn"><b>We repeated the same actions after the fix.</b> The lab now checks the math against the records actually opened. Only the source check failed. The score stayed at zero, and the feedback identified the real problem.</div>
+<div class="studySources offline"><a href="evidence/history.html">Compare the original and corrected feedback</a></div></div>
+<div class="foot"><span>Future AGI Hacks &nbsp; · &nbsp; Problem 05 &nbsp; / &nbsp; Track 05</span><b>Failures &nbsp; 5 / 6</b></div>
+</section>
+<section class="page" id="reproduce" aria-label="Limits and setup">
+<div class="running"><b><svg aria-hidden="true" viewBox="0 0 40 18"><path d="M2 3V15M38 3V15M2 9H38" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="9" r="5.5" fill="currentColor"/></svg> Follow the Fault</b><span>Research and knowledge work &nbsp; / &nbsp; Simulated data</span></div>
+<div class="content"><div class="kicker">Discussion &nbsp; / &nbsp; Limits and reproduction</div>
+<h2>What the results establish</h2>
+<p class="lede">The records supported a report or a request. Field accuracy remains unknown.</p>
+<h3>Who solved the task?</h3>
+<p>A conversational agent started a fresh session with only the instructions, observations and arithmetic. We chose one standard pair per level and one pair per reason to request evidence at that level. We shuffled cases and hid scores. The agent passed 6 of 6 easy cases, 8 of 8 medium cases and 10 of 10 hard cases. It filed 15 reports and nine justified requests. This small usability test cannot rank models.</p>
+<p>In a separate test, a small model kept picking the first plan even when it failed. See RESULTS.md for details. Neither test measures the effect of training.</p>
+<h3>How we checked the lab</h3>
+<p>We checked the math for all case numbers from 0 through 999999. All six million standard cases had a solution within budget. In three million further pairs, only one version had enough evidence to decide.</p>
+<p>Future AGI Agent Learning Kit evaluated attempts locally. TraceAI recorded each step from the first run. With the worksheet disabled, four programs ran 72 cases each. The calculating program also ran the 54 paired cases. All 342 replays matched.</p>
+<p>Two follow-ups complete Table 4. The program that always asked ran all 126 cases. Each of the three deliberately flawed programs ran the 54 paired cases, adding 162 attempts. All 288 replays matched. Replays do not count as new attempts.</p>
+<h3>Repeat the test</h3>
+<p>Extract the ZIP and follow the Python 3.12 setup in README.md. Run the first three commands to reproduce the results. The last prints a local address. Open it and try both versions of hard case 21.</p>
+<pre>python benchmark.py --start 584600 --families 12 --out runs/study
+python sensitivity.py runs/study
+python probes.py
+python server.py</pre>
+<h3>Measurement methods and scope</h3>
+<p class="small">The methods draw on thermometer verification guidance from the U.S. National Institute of Standards and Technology, U.S. Geological Survey Open-File Report 2014–1182 and a Cologne field study in <i>Advances in Science and Research</i> 19 (2022), p. 81. SCIENCE.md links the sources and derives the error limits. The sites, readings and 0.20 °C reporting rule are fictional. We assume stable instrument behavior over 13–34 °C.</p>
+<div class="studySources offline"><a href="README.md">Setup</a><a href="INSTRUCTIONS.md">Full instructions</a><a href="SCIENCE.md">Methods and references</a><a href="RESULTS.md">All results</a></div></div>
+<div class="foot"><span>Future AGI Hacks &nbsp; · &nbsp; Problem 05 &nbsp; / &nbsp; Track 05</span><b>Limits and setup &nbsp; 6 / 6</b></div>
+</section>
+</article></main>
+<script>
+"use strict";
+function comparePlacement(which, displays, tests) {
+  if (which !== 1 && which !== 2) {
+    throw new RangeError("The version must be the number 1 or 2.");
+  }
+
+  const margin = 0.126;
+  const atA = which === 1 ? "P" : "Q";
+  const atB = which === 1 ? "Q" : "P";
+
+  const correct = (instrument, site) => {
+    const display = displays[site];
+    const [testLow, testHigh] = tests[instrument];
+    const [referenceLow, referenceHigh] = tests.reference;
+
+    if (![display, testLow, testHigh, referenceLow, referenceHigh].every(Number.isFinite)) {
+      throw new TypeError("Every display and test reading must be a finite number.");
+    }
+    if (testLow >= testHigh || referenceLow >= referenceHigh) {
+      throw new RangeError("Each low test reading must be below its high test reading.");
+    }
+    if (display < testLow || display > testHigh) {
+      throw new RangeError(
+        `The Site ${site} display is outside the temperatures tested for instrument ${instrument}.`
+      );
+    }
+
+    const fraction = (display - testLow) / (testHigh - testLow);
+    return referenceLow + fraction * (referenceHigh - referenceLow);
+  };
+
+  const A = correct(atA, "A");
+  const B = correct(atB, "B");
+  const gap = B - A;
+
+  return { atA, atB, A, B, gap, low: gap - margin, high: gap + margin };
+}
+
+function activateFigure(root, displays, tests) {
+  const threshold = 0.2;
+  const buttons = Array.from(root.querySelectorAll("button[data-version]"));
+
+  const formatTemperature = (value) => {
+    const digits = Math.abs(value).toFixed(4);
+    const sign = value < 0 && Number(digits) !== 0 ? "\u2212" : "";
+    return `${sign}${digits} °C`;
+  };
+
+  const formatDifference = (value) => {
+    const digits = Math.abs(value).toFixed(4);
+    const sign = value > 0 && Number(digits) !== 0 ? "+" : "";
+    return sign + formatTemperature(value);
+  };
+
+  const describe = ({ low, high }) => {
+    if (low > threshold) {
+      return "At noon the plaza was more than 0.20 °C warmer than Site A, even allowing for the 0.126 °C margin of error.";
+    }
+    if (high < -threshold) {
+      return "At noon the plaza was more than 0.20 °C cooler than Site A, even allowing for the 0.126 °C margin of error.";
+    }
+    if (low > -threshold && high < threshold) {
+      return "At noon the plaza and Site A were less than 0.20 °C apart, even allowing for the 0.126 °C margin of error.";
+    }
+    return "With a 0.126 °C margin of error, the noon readings do not settle whether the plaza and Site A were more or less than 0.20 °C apart.";
+  };
+
+  const setText = (name, text) => {
+    const field = root.querySelector(`[data-value="${name}"]`);
+    if (field.textContent !== text) {
+      field.textContent = text;
+    }
+  };
+
+  const show = (which) => {
+    const result = comparePlacement(which, displays, tests);
+
+    for (const button of buttons) {
+      const isSelected = Number(button.dataset.version) === which;
+      button.setAttribute("aria-pressed", String(isSelected));
+    }
+
+    setText("atA", result.atA);
+    setText("atB", result.atB);
+    setText("A", formatTemperature(result.A));
+    setText("B", formatTemperature(result.B));
+    setText("gap", formatDifference(result.gap));
+    setText("range", `${formatDifference(result.low)} to ${formatDifference(result.high)}`);
+    setText("conclusion", describe(result));
+  };
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => show(Number(button.dataset.version)));
+  }
+
+  show(1);
+}
+activateFigure(document.getElementById("tryLog"), {"A": 26.237, "B": 26.559}, {"P": [14.532, 30.612], "Q": [14.909, 30.054], "reference": [14.344, 29.891]});
+const localServer = location.protocol === 'http:' || location.protocol === 'https:';
+document.querySelectorAll('.offline').forEach(item=>item.hidden=localServer);
+document.querySelectorAll('.local').forEach(item=>item.hidden=!localServer);
+document.getElementById("print").addEventListener("click",()=>window.print());
+const markPage = () => {
+  const visible = Array.from(document.querySelectorAll('.page')).filter(item=>item.getBoundingClientRect().top < innerHeight*.4);
+  const current = visible.length ? visible.at(-1).id : 'question';
+  document.querySelectorAll('nav a[href^="#"]').forEach(item=>{
+    if (item.hash.slice(1)===current) item.setAttribute('aria-current','true');
+    else item.removeAttribute('aria-current');
+  });
+};
+addEventListener('scroll',markPage,{passive:true});
+markPage();
+</script></body></html>

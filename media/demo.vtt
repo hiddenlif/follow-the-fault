@@ -1,0 +1,94 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+A research team is comparing temperatures at two locations.
+
+2
+00:00:04.000 --> 00:00:12.000
+At noon, the thermometer in the plaza reads 0.322 °C higher than the thermometer at Site A.
+
+3
+00:00:12.000 --> 00:00:17.000
+However, either thermometer could be reading too high or too low.
+
+4
+00:00:17.000 --> 00:00:24.000
+Can you determine whether the plaza was actually more than 0.20 °C warmer than Site A?
+
+5
+00:00:24.000 --> 00:00:32.000
+The team tests P and Q beside a reference thermometer at two temperatures.
+
+6
+00:00:32.000 --> 00:00:42.000
+The same fraction on the reference scale puts Site A at about 25.661 °C.
+
+7
+00:00:42.000 --> 00:00:49.000
+Only the record of which thermometer was at each site at noon changes.
+
+8
+00:00:49.000 --> 00:00:57.000
+Only in Version 1 did the whole range show the plaza was over 0.20 °C warmer.
+
+9
+00:00:57.000 --> 00:01:04.000
+Run both versions in the lab to see how the location record changes the noon decision.
+
+10
+00:01:04.000 --> 00:01:12.000
+At the plaza, Q reads 0.071 °C below the reference. Add that much to its readings.
+
+11
+00:01:12.000 --> 00:01:20.000
+The team checked the sites at different times. Use the reference from each visit.
+
+12
+00:01:20.000 --> 00:01:28.000
+P reached 26.574 °C in the field. Its highest reading in the selected baths was 26.483 °C.
+
+13
+00:01:28.000 --> 00:01:36.000
+Replace “warm” with “hot”. Keep the log and the low bath, then calculate again.
+
+14
+00:01:36.000 --> 00:01:44.000
+The lab tests the corrections on six later readings the agent could not see.
+
+15
+00:01:44.000 --> 00:01:51.000
+A trace is a record of one attempt. It includes the failed calculation and the fix.
+
+16
+00:01:51.000 --> 00:01:59.000
+The team could not verify the thermometer locations. The agent asked for a reliable log.
+
+17
+00:01:59.000 --> 00:02:07.000
+The agent used the bath record called “hot” but named “warm” in its report.
+
+18
+00:02:07.000 --> 00:02:15.000
+After one wrong source, the lab skipped five checks and marked all six as failed.
+
+19
+00:02:15.000 --> 00:02:24.000
+The program that calculated its own answers solved all 72 cases.
+
+20
+00:02:24.000 --> 00:02:33.000
+Using the 0.20 °C limit on the displays alone led to 71 wrong decisions.
+
+21
+00:02:33.000 --> 00:02:43.000
+A pair passes only if the agent requests missing evidence in one version and reports in the other.
+
+22
+00:02:43.000 --> 00:02:50.000
+Choose New case. Select “Calculates directly” to test the agent without a worksheet.
+
+23
+00:02:50.000 --> 00:02:57.000
+Follow the setup guide, open the lab and try both versions of hard case 21.
+

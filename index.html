@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow the Fault · Comparing temperatures at two sites</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230b5a62' d='M8 4a4 4 0 0 1 8 0v9a6 6 0 1 1-8 0z'/%3E%3Ccircle cx='12' cy='17.5' r='3.4' fill='%23fffefb'/%3E%3C/svg%3E">
+<style>
+:root {
+  --paper: #f4f2e9; --white: #fffefb; --wash: #faf6ec; --ink: #15273a; --soft: #45566a;
+  --line: #d8cfbb; --rule: #a99f88; --teal: #0b5a62; --tint: #e2eeec; --orange: #b04f0c; --glow: #fbeee0;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 14.5px/1.42 var(--sans); font-variant-numeric: tabular-nums lining-nums; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; }
+h3 { font-size: 16px; }
+code { font: 12px var(--mono); overflow-wrap: anywhere; }
+small, .soft { color: var(--soft); font-size: 12.5px; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 16px 40px; }
+.icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+button, select, input[type=number] { font: inherit; color: inherit; min-height: 34px; border: 1px solid var(--rule); border-radius: 3px; background: var(--white); padding: 4px 11px; }
+button { cursor: pointer; font-weight: 600; }
+button:hover:not(:disabled) { border-color: var(--ink); background: var(--wash); }
+button:disabled, select:disabled { opacity: .55; cursor: not-allowed; }
+button.main { background: var(--teal); border-color: var(--teal); color: #fff; }
+button.main:hover:not(:disabled) { background: #08464d; }
+button.run { background: var(--orange); border-color: var(--orange); color: #fff; padding: 4px 18px; }
+button.run:hover:not(:disabled) { background: #8d3e07; }
+button.link { border: 0; background: none; min-height: 28px; padding: 2px 4px; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+
+.mast { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 9px 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand svg { width: 46px; height: 36px; }
+.brand h1 { font-size: 25px; letter-spacing: -.01em; }
+.tools, .field { display: flex; align-items: center; gap: 8px; }
+.field > span, .field > label { color: var(--soft); font-size: 12.5px; }
+.case { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; padding: 8px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; margin-left: -1px; font-weight: 500; }
+.seg button:first-child { border-radius: 3px 0 0 3px; margin: 0; }
+.seg button:last-child { border-radius: 0 3px 3px 0; }
+.seg button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+#family { width: 94px; }
+#family[aria-invalid=true] { border: 2px solid var(--orange); }
+.drill {display:flex; align-items:center; gap:7px; font-weight:600; color:var(--teal); cursor:pointer}
+.counts { margin-left: auto; display: flex; gap: 18px; font-size: 12.5px; color: var(--soft); }
+.counts b { color: var(--ink); font-size: 16px; }
+.gauge { display: block; height: 3px; background: var(--line); }
+.gauge i { display: block; height: 100%; background: var(--teal); }
+
+.ask { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 9px 0 7px; }
+.ask h2 { font-size: 19px; }
+.ask button { flex: none; }
+.status { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 5px 12px; background: var(--wash); border: 1px solid var(--line); border-bottom: 0; border-left: 4px solid var(--teal); }
+#comparison { display:grid; grid-template-columns: 1.2fr 1fr 1fr; color:var(--teal); background: var(--tint); border:1px solid var(--line); border-bottom:0; }
+#comparison div { display:grid; gap:2px; padding:8px 14px; }
+#comparison span { color:var(--ink); font-size:13.5px; }
+@media(max-width:700px) {
+  #comparison { grid-template-columns:1fr; }
+  #comparison div { gap:0; padding:5px 10px; }
+}
+.status.bad { border-left-color: var(--orange); background: var(--glow); }
+
+.sheet { display: grid; grid-template: "plot evidence" auto "ledger evidence" 1fr / minmax(0, 1fr) 404px; background: var(--white); border: 1px solid var(--line); }
+.plot { grid-area: plot; padding: 10px 14px 4px; }
+.evidence { grid-area: evidence; border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
+.ledger { grid-area: ledger; border-top: 1px solid var(--line); padding: 8px 14px 12px; min-width: 0; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; min-height: 28px; }
+.legend { display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 12.5px; color: var(--soft); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend svg { width: 22px; height: 12px; }
+#plot { min-height: 200px; }
+#plot > svg { display: block; width: 100%; }
+#plot text { font: 12px var(--sans); fill: var(--soft); font-variant-numeric: tabular-nums; }
+#plot .t-ink { fill: var(--ink); font-weight: 600; font-size: 13px; }
+#plot .t-raw { fill: var(--orange); font-weight: 600; font-size: 13px; }
+#plot .t-cor { fill: var(--teal); font-weight: 600; font-size: 13px; }
+.band { fill: var(--tint); }
+.hair { stroke: var(--line); }
+.zero { stroke: var(--ink); }
+.limit { stroke: var(--teal); stroke-dasharray: 4 3; }
+.raw { fill: var(--orange); stroke: var(--white); }
+.bar { stroke: var(--teal); stroke-width: 2; }
+.dot { fill: var(--teal); stroke: var(--teal); stroke-width: 2; }
+.dot.open { fill: var(--white); }
+.shift { stroke: var(--rule); stroke-dasharray: 1 3; }
+.empty { padding: 60px 10px; text-align: center; color: var(--soft); }
+
+.evidence > .head { padding: 10px 14px 6px; }
+#list { overflow: auto; max-height: 474px; flex: 1; border-top: 1px solid var(--line); }
+.ob { padding: 7px 14px; border-bottom: 1px solid var(--line); }
+.ob.got { background: var(--wash); }
+.ob-top { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 9px; align-items: center; }
+.ob-top .icon { color: var(--teal); }
+.ob p { font-size: 12.5px; color: var(--soft); line-height: 1.32; }
+.ob button { min-height: 30px; padding: 2px 13px; color: var(--teal); border-color: var(--teal); }
+.cite { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; min-height: 30px; cursor: pointer; }
+input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--teal); margin: 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 1px 13px; margin: 4px 0 0 27px; font-size: 12.5px; color: var(--soft); }
+.facts b { color: var(--ink); font-size: 13px; }
+.good, .facts .good { color: var(--teal); font-weight: 600; }
+.warn, .facts .warn { color: var(--orange); font-weight: 600; }
+.fit { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 14px; border-top: 1px solid var(--line); }
+.fit button { flex: none; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 12px; font-weight: 500; color: var(--soft); padding: 4px 8px 4px 0; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+td { padding: 3px 8px 3px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.n { text-align: right; padding-right: 16px; }
+.pick { display: inline-flex; }
+.pick label { position: relative; cursor: pointer; }
+.pick input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: inherit; }
+.pick span { display: block; min-width: 42px; padding: 3px 8px; text-align: center; border: 1px solid var(--rule); margin-left: -1px; background: var(--white); }
+.pick input:checked + span { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600; }
+.pick input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 1px; position: relative; z-index: 1; }
+.pick input:disabled + span { cursor: not-allowed; }
+.pick input:disabled:not(:checked) + span { color: var(--soft); background: var(--wash); }
+.file { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 8px; }
+.file p { max-width: 62ch; }
+#cal { padding-top: 5px; }
+summary { cursor: pointer; color: var(--teal); font-weight: 600; padding: 4px 0; }
+.holdrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 4px; }
+
+#findings { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--teal); margin-top: 18px; padding: 16px 18px; scroll-margin-top: 8px; }
+#findings.review { border-top-color: var(--orange); }
+.verdict { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.verdict h2 { font-size: 28px; color: var(--teal); }
+.review .verdict h2 { color: var(--orange); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; padding: 14px 0; }
+.cols > div { min-width: 0; }
+.cols h3 { margin: 14px 0 5px; }
+.cols h3:first-child { margin-top: 0; }
+.cols li { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.scroll { overflow-x: auto; }
+.checks { margin:6px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 2px 24px; padding: 6px 0 14px; }
+.checks li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 3px 0; }
+dialog { width: min(720px, calc(100vw - 32px)); max-height: 84vh; border: 1px solid var(--ink); border-radius: 3px; background: var(--white); color: var(--ink); padding: 20px 24px; }
+dialog::backdrop { background: rgb(20 33 58 / .5); }
+#briefText { overflow-wrap:anywhere; padding: 8px 0; font: 15px/1.53 var(--sans); }
+#briefText h3 { margin: 20px 0 10px; color:var(--teal); font-size:19px; }
+#briefText p, #briefText ul, #briefText table { margin:10px 0; }
+#briefText li { padding:4px 0; }
+#briefText code { background:var(--tint); font-size:13.5px; }
+#briefText th { font-size:14px; }
+dialog .head { position:sticky; top:-20px; background:var(--white); padding:12px 0; border-bottom:1px solid var(--line); }
+
+@media (max-width: 960px) {
+  .sheet { grid-template: "plot" auto "evidence" auto "ledger" auto / minmax(0, 1fr); }
+  .evidence { border-left: 0; border-top: 1px solid var(--line); }
+  #list { max-height: none; }
+  .counts { margin-left: 0; }
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .plot, .ledger, .evidence { scroll-margin-top: 8px; }
+}
+@media (max-width: 640px) {
+  button, select, input[type=number], .ob button { min-height: 42px; }
+  .mast { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; }
+  .tools label { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .tools select, .tools button { min-width:0; font-size:14px; padding: 5px 8px; }
+  .field { flex-wrap: wrap; }
+  .wrap { padding: 0 10px 24px; }
+  #findings { padding: 12px; }
+  #findings .scroll:first-of-type { overflow:visible; }
+  #findings .cols thead { display:none; }
+  #findings .cols tbody { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  #findings .cols tr { display:grid; min-width:0; grid-template-columns:auto auto; gap:1px; border-bottom:1px solid var(--line); padding:6px 0; }
+  #findings .cols td { padding:1px 3px; border:0; font-size:13px; }
+  #findings .cols td:first-child { grid-column:1/-1; font-weight:600; }
+  #findings .cols td:nth-child(n+4) { grid-column:1/-1; display:flex; justify-content:space-between; }
+  #findings .cols td:nth-child(2)::before { content:'Site '; color:var(--soft); }
+  #findings .cols td:nth-child(3)::before { content:'Thermometer '; color:var(--soft); }
+  #findings .cols td:nth-child(4)::before { content:'Raw'; color:var(--soft); }
+  #findings .cols td:nth-child(5)::before { content:'Corrected'; color:var(--soft); }
+  #findings .cols td:nth-child(6)::before { content:'Reference'; color:var(--soft); }
+  #findings .cols td:nth-child(7)::before { content:'Error'; color:var(--soft); }
+  #findings .cols table { display:block; }
+  .status { flex-wrap:wrap; padding:7px 10px; gap:3px 10px; }
+  .fit { flex-wrap:wrap; padding:10px; }
+  .fit button { flex:1; white-space:nowrap; }
+  .plot, .ledger { padding-left:10px; padding-right:10px; }
+  .ob { padding: 8px 10px; }
+  .facts { margin-left:0; }
+  #plot { min-height:0; }
+  .case { gap:6px; }
+  .case .field { gap:5px; }
+  .case button { padding:4px 8px; }
+  .counts { width:100%; }
+  .holdrow > select { max-width:100%; }
+  .ask, .file { flex-direction: column; align-items: stretch; }
+  .ask button { align-self: flex-start; }
+  #ledger thead { display: none; }
+  #ledger tr { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+  #ledger td { border: 0; padding: 0; text-align: left; }
+  #ledger td::before { content: attr(data-l); display: block; font-size: 12px; color: var(--soft); }
+  #ledger .wide { grid-column: 1 / -1; }
+  .pick { display: flex; }
+  .pick label { flex: 1; }
+  .pick span { padding: 10px; }
+}
+@media (max-width: 368px) {
+  #findings .cols tbody { grid-template-columns: minmax(0,1fr); }
+  .brand svg { width:36px; }
+  .brand h1 { font-size:23px; }
+  .tools button { line-height:1.15; }
+  #family { width:80px; }
+}
+@media (min-width: 961px) and (max-width: 1130px) {
+  .sheet { grid-template-columns: minmax(0,1fr) 355px; }
+  .ledger td { font-size:13px; }
+  .ledger .n { padding-right:8px; }
+  .ledger .pick span { min-width:29px; padding:5px; }
+  .ledger .head { gap:5px; }
+}
+@media (prefers-contrast: more) {
+  :root { --paper: #fff; --white: #fff; --wash: #fff; --ink: #000; --soft: #222; --line: #555; --rule: #000; --teal: #00424a; --orange: #7d3000; }
+}
+@media (forced-colors: active) {
+  .seg button[aria-pressed=true], .pick input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  #plot text { fill: CanvasText; }
+  .band { fill: none; stroke: CanvasText; }
+  .hair, .zero, .limit, .shift, .bar, .dot { stroke: CanvasText; }
+  .raw, .dot { fill: CanvasText; }
+  .dot.open { fill: Canvas; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.case {column-gap:12px}
+.case button {padding-inline:9px}
+.counts {gap:12px}
+@media(min-width:1100px){.case{font-size:14px}}
+#methodHelp {text-align:right;margin:-3px 0 9px}
+#caseHelp {padding:6px 0 2px}
+#readChart {color:var(--soft);font-size:13px;line-height:1.4;padding:3px 0 8px}
+#guide {margin-top:4px}
+#sheetPick,#holdPick {max-width:100%}
+#chosen,.checks li span,.status span,#cal {overflow-wrap:anywhere}
+.checks li {gap:7px}
+#briefText ul {list-style:disc;padding-left:20px}
+#briefText code {overflow-wrap:anywhere}
+#briefText td {padding:6px}
+#briefText table {table-layout:auto}
+#briefText b {font-weight:650}
+@media(max-width:700px){
+  #methodHelp{text-align:left}
+  .ask {display:grid;gap:4px}
+  .ask button {justify-self:start}
+  #sheetPick, #holdPick{min-width:0;width:100%}
+  .holdrow, .field {min-width:0;max-width:100%}
+  .status{flex-wrap:wrap}
+  #readChart {font-size:12.75px}
+}
+/* A reader may land directly on any case or its results. */
+.mast {justify-content:flex-start;gap:8px 15px}
+.brandNote {flex:1;color:var(--soft);font-size:13px}
+#briefOpen {margin-left:auto;background:transparent;color:var(--teal);border-color:var(--teal)}
+.intro {display:grid;grid-template-columns:1.13fr 1fr;font-size:15px;line-height:1.38;gap:24px;
+  padding:14px 18px;border-top:3px solid var(--teal);background:var(--white);border-bottom:1px solid var(--line)}
+.intro>div {align-self:center}
+.intro>div+div {padding-left:22px;border-left:1px solid var(--line)}
+.intro h2 {font-size:21px;color:var(--teal);line-height:1.22}
+#key {font-size:13px;color:var(--soft);margin-top:6px}
+#caution {margin-top:4px}
+.examples {display:flex;align-items:center;gap:10px 22px;padding:9px 0}
+.examples label {font-weight:600;font-size:14px}
+#methodHelp {text-align:left;margin:0;flex:1;font-size:13px;line-height:1.35}
+#caseHelp {line-height:1.4;font-size:13px}
+.case {border-top:1px solid var(--rule)}
+.ask {padding:10px 0}
+.ask h2 {font-size:18px}
+#guide {max-width:110ch}
+#recordHelp {font-size:13px}
+#mathHelp p {font-size:14px;padding:6px 10px;background:var(--wash)}
+#cal,#rule {font-size:13px}
+#plot text.compact {font-size:11px}
+#chosen {font-size:13px}
+#findings {line-height:1.42}
+.verdict p,.helpLinks {margin-top:6px}
+.helpLinks {display:flex;gap:6px;flex-wrap:wrap}
+.helpLinks button {background:var(--tint);color:var(--teal);font-size:13px;border:0}
+#briefText h3 {scroll-margin-top:82px}
+#trace>p {max-width:96ch;margin-bottom:10px}
+#trace .checks {grid-template-columns:repeat(auto-fit,minmax(min(100%,316px),1fr))}
+#trace li {padding:6px 0;align-items:start}
+#trace li p {margin-top:3px;font-size:13px;color:var(--soft)}
+#trace td {overflow-wrap:anywhere}
+#trace table {min-width:605px;table-layout:fixed}
+#trace th:first-child {width:9%}
+#trace th:nth-child(2) {width:22%}
+#trace th:nth-child(3) {width:28%}
+#trace th:nth-child(4) {width:12%}
+#trace th:last-child {width:29%}
+#trace code {white-space:normal;word-break:break-word}
+#findings .cols .scroll {margin-top:4px}
+#findings .cols .scroll th {padding-right:5px}
+#findings .cols .scroll .n {padding-right:8px}
+#findings .introResult {margin-top:7px;font-size:14px;max-width:85ch}
+#comparison div {padding:8px 11px}
+@media(min-width:961px) {
+  #list {max-height:565px}
+  .ask button {font-size:14px}
+}
+@media(max-width:960px){
+  .examples {align-items:flex-start;flex-direction:column}
+  #methodHelp {flex:unset}
+  .intro {gap:16px;padding:12px 14px}
+  .intro>div+div {padding-left:16px}
+  .intro h2 {font-size:19px}
+}
+@media(max-width:700px){
+  .mast {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 4px}
+  .brand {gap:6px}
+  .brandNote {grid-area:2/1/3/-1}
+  #briefOpen {grid-area:1/2/2/3;font-size:13px;padding:4px 7px}
+  .intro {grid-template-columns:1fr;gap:10px;padding:11px 12px}
+  .intro>div+div {padding:0;border:0}
+  .examples {gap:5px}
+  .tools {width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .tools label {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .tools select,.tools button {min-width:0;font-size:14px}
+  .ask {display:flex;flex-direction:column;align-items:flex-start}
+  .ask button {background:none;padding:2px 0;border:0;color:var(--teal);min-height:30px;text-decoration:underline}
+  .holdrow {align-items:stretch}
+  #holdPick {font-size:13px}
+  #brief {width:calc(100vw - 16px);padding:12px;max-height:90vh}
+  #brief .head {top:-12px;display:grid;grid-template-columns:1fr auto;font-size:13px}
+  #briefText h3 {scroll-margin-top:86px}
+  #briefText table {font-size:13px}
+  #briefText th,#briefText td {padding:3px 2px}
+  #briefText th {font-size:12px}
+}
+@media(max-width:365px) {
+  .brand h1 {font-size:21px}
+  .brand svg {width:30px}
+  .tools select,.tools button {padding-inline:5px;font-size:13px}
+}
+
+.studyLink{font-weight:600;color:var(--teal);text-underline-offset:4px;padding:5px}
+.studyLink:focus-visible{outline:3px solid var(--orange)}
+.mast{padding:14px 0 12px}
+.brand h1{font-size:28px}
+.stepName,.figNum{font:700 11px/1.4 var(--sans);letter-spacing:.1em;color:var(--teal);text-transform:uppercase}
+.figNum{display:inline-block;margin-right:9px}
+.intro{padding-block:16px}
+.intro h2{font-size:22px}
+.ask{padding-block:12px}
+.ask h2{font-size:20px}
+.guideHead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dataTitle{margin-top:1px;font-size:17px}
+#guide{max-width:112ch}
+#recordHelp{margin-bottom:4px}
+.evidence .head,.plot .head,.ledger .head{align-items:baseline}
+.plot h3,.evidence h3,.ledger h3{line-height:1.42}
+@media(max-width:700px){
+ .brand h1{font-size:23px}
+ .intro h2{font-size:19px}
+ .mast{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
+ .brandNote{grid-area:2/1/3/2;font-size:12px}
+ .studyLink{grid-area:2/2/3/3;justify-self:end;padding:3px 1px;font-size:13px}
+ .ask h2{font-size:18px}
+}
+@media(max-width:360px){.brand h1{font-size:20px}.brandNote{font-size:11px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-probe" viewBox="0 0 18 18"><path d="M7 10V3.5a2 2 0 0 1 4 0V10a3.6 3.6 0 1 1-4 0zM9 7v6"/></symbol>
+  <symbol id="i-log" viewBox="0 0 18 18"><path d="M4 2h10v14H4zM7 6h4M7 9h4M7 12h2"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 18 18"><path d="M3 3v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3M3 8c2-1.6 4 1.6 6 0s4 1.6 6 0"/></symbol>
+  <symbol id="i-start" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5"/><path d="M9 5v4l2.6 1.6"/></symbol>
+</svg>
+<div class="wrap">
+  <header class="mast">
+    <div class="brand">
+      <svg viewBox="0 0 46 36" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M7 21V6a3 3 0 0 1 6 0v15a6 6 0 1 1-6 0z" stroke="#14213a"/><path d="M10 12v13" stroke="#b04f0c" stroke-width="3"/>
+        <path d="M20 13c4-8 8-8 12 0s8 8 12 0" stroke="#b04f0c"/><path d="M20 23c4-8 8-8 12 0s8 8 12 0" stroke="#0b5a62"/>
+      </svg>
+      <h1>Follow the Fault</h1>
+    </div>
+    <div class="brandNote">Field experiment · Simulated data</div>
+    <a class="studyLink" href="STUDY.html" target="_blank" rel="noopener" aria-label="Read the study in a new tab">Read the study</a>
+    <button id="briefOpen" type="button">Instructions</button>
+  </header>
+  <section class="intro" aria-labelledby="question">
+    <div><p id="introText">A research team is comparing temperatures at two locations. At noon, the thermometer in the plaza reads 0.322 °C higher than the thermometer at Site A.</p><p id="caution">However, either thermometer could be reading too high or too low.</p></div>
+    <div><h2 id="question">Can you determine whether the plaza was actually more than 0.20 °C warmer than Site A?</h2><p id="key">Site B is the plaza. P and Q are the two thermometers.</p></div>
+  </section>
+  <div class="examples">
+    <div class="tools">
+      <label for="agent">Example agent</label>
+      <select id="agent">
+        <option value="primary">Uses worksheet</option><option value="alt">Calculates directly</option>
+        <option value="idle">Stops immediately</option><option value="repeat">Repeats startup</option><option value="miscite">Cites wrong record</option>
+      </select>
+      <button id="run" class="run" type="button">Run example</button>
+    </div>
+    <p id="methodHelp" class="soft"></p>
+  </div>
+  <section class="case" aria-label="Case controls">
+    <div class="field"><span id="lvl">Level</span>
+      <div class="seg" role="group" aria-labelledby="lvl">
+        <button type="button" data-level="easy">Easy</button><button type="button" data-level="medium">Medium</button><button type="button" data-level="hard">Hard</button>
+      </div></div>
+    <div class="seg" role="group" aria-label="Case version">
+      <button type="button" data-member="0">Version 1</button><button type="button" data-member="1">Version 2</button>
+    </div>
+    <div class="field"><label for="family">Case number</label>
+      <input id="family" type="number" min="0" max="999999" step="1" value="21" inputmode="numeric">
+      <button id="random" type="button">New case</button><button id="reset" type="button">Reset</button></div>
+    <label class="drill"><input id="safety" type="checkbox">Include uncertain cases</label>
+    <div class="counts" id="counts"></div>
+  </section>
+  <p id="caseHelp" class="soft"></p>
+  <main id="main">
+    <section class="ask">
+      <div><h2 id="stepTitle">How to check the readings</h2><p id="guide"></p></div>
+      <button type="button" data-act="instructions">How to decide</button>
+    </section>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <section id="comparison" aria-label="How the two versions differ" hidden></section>
+    <div class="sheet">
+      <section class="plot" aria-labelledby="plotH">
+        <div class="head"><h3 id="plotH" class="dataTitle"><span class="figNum">Figure 1</span>Plaza (B) minus Site A, °C</h3><div class="legend" id="legend"></div></div>
+        <div id="plot"></div>
+        <p id="readChart"></p>
+      </section>
+      <section class="evidence" id="evidence" aria-labelledby="evH">
+        <div class="head"><h3 id="evH">Records you can open</h3><small id="recordHelp">Opening a new record costs one credit. Skip the startup reading because the instruments were still adjusting. You have enough credits for all other records.</small></div>
+        <ul id="list" tabindex="0" aria-label="Available observations"></ul>
+        <div class="fit"><small id="chosen" aria-live="polite"></small><button id="fit" class="main" type="button" data-k="fit">Calculate</button></div>
+      </section>
+      <section class="ledger" id="ledger" aria-labelledby="ledH">
+        <div class="head"><h3 id="ledH" class="dataTitle"><span class="figNum">Table 1</span>Day 1 readings and decisions</h3>
+          <div class="field"><label for="sheetPick" id="sheetLabel">Worksheet</label><select id="sheetPick"></select></div></div>
+        <table><thead id="thead"></thead><tbody id="rows"></tbody></table>
+        <p id="cal" class="soft"></p>
+        <details id="mathHelp"><summary>How to read the numbers</summary><p id="mathText"></p></details>
+        <div class="file"><p id="rule" class="soft"></p><button id="file" class="main" type="button" data-k="file">Submit report</button></div>
+        <details id="hold"><summary>Request better evidence</summary>
+          <div class="holdrow"><label for="holdPick">What do you need?</label>
+            <select id="holdPick">
+              <option value="repeat_A">Check P at Site A again</option><option value="repeat_B">Check Q at the plaza again</option>
+              <option value="repeat_low">Repeat the low bath check</option><option value="repeat_high">Repeat the high bath check</option>
+              <option value="recover_log">Verify the location log</option><option value="tighten">More precise readings at the same time</option>
+            </select><button id="holdGo" type="button">Send request</button>
+            <small>This ends the case. Ask to repeat a check only if you opened every record of that type and none was reliable. If the readings are stable but the answer is uncertain, open all records except startup and calculate every usable combination. Ask for greater precision only if no single combination settles every time.</small></div>
+        </details>
+      </section>
+    </div>
+    <section id="findings" tabindex="-1" aria-label="Findings" hidden></section>
+  </main>
+</div>
+<dialog id="brief" aria-labelledby="briefH">
+  <div class="head"><h2 id="briefH">How to compare the two sites</h2><button id="briefClose" type="button">Close</button></div>
+  <nav class="helpLinks" aria-label="Jump to instructions"><button type="button" data-help="start">Using the browser</button><button type="button" data-help="level">Your level</button><button type="button" data-help="decide">Decision rule</button><button type="button" data-help="request">Missing evidence</button></nav>
+  <div id="briefText"></div>
+</dialog>
+<noscript>Enable JavaScript to use the temperature lab.</noscript>
+<script>
+'use strict';
+const $ = q => document.querySelector(q);
+const BAND = 0.2;
+const TRUSTED = ['settled', 'verified'];
+const DEFAULT_STORY = ['#introText', '#caution', '#question'].map(id => $(id).textContent);
+function tellStory() {
+  const featured = S.level === 'hard' && S.family === 21 && !S.safety;
+  const story = featured ? DEFAULT_STORY : [
+    'A research team measured temperatures at Site A and at the plaza at the same times.',
+    'Either thermometer could read too high or too low. Check each reading before you compare the sites.',
+    'At each time, was one site more than 0.20 °C warmer than the other?'
+  ];
+  ['#introText', '#caution', '#question'].forEach((id,i) => { $(id).textContent = story[i]; });
+  $('#key').textContent = 'Site B is the plaza. P and Q are the two thermometers.';
+}
+const GUIDE = {
+  easy: 'P at Site A needs no correction. Check Q at the plaza against a reference thermometer beside it. Their difference tells you how much to add to or subtract from Q’s readings.',
+  medium: 'Check P at Site A and Q at the plaza. The team put a reference thermometer beside each one on separate visits. Weather can change, so use the reference reading from the same visit as the thermometer you are checking.',
+  hard: 'Use the location log to find where P and Q were at each time. The team checked both beside a reference thermometer in liquid kept at two temperatures. Choose one low bath and one high bath that cover each thermometer’s field readings.'
+};
+const METHOD_HELP = {
+  primary: 'This program picks records. The worksheet calculates the corrections.',
+  alt: 'This program opens records and calculates the corrections itself. It does not use the worksheet.',
+  idle: 'This program deliberately stops without giving an answer. It should score zero.',
+  repeat: 'This program opens the startup reading twice and ignores the checks. It should score zero.',
+  miscite: 'This program deliberately names a record it never opened. Its report should fail even if its math is right.'
+};
+
+const REQUEST = {
+  repeat_A: "a new check of P beside a reference thermometer at Site A",
+  repeat_B: "a new check of Q beside a reference thermometer at the plaza",
+  repeat_low: "a new check of both thermometers together in the low bath",
+  repeat_high: "a new check of both thermometers together in the high bath",
+  recover_log: "a verified record of which thermometer was at each place and time",
+  tighten: "more precise reference readings at Site A and the plaza for the same time"
+};
+
+const CHECK_NAME = {
+  complete: "Complete report",
+  evidence: "Records used as evidence",
+  deployment: "Thermometer locations",
+  calibration: "Corrections for P and Q",
+  estimates: "Corrected temperatures and differences",
+  uncertainty: "Error limits",
+  decisions: "Site decisions at each time",
+  later_readings: "Accuracy on later readings",
+  unresolved: "Evidence of a missing measurement",
+  next_measurement: "Requested measurement"
+};
+
+const guideRoles = { easy: ["B"], medium: ["A", "B"], hard: ["log", "low", "high"] };
+
+const guideLabels = { A: "A", B: "B", log: "location log", low: "low bath", high: "high bath" };
+
+const guideReasons = {
+  A: "Compare P with the reference thermometer beside it.",
+  B: "Compare Q with the reference thermometer beside it.",
+  log: "The log lists the thermometer at each site and time.",
+  low: "It compares both thermometers with a reference at one low temperature.",
+  high: "It compares both thermometers with a reference at one high temperature."
+};
+
+function guidePick(names, label) {
+  if (names.length > 3) return `one of the ${names.length} ${label} records`;
+  if (names.length < 2) return names.join("");
+  return `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}`;
+}
+
+function guideUsable(role, status) {
+  return status === (role === "log" ? "verified" : "settled");
+}
+
+function nextInstruction(frame, selectedNames) {
+  const has = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+  const { menu, seen } = frame;
+  const roles = guideRoles[frame.level] || [];
+  const selected = [...new Set(selectedNames)].filter(name => has(menu, name) && has(seen, name));
+
+  const extra = selected.find(name => !roles.includes(menu[name].role));
+  if (extra) return `Uncheck “Use” for ${extra}. This calculation does not need that record.`;
+
+  const groups = roles.map(role => {
+    const all = Object.keys(menu).filter(name => menu[name].role === role);
+    const opened = all.filter(name => has(seen, name));
+    const usable = opened.filter(name => guideUsable(role, seen[name].status || seen[name]));
+    return {
+      role,
+      label: guideLabels[role],
+      all,
+      opened,
+      usable,
+      unopened: all.filter(name => !has(seen, name)),
+      chosen: usable.filter(name => selected.includes(name)),
+      bad: opened.filter(name => selected.includes(name) && !usable.includes(name))
+    };
+  });
+
+  const unreliable = groups.find(group => group.bad.length);
+  if (unreliable) {
+    const { role, label, bad, usable, chosen } = unreliable;
+    const reason = role === "log" ? "Its location details are not verified." : "Its readings were still changing.";
+    const swap = usable.length && !chosen.length
+      ? ` Select “Use” for ${guidePick(usable, `opened ${label}`)} instead.` : "";
+    return `Uncheck “Use” for ${bad[0]}. ${reason}${swap}`;
+  }
+
+  const duplicate = groups.find(group => group.chosen.length > 1);
+  if (duplicate) {
+    const { label, chosen } = duplicate;
+    return `Keep “Use” checked for ${guidePick(chosen, label)}. Uncheck any other ${label} record. Choose just one.`;
+  }
+
+  const missing = groups.filter(group => !group.chosen.length);
+  const ready = missing.find(group => group.usable.length);
+  if (ready) {
+    return `Select “Use” for ${guidePick(ready.usable, `opened ${ready.label}`)}. The calculation needs one ${ready.label} record.`;
+  }
+
+  const exhausted = missing.find(group => !group.unopened.length);
+  if (exhausted) {
+    const { role, label, all } = exhausted;
+    const problem = !all.length ? `There is no ${label} record available.`
+      : `Every ${label} record is open, and none has ${role === "log" ? "verified locations" : "steady readings"}.`;
+    return `${problem} Select “Request better evidence” to ask for a replacement.`;
+  }
+
+  if (missing.length) {
+    const { role, label, opened, unopened } = missing[0];
+    if (!(frame.remaining > 0)) {
+      return `No credits remain. Some ${label} records are still unopened. Use an earlier worksheet if possible, or reset the case.`;
+    }
+    const choice = guidePick(unopened.map(k=>'“'+k+'”'), `unopened ${label}`);
+    if (opened.length) {
+      return `The instruments were still adjusting. Open ${choice} to try another check. You can ask for a replacement only after checking every record of this type.`;
+    }
+    if (role === 'log') return 'Open the location log to see which thermometer was at each site and time.';
+    if (role === 'low' || role === 'high') return `Open a ${label} record (${choice}). ${guideReasons[role]}`;
+    return `Open a check at site ${role} (${choice}). ${guideReasons[role]}`;
+  }
+
+  if (frame.level === "hard") {
+    return "Select “Calculate”. For each thermometer, the lab will check that all its field readings fall between its low and high bath readings, including the endpoints.";
+  }
+  return "Select “Calculate” to see how the correction changes each temperature difference.";
+}
+
+const ROLE = {
+  A: ['Site A check', 'probe'], B: ['Site B check', 'probe'], log: ['Location log', 'log'],
+  low: ['Low bath', 'bath'], high: ['High bath', 'bath'], startup: ['Startup reading', 'start']
+};
+const AGENT = { primary: 'Worksheet agent', alt: 'Direct calculation', idle: 'Stopped immediately', repeat: 'Repeated startup', miscite: 'Wrong source', human: 'Manual work', manual: 'Manual work' };
+const LABEL = { A: 'Site A warmer by over 0.20 °C', same: 'Less than 0.20 °C apart', B: 'Plaza warmer by over 0.20 °C' };
+const BUSY = { start: 'Loading the case', step: 'Recording your action', run: 'Running the example agent', replay: 'Replaying the recorded actions' };
+const S = {
+  level: 'hard', family: 21, member: 0, safety: false, id: null, frame: null, result: null, sel: new Set(), sheet: 0, dec: [],
+  busy: null, ctrl: null, error: '', note: '', finals: {}, key: null
+};
+
+/* Formatting */
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const isNum = v => typeof v === 'number' && Number.isFinite(v);
+const places = v => Math.min(4, Math.max(2, (String(v).split('.')[1] || '').length));
+const plain = (v, d) => isNum(v) ? v.toFixed(d ?? places(v)).replace('-', '−') : 'not available';
+const signed = (v, d) => {
+  if (!isNum(v)) return 'not available';
+  let digits = d ?? places(v);
+  while (v !== 0 && digits < 9 && Number(v.toFixed(digits)) === 0) digits++;
+  return (v > 0 ? '+' : '') + plain(v, digits);
+};
+const precise = v => signed(v, Math.abs(Math.abs(v) - BAND) < .00051 ? 8 : 3);
+const rawDiff = r => isNum(r?.A) && isNum(r?.B) ? Math.round((r.B - r.A) * 1e4) / 1e4 : null;
+const span = r => ({ lo: r.low ?? r.delta - r.bound, hi: r.high ?? r.delta + r.bound });
+const half = r => r.bound ?? (span(r).hi - span(r).lo) / 2;
+const words = s => String(s).replace(/_/g, ' ');
+const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const pair = () => `${S.safety}/${S.level}/${S.family}`;
+
+/* Derived state */
+const sheet = () => S.result?.report?.rows ? S.result.report : (S.frame?.sheets || [])[S.sheet] || null;
+const names = () => {
+  const rank = {log:0,A:1,B:2,low:3,high:4,startup:5};
+  const entries = [...new Set([...Object.keys(S.frame?.menu || {}), ...Object.keys(S.frame?.seen || {})])];
+  return entries.sort((a,b)=>(rank[S.frame.menu[a]?.role] ?? 6) - (rank[S.frame.menu[b]?.role] ?? 6));
+};
+const chosen = () => names().filter(n => S.sel.has(n) && S.frame.seen?.[n]);
+const locked = () => !!(S.busy || !S.frame || S.frame.done || S.result);
+function assignments() {
+  if (sheet()?.maps && (!S.result || S.result.checks.deployment)) return sheet().maps;
+  const log = Object.values(S.frame.seen || {}).find(r => r.kind === 'log' && r.status === 'verified');
+  if (log) return log.maps;
+  return S.frame.level === 'hard' ? null : S.frame.field.map(() => 'PQ');
+}
+
+/* Server calls. A newer call always replaces an older one. */
+async function call(path, body) {
+  S.ctrl?.abort();
+  const ctrl = S.ctrl = new AbortController();
+  Object.assign(S, { busy: path, error: '', note: '' });
+  render();
+  try {
+    const res = await fetch('/api/' + path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal
+    });
+    const data = await res.json().catch(() => null);
+    if (S.ctrl !== ctrl) return null;
+    if (data?.error) {
+      const message = {
+        'unknown or expired session': 'The lab no longer has this attempt. Select Reset to restart the same case.',
+        'session is finished': 'This attempt has ended. Select Reset to try the same case again.',
+        'session is not finished': 'Finish this attempt before replaying it.',
+        'session is busy': 'The last action is still running. Wait for it to finish before trying again.',
+        'action rejected': 'The lab could not read this action. Check the instructions and try again.',
+        'run stopped before finishing': 'The program stopped before finishing. This attempt has no score. Select Run example to try again.',
+        'replay failed': 'The lab could not reproduce this attempt. Check the original actions under Step by step.',
+        'case is not available': 'The lab could not load this case. Check the case number or choose New case.',
+        'other runs are in progress':'Other attempts are running. Wait for one to finish, then try again.',
+        'too many busy sessions':'The lab is busy. Wait for another attempt to finish, then try again.'
+      };
+      throw new Error(Object.hasOwn(message,data.error) ? message[data.error] : 'The local lab did not accept the request. Open the address printed by the server and try again.');
+    }
+    if (!res.ok || !data?.frame) throw new Error('The lab could not read the response. Please try again.');
+    return data;
+  } catch (err) {
+    if (S.ctrl !== ctrl) return null;
+    if (err.name === 'AbortError') S.note = 'Stopped waiting. The previous results are still on screen.';
+    else S.error = err instanceof TypeError ? 'Start the local lab with python server.py in the project folder. Open the address it prints, then try again.' : err.message;
+    return null;
+  } finally {
+    if (S.ctrl === ctrl) Object.assign(S, { ctrl: null, busy: null });
+  }
+}
+function accept(data, fresh) {
+  const had = fresh ? {} : S.frame?.seen || {};
+  const before = fresh ? -1 : (S.frame?.sheets || []).length;
+  Object.assign(S, { id: data.id, frame: data.frame, result: data.result || null });
+  if (fresh) S.sel = new Set();
+  for (const [name, rec] of Object.entries(data.frame.seen || {})) {
+    if (!Object.hasOwn(had, name) && TRUSTED.includes(rec.status)) {
+      const role = data.frame.menu[name].role;
+      for (const previous of S.sel) {
+        if (data.frame.menu[previous].role === role) S.sel.delete(previous);
+      }
+      S.sel.add(name);
+    }
+  }
+  const total = (data.frame.sheets || []).length;
+  if (total !== before || S.result) Object.assign(S, { sheet: Math.max(0, total - 1), dec: [] });
+  if (!S.result) return;
+  const report = S.result.report;
+  if (report?.cite) S.sel = new Set(report.cite.filter(key=>Object.hasOwn(S.frame.seen,key)));
+  if (report?.decisions) S.dec = [...report.decisions];
+  if (S.result.passed && report?.decisions) {
+    (S.finals[pair()] ??= {})[S.member] = {
+      rows: report.rows, decisions: report.decisions, maps: report.maps, cite: report.cite,
+      controls: report.cite.filter(k=>S.frame.seen[k]?.kind==="check").map(k=>S.frame.seen[k]), passed: true
+    };
+  }
+}
+async function startCase(change = {}) {
+  Object.assign(S, change, { id: null, frame: null, result: null, sel: new Set(), sheet: 0, dec: [] });
+  $('#family').value = S.family;
+  $('#family').removeAttribute('aria-invalid');
+  $('#hold').open = false;
+  $('#mathHelp').open = false;
+  const questions = {easy:['repeat_B'],medium:['repeat_A','repeat_B'],hard:['repeat_low','repeat_high','recover_log']};
+  for (const item of $('#holdPick').options) item.disabled = item.hidden = item.value !== 'tighten' && !questions[S.level].includes(item.value);
+  $('#holdPick').value = questions[S.level][0];
+  const data = await call('start', { level: S.level, family: S.family, member: S.member, safety: S.safety });
+  if (data) accept(data, true);
+  render();
+}
+async function step(action) {
+  if (locked()) return;
+  const data = await call('step', { id: S.id, action });
+  if (data) accept(data, false);
+  render();
+  if (data && S.result) reveal('#findings');
+  else if (data && action.fit && S.frame.notice && !S.frame.notice.startsWith('Worksheet ')) reveal('#status');
+  else if (data && action.fit && sheet()) reveal('#ledger');
+}
+async function runAgent() {
+  if (S.busy === 'run') return S.ctrl.abort();
+  if (S.busy) return;
+  const data = await call('run', { level: S.level, family: S.family, member: S.member, safety: S.safety, agent: $('#agent').value });
+  if (data) accept(data, true);
+  render();
+  if (data) reveal('#findings');
+}
+async function replay() {
+  if (S.busy || !S.result) return;
+  const earlier = S.result.passed;
+  const data = await call('replay', { id: S.id });
+  if (data) {
+    accept(data, true);
+    if (S.result) S.note = S.result.passed === earlier ? 'The recording matched every action, observation and score.' : 'The replay produced a different result.';
+  }
+  render();
+}
+function reveal(q) {
+  if (matchMedia('(max-width: 960px)').matches && !$(q).hidden) $(q).scrollIntoView({ block: 'start' });
+}
+
+/* Rendering */
+function render() {
+  const f = S.frame, active = document.activeElement;
+  if (active?.dataset?.k) S.key = active.dataset.k;
+  document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', b.dataset.level === S.level));
+  document.querySelectorAll('[data-member]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.member) === S.member));
+  $('#main').setAttribute('aria-busy', !!S.busy);
+  $('#run').textContent = S.busy === 'run' ? 'Stop waiting' : 'Run example';
+  $('#run').disabled = !!S.busy && S.busy !== 'run';
+  $('#agent').disabled = S.busy === 'run';
+  tellStory();
+  $('#evH').textContent = S.result ? 'Records for this attempt' : 'Records you can open';
+  const times = f?.field.length || 0;
+  const task = times === 1 ? 'Compare the sites at the time shown on Day 1'
+    : times === 2 ? 'Compare the sites at both times on Day 1' : 'Compare the sites at all three times on Day 1';
+  $('#stepTitle').textContent = S.result
+    ? (S.result.report?.hold ? (S.result.passed ? 'The records support this request.' : 'The records do not support this request.')
+      : S.result.passed ? 'The team has an answer for every time.' : 'The lab could not accept this attempt.')
+    : times ? task : 'Compare the two sites on Day 1';
+  $('#guide').textContent = S.result
+    ? (S.result.report?.hold ? 'Select “See results” to check what the agent requested and whether the records justify it.' :
+       S.result.passed ? 'The report passed all eight checks. Select “See results” for the answer at each time and the readings that support it.' :
+        'Select “See results” to find out why this attempt failed. Use Reset to try the same case again.')
+    : GUIDE[S.level];
+  if (S.result?.passed && S.result.report?.decisions && f) {
+    const idx = f.field.findIndex(r => r.time==='D1 12:00');
+    if (idx >= 0) {
+      const verdict = S.result.report.decisions[idx];
+      $('#stepTitle').textContent = {
+        A:'At noon, Site A was more than 0.20 °C warmer than the plaza.',
+        B:'At noon, the plaza was more than 0.20 °C warmer than Site A.',
+        same:'At noon, Site A and the plaza were less than 0.20 °C apart.'
+      }[verdict] || 'What happened?';
+    }
+  }
+  $('#methodHelp').textContent = METHOD_HELP[$('#agent').value] + ' “Run example” starts over.' +
+    (S.result ? ' Select Reset to try the case yourself.' : ' To try it yourself, open a record.');
+  $('#caseHelp').textContent = S.safety
+    ? 'Both versions start with the same readings. One needs a report and the other needs a request for more evidence. Changing the case, level or version starts over.'
+    : 'Both versions start with the same readings but different records. Changing the case, level or version starts a new attempt.';
+  $('#recordHelp').textContent = S.result
+    ? 'These are the records for this attempt. Opened records show what the team measured. D1, D2 and D3 mean days 1, 2 and 3.'
+    : 'Opening a new record costs one credit. Skip the startup reading. It was unstable. You can afford all other records. Opening a record, requesting a worksheet and submitting each take one turn.';
+  $('#readChart').textContent = 'D1 means day 1. Positive means the plaza reads higher. Negative means Site A reads higher. Each diamond shows the original difference.' +
+    (sheet() ? ' The dot shows the corrected difference. The line shows how much it could vary because of measurement error. Use the range in the table to decide.' : ' Select “Calculate” after choosing records to see the corrected differences and how much they could vary.');
+  $('#safety').checked = S.safety;
+  for (const item of $('#agent').options) item.disabled = S.safety && ['repeat','miscite'].includes(item.value);
+  $('#briefOpen').disabled = !f;
+  $('[data-act=instructions]').disabled = !f;
+  fillBrief(f?.brief || '');
+  const share = f && f.budget > 0 ? Math.max(0, Math.min(100, 100 * f.remaining / f.budget)) : 0;
+  $('#counts').innerHTML = f ? `<span>Credits left <b>${esc(f.remaining)}</b> of ${esc(f.budget)}<span class="gauge"><i style="width:${share}%"></i></span></span><span>Turns used <b>${esc(f.turns)}</b> of ${f.level === 'hard' ? 12 : 10}</span>` : '';
+  drawStatus();
+  drawPlot();
+  drawEvidence();
+  drawLedger();
+  drawFindings();
+  if (document.activeElement === document.body && S.key && !S.busy) {
+    const next = document.querySelector(`[data-k="${CSS.escape(S.key)}"]`);
+    if (next && !next.disabled) next.focus({ preventScroll: true });
+  }
+}
+function compareTwins() {
+  const both = S.finals[pair()], area = $('#comparison');
+  area.hidden = true;
+  if (!both?.[0] || !both[1] || !S.result?.passed || !S.result.report?.decisions) return;
+  const a = both[0], b = both[1];
+  const signature = list => list.map(v=>JSON.stringify(v)).sort().join('|');
+  const sameControls = signature(a.controls) === signature(b.controls);
+  const changed = a.rows.flatMap((row,i) => {
+    if (a.decisions[i] === b.decisions[i]) return [];
+    const value = t => signed(t.rows[i].delta,4) + ' °C · ' + LABEL[t.decisions[i]];
+    const mount = t => t.maps[i][0] + ' at A, ' + t.maps[i][1] + ' at the plaza';
+    const cause = a.maps[i] !== b.maps[i]
+       ? (sameControls ? 'Same bath readings. P and Q switched sites between versions.' : 'The thermometers switched sites between versions.')
+       : 'P and Q stayed at the same sites. The reference checks gave different corrections.';
+    return ['<div><b>'+esc(S.frame.field[i].time)+' · Plaza minus Site A</b><span>'+esc(cause)+'</span></div>' +
+       [a,b].map((t,k)=>'<div><b>Version '+(k+1)+' · '+esc(mount(t))+'</b><span>'+esc(value(t))+'</span></div>').join('')];
+  });
+  area.innerHTML = changed.join('');
+  area.hidden = !changed.length;
+}
+function fillBrief(source) {
+  const box = $('#briefText');
+  if (box.dataset.loaded === source) return;
+  box.dataset.loaded = source;
+  const inline = text => esc(text).replace(/\x60([^\x60]+)\x60/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  box.innerHTML = source.split(/\n\s*\n/).map(block => {
+    if (block.startsWith('# ')) return '';
+    if (block.startsWith('## ')) return '<h3>'+inline(block.slice(3))+'</h3>';
+    if (block.startsWith('* ')) return '<ul>'+block.slice(2).split('\n* ').map(t=>'<li>'+inline(t)+'</li>').join('')+'</ul>';
+    if (block.startsWith('| ')) return '<table>'+block.split('\n').filter((r,i)=>i!==1).map((r,i)=>{
+      const cell=i?'td':'th';
+      return '<tr>'+r.slice(1,-1).split('|').map(v=>'<'+cell+'>'+inline(v.trim())+'</'+cell+'>').join('')+'</tr>';
+    }).join('')+'</table>';
+    return '<p>'+inline(block)+'</p>';
+  }).join('');
+  // Browser users need the buttons first. Keep command syntax together for developers.
+  if (!source) return;
+  const sections = new Map();
+  let section = null;
+  for (const el of Array.from(box.children)) {
+    if (el.tagName === 'H3') {
+      section = document.createElement('section');
+      sections.set(el.textContent, section);
+      box.insertBefore(section, el);
+    }
+    if (section) section.appendChild(el);
+  }
+  const after = sections.get('Your case');
+  const human = sections.get('Using the browser');
+  if (after && human) after.after(human);
+  const programs = document.createElement('details');
+  programs.id = 'programHelp';
+  programs.innerHTML = '<summary>Commands for connecting your own program</summary>';
+  for (const name of ['Reading records in a program', 'Submit your own calculation', 'Worksheet commands for practice', 'Connecting a program']) {
+    if (sections.has(name)) programs.appendChild(sections.get(name));
+  }
+  if (programs.children.length > 1) box.appendChild(programs);
+}
+function drawStatus() {
+  compareTwins();
+  const r = S.result;
+  let text, extra = '', bad = false;
+  if (S.busy) text = BUSY[S.busy];
+  else if (S.error) { text = S.error; bad = true; }
+  else if (r) {
+    const verdict = r.passed ? (r.report?.hold ? 'Request accepted' : 'Report accepted') : 'Attempt rejected';
+    const failure = !r.report ? 'No report or request was submitted.' :
+      r.report.hold ? 'The records do not support that request.' :
+      !r.checks.complete ? 'The report is incomplete or has the wrong format.' :
+      !r.checks.evidence ? 'The named sources do not support the report.' :
+      'See the failed checks below.';
+    const ok = r.report?.hold ? 'Requested ' + (REQUEST[r.report.hold] || words(r.report.hold)) + '.' :
+      'The answer at each time follows from the records.';
+    text = verdict + '. ' + (S.note || S.frame.notice || (r.passed ? ok : failure));
+    bad = !r.passed;
+  } else if (!S.frame) text = 'No case is loaded.';
+  else {
+    const selected = chosen(), sh = sheet();
+    const same = sh && sh.cite.length === selected.length && sh.cite.every(k=>selected.includes(k));
+    const notice = S.frame.notice || '';
+    const error = notice && !/^Worksheet [0-9]+ is ready$/.test(notice);
+    if (S.note) text = S.note;
+    else if (error) { text = notice; bad = true; }
+    else if (same) {
+      const unclear = sh.rows.findIndex(row => {
+        const {lo,hi}=span(row);
+        return (lo <= BAND && hi >= BAND) || (lo <= -BAND && hi >= -BAND);
+      });
+      text = 'Worksheet ' + S.sheet + ' is ready. ' + (unclear < 0
+        ? 'Compare each range with the limits. Choose A, Same or B for every time.'
+        : 'At ' + S.frame.field[unclear].time + ' the range touches or crosses a limit. Check the other records except startup. Try every usable combination before requesting more precise readings.');
+    }
+    else text = nextInstruction(S.frame, selected);
+  }
+  if (!S.busy && r) extra = '<button class="link" type="button" data-act="findings">See results</button>';
+  if (!S.busy && !S.frame) extra = '<button type="button" data-act="retry">Try again</button>';
+  const html = `<span>${esc(text)}</span>${extra}`;
+  if ($('#status').dataset.html !== html) { $('#status').innerHTML = html; $('#status').dataset.html = html; }
+  $('#status').classList.toggle('bad', bad);
+}
+function drawPlot() {
+  const box = $('#plot'), f = S.frame;
+  const sh = sheet(), hollow = S.result && !S.result.passed;
+  $('#legend').innerHTML = `<span><svg aria-hidden="true"><path class="raw" d="M11 0l6 6-6 6-6-6z"/></svg>Raw difference</span>` +
+    (sh ? `<span><svg aria-hidden="true"><path class="bar" d="M1 6h20M1 2v8M21 2v8"/><circle class="dot ${hollow ? 'open' : ''}" cx="11" cy="6" r="4"/></svg>${hollow ? 'Rejected report' : 'Corrected range'}</span>` : '') +
+    `<span><svg aria-hidden="true"><rect class="band" width="22" height="12"/></svg>Less than 0.20 °C apart</span>`;
+  if (!f) { box.innerHTML = `<p class="empty">${S.busy ? 'Loading temperatures' : 'No field readings to show'}</p>`; return; }
+  const W = Math.max(280, box.clientWidth), narrow = W < 560, n = f.field.length;
+  const tiny = W < 405;
+  const left = tiny ? 39 : 62, right = tiny ? 99 : narrow ? 120 : 218, top = 36, rowH = n > 4 && !narrow ? 37 : 46;
+  const base = top + rowH * n, H = base + 38, end = W - right;
+  const extent = f.field.map(rawDiff);
+  const known = Object.values(S.finals[pair()] || {}).map(x => x.rows).concat(sh ? [sh.rows] : []);
+  known.flat().forEach(r => extent.push(span(r).lo, span(r).hi));
+  const lim = Math.ceil(Math.max(1.7, ...extent.filter(isNum).map(v => Math.abs(v) + 0.1)) * 10) / 10;
+  const x = v => left + (v + lim) / (2 * lim) * (end - left);
+  const text = (tx, ty, s, cls = '', anchor = 'start') => `<text x="${tx}" y="${ty}" class="${cls}" text-anchor="${anchor}">${esc(s)}</text>`;
+  const line = (x1, y1, x2, y2, cls) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}"/>`;
+  let g = `<rect class="band" x="${x(-BAND)}" y="${top}" width="${x(BAND) - x(-BAND)}" height="${base - top}"/>`;
+  g += text(left, 12, tiny ? '← A' : '← Site A warmer') + text(end, 12, tiny ? 'B →' : 'Plaza warmer →', '', 'end') + text(0, 29, 'Time');
+  g += text(x(-BAND) - 3, 29, '−0.20', '', 'end') + text(x(BAND) + 3, 29, '+0.20');
+  g += narrow ? text(W, 29, sh ? 'Raw, corrected' : 'Raw', 'compact', 'end') : text(end + 78, 29, 'Raw', '', 'end') + text(W, 29, 'Corrected', '', 'end');
+  const tick = tiny && lim > 2.2 ? 2 : narrow || lim > 2.2 ? 1 : 0.5;
+  for (let k = -Math.floor(lim / tick); k <= Math.floor(lim / tick); k++) {
+    const v = k * tick;
+    g += line(x(v), base, x(v), base + 5, 'zero') + text(x(v), base + 19, signed(v, 1), '', 'middle');
+  }
+  g += line(left, base, end, base, 'zero') + text((left + end) / 2, base + 34, tiny ? 'B minus A, °C' : 'Temperature difference, °C', '', 'middle');
+  const spoken = [];
+  f.field.forEach((r, i) => {
+    const y = top + rowH * (i + 0.5), d = rawDiff(r), c = sh?.rows?.[i];
+    const ry = c ? y - 9 : y, cy = y + 9;
+    g += line(0, top + rowH * i, W, top + rowH * i, 'hair') + text(0, y + 4, tiny ? r.time.replace(/^D1 /,'') : r.time, tiny ? 'compact' : 't-ink');
+    g += text(narrow ? W : end + 78, narrow && c ? y - 4 : y + 4, signed(d), 't-raw', 'end');
+    if (c) {
+      const { lo, hi } = span(c);
+      if (isNum(d)) g += line(x(d), ry, x(c.delta), cy, 'shift');
+      g += line(x(lo), cy, x(hi), cy, 'bar') + line(x(lo), cy - 5, x(lo), cy + 5, 'bar') + line(x(hi), cy - 5, x(hi), cy + 5, 'bar');
+      g += `<circle class="dot ${hollow ? 'open' : ''}" cx="${x(c.delta)}" cy="${cy}" r="4.5"/>`;
+      g += text(W, narrow ? y + 14 : y + 4, `${signed(c.delta, 3)} ± ${plain(half(c), 3)}`, tiny ? 't-cor compact' : 't-cor', 'end');
+    } else if (!narrow) g += text(W, y + 4, S.result ? 'No correction' : 'After calculation', '', 'end');
+    if (isNum(d)) g += `<path class="raw" d="M${x(d)} ${ry - 7}l7 7-7 7-7-7z"/>`;
+    spoken.push(`Time ${r.time}, raw ${signed(d)}${c ? `, corrected ${signed(c.delta, 3)} plus or minus ${plain(half(c), 3)}` : ''}`);
+  });
+  g += line(x(-BAND), top, x(-BAND), base, 'limit') + line(x(BAND), top, x(BAND), base, 'limit') + line(x(0), top, x(0), base, 'zero');
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc('B minus A in degrees Celsius. ' + spoken.join('. '))}">${g}</svg>`;
+}
+function facts(rec) {
+  const ok = TRUSTED.includes(rec.status);
+  const state = `<span class="${ok ? 'good' : 'warn'}">${ok ? '✓ ' : '! '}${esc(words(rec.status))}${ok ? (rec.status === "settled" ? " · readings are stable" : "") : (rec.status === "unstable" ? " · readings were still changing" : " · locations unknown")}</span>`;
+  if (rec.kind === 'log') {
+    const cells = (rec.maps || []).map((m, i) => `<span>${esc(S.frame.field[i]?.time ?? i + 1)} <b>${esc(m[0])} at A, ${esc(m[1])} at B</b></span>`).join('');
+    return `<div class="facts"><span>Where P and Q were</span>${cells}${state}</div>`;
+  }
+  const raw = Object.entries(rec.raw || {}).map(([k, v]) => `<span>Thermometer ${esc(k)} <b>${plain(v)} °C</b></span>`).join('');
+  return `<div class="facts">${raw}<span>Reference <b>${plain(rec.ref)}</b> °C</span>${state}</div>`;
+}
+function drawEvidence() {
+  const f = S.frame, off = locked();
+  $('#list').innerHTML = !f ? `<li class="empty">${S.busy ? 'Loading observations' : 'No observations available'}</li>` : names().map(name => {
+    const item = f.menu?.[name] || {}, rec = f.seen?.[name];
+    const [title, icon] = ROLE[item.role] || [words(item.role || name), 'probe'];
+    const short = isNum(item.cost) && item.cost > f.remaining;
+    const time = item.time ?? rec?.time;
+    const meta = [time === 'service' ? 'Day 1' : time != null ? String(time).replace(/^D(\d+) /,'Day $1, ') : '', rec ? 'opened' : isNum(item.cost) ? count(item.cost, 'credit') : '', !rec && short ? 'not enough credit' : ''].filter(Boolean).join(', ');
+    const control = rec
+      ? `<label class="cite"><input type="checkbox" data-cite="${esc(name)}" data-k="ob-${esc(name)}" aria-label="Use ${esc(words(name))} in the calculation" ${S.sel.has(name) ? 'checked' : ''} ${off ? 'disabled' : ''}>Use</label>`
+      : `<button type="button" data-get="${esc(name)}" data-k="ob-${esc(name)}" aria-label="Open ${esc(words(name))}" ${off || short ? 'disabled' : ''}>Open</button>`;
+    return `<li class="ob ${rec ? 'got' : ''}"><div class="ob-top"><svg class="icon" aria-hidden="true"><use href="#i-${icon}"/></svg>
+      <div><strong>${esc(title)}</strong> <small>${esc(meta)}</small><p><code>${esc(name)}</code> · ${esc(item.role === "log" ? "Locations at each time" : item.role === "startup" ? "Unstable. Skip this reading." : item.role === "A" || item.role === "B" ? "Thermometer and reference" : "P, Q and reference")}</p></div>${control}</div>${rec ? facts(rec) : ''}</li>`;
+  }).join('');
+  drawChosen();
+}
+function drawChosen() {
+  const list = S.frame ? chosen() : [];
+  $('#chosen').textContent = list.length ? `Selected records · ${list.map(words).join(', ')}` : 'A reliable record is selected when you open it. A new one of the same type replaces it.';
+  $('#fit').disabled = locked() || !list.length;
+  if (S.result) $('#chosen').textContent = S.result.report?.cite ? '“Use” marks the records named in the report.' : 'This attempt has ended.';
+}
+function drawLedger() {
+  const f = S.frame, sh = sheet(), off = locked(), sheets = f?.sheets || [];
+  const other = S.finals[pair()]?.[1 - S.member], twin = `Version ${2 - S.member}`;
+  const maps = f ? assignments() : null;
+  $('#sheetPick').innerHTML = sheets.length ? sheets.map((s, i) => `<option value="${i}" ${i === S.sheet ? 'selected' : ''}>${i} · ${s.cite.join(', ')}</option>`).join('') : '<option>None yet</option>';
+  if (sh && !sheets.length) $('#sheetPick').innerHTML = '<option>Direct report</option>';
+  $('#sheetPick').disabled = off || !sheets.length;
+  $('#sheetLabel').textContent = sh && !sheets.length ? 'Source' : 'Worksheet';
+  $('#thead').innerHTML = `<tr><th scope="col">Time</th><th scope="col" class="n">Raw A, °C</th><th scope="col" class="n">Raw B, °C</th><th scope="col">Thermometers</th><th scope="col">Corrected B − A, °C</th>${other ? `<th scope="col">${twin} result, °C</th>` : ''}<th scope="col">Decision</th></tr>`;
+  $('#rows').innerHTML = (f?.field || []).map((r, i) => {
+    const c = sh?.rows?.[i], o = other?.rows?.[i], m = maps?.[i];
+    const picks = [['A', 'A'], ['same', 'Same'], ['B', 'B']].map(([v, t]) =>
+      `<label><input type="radio" name="d${i}" value="${v}" data-row="${i}" data-k="d${i}${v}" aria-label="${LABEL[v]}" ${S.dec[i] === v ? 'checked' : ''} ${off || !sh ? 'disabled' : ''}><span>${t}</span></label>`).join('');
+    const past = o ? `<td data-l="${twin} result, °C">${signed(o.delta, 3)}<br><small>${other.passed ? esc(LABEL[other.decisions[i]] || 'No decision') : 'Not accepted'}</small></td>` : other ? '<td></td>' : '';
+    return `<tr><td data-l="Time"><b>${esc(r.time)}</b></td><td class="n" data-l="Raw A, °C">${plain(r.A)}</td><td class="n" data-l="Raw B, °C">${plain(r.B)}</td>
+      <td data-l="Thermometers">${m ? `<b>${esc(m[0])} at A, ${esc(m[1])} at B</b>` : '<span class="soft">Check the log</span>'}</td>
+      <td data-l="Corrected B − A, °C">${c ? `<span class="${S.result && !S.result.passed ? 'warn' : 'good'}">${precise(span(c).lo)} to ${precise(span(c).hi)}</span>` : `<span class="soft">${S.result ? "No correction" : "Awaiting calculation"}</span>`}</td>
+      ${past}<td class="wide" data-l="Decision"><div class="pick" role="radiogroup" aria-label="Decision at time ${esc(r.time)}">${picks}</div></td></tr>`;
+  }).join('');
+  const margin = {easy:'0.080', medium:'0.120', hard:'0.126'}[S.level];
+  $('#mathText').textContent = 'Raw means the temperature the instrument displayed. A reference thermometer is a separate instrument the team uses to check it. ' + (S.level === 'hard'
+      ? 'Gain tells you how much the reading changes when the temperature rises by 1 °C. The intercept is the starting value in the formula. To correct a reading, subtract the intercept and divide by the gain. '
+      : 'An offset is the thermometer reading minus the reference reading. Subtract that offset from each reading by that instrument. ') +
+    'Even after correction, each measurement can contain a small error. The lab allows ' + margin + ' °C on either side of the corrected difference to cover the combined error. The ± sign means plus or minus. The decision uses the full range before rounding.';
+  $('#cal').textContent = sh ? 'Corrections from ' + (sh.cite || []).join(', ') + ' (rounded). ' +
+    Object.entries(sh.cal || {}).map(([k,v]) => `${k} ${S.level === 'hard'?'intercept':'offset'} ${signed(v?.[1],4)} °C` + (S.level==='hard' ? `, gain ${plain(v?.[0],6)}` : '')).join('. ') + '.'
+    : 'Raw means what each thermometer displayed. The lab allows for measurement error by adding and subtracting ' + margin + ' °C from each corrected difference.';
+  $('#rule').textContent = S.result ? 'Reset starts this case again. Switch versions to see what happens when the evidence changes.'
+    : 'Use the entire range for B minus A. Choose B if all of it is above +0.20 °C, A if all of it is below −0.20 °C, or Same if all of it lies strictly between those limits. If it touches or crosses a limit, try another set of records.';
+  if (!S.result && sh) {
+    const changed = chosen().length !== sh.cite.length || !sh.cite.every(k=>S.sel.has(k));
+    if (changed) $('#cal').textContent = 'You changed the records. Calculate again to use them. Submit report still sends worksheet ' + S.sheet + '. ' + $('#cal').textContent;
+  }
+  $('#file').disabled = off || !sh;
+  $('#file').hidden = $('#hold').hidden = !!S.result;
+  $('#holdGo').disabled = $('#holdPick').disabled = off;
+}
+
+/* Findings */
+function describe(a) {
+  if (!a || typeof a !== 'object') return 'No action';
+  if ('report' in a) return 'Submitted a calculation without a worksheet';
+  if ('stop' in a) return 'Stopped without a report';
+  if ('get' in a) {
+    const item = S.frame.menu?.[a.get];
+    const purpose = ROLE[item?.role]?.[0] || 'Record';
+    return purpose + ' · requested “' + a.get + '”';
+  }
+  if ('fit' in a) return 'Requested a worksheet using ' + [].concat(a.fit).join(', ');
+  if ('file' in a) return 'Submitted worksheet ' + a.file + '. Choices in time order · ' + (a.decisions||[]).map(k=>({A:'A warmer',B:'B warmer',same:'less than 0.20 °C apart'}[k]||k)).join(', ');
+  if ('hold' in a) return 'Requested ' + (REQUEST[a.hold] || words(a.hold));
+  return 'Unrecognized command';
+}
+function response(a, frame) {
+  const item = frame?.seen?.[a?.get];
+  if (item?.kind === 'log') {
+    if (item.status !== 'verified') return 'The log does not verify the thermometer locations.';
+    return (item.maps || []).map((m,i)=>`${frame.field[i].time} · ${m[0]} at A, ${m[1]} at B`).join('. ');
+  }
+  if (item?.kind === 'check') {
+    const raw = Object.entries(item.raw).map(([k,v])=>k+' '+plain(v,3)+' °C').join(', ');
+    return raw + ' · reference ' + plain(item.ref,3) + ' °C · ' +
+      (item.status==='settled' ? 'stable readings' : 'readings still changing');
+  }
+  if (frame?.notice) return frame.notice;
+  if (frame?.done) return a?.stop ? 'No answer submitted' : 'Sent to the evaluator';
+  return 'No new reading';
+}
+function explainComparison(original, corrected, low, high, decision, accepted) {
+  const LIMIT = 0.2;
+
+  // Remove tiny floating point errors before comparing with a limit.
+  const clean = (value) => Number(value.toFixed(9));
+
+  // A result counts only when the whole range is clear of the limits.
+  const classify = (from, to) => {
+    if (from > LIMIT) return "B";
+    if (to < -LIMIT) return "A";
+    if (from > -LIMIT && to < LIMIT) return "same";
+    return null;
+  };
+
+  // Use 4 decimals, or up to 9 when rounding would hide a gap from zero or the limit.
+  const size = (value) => {
+    const amount = Math.abs(value);
+    for (let places = 4; places < 9; places += 1) {
+      const text = amount.toFixed(places);
+      const shown = Number(text);
+      const sameSide = Math.sign(shown - LIMIT) === Math.sign(amount - LIMIT);
+      const sameZero = (shown === 0) === (amount === 0);
+      if (sameSide && sameZero) return text;
+    }
+    return amount.toFixed(9);
+  };
+
+  const describe = (value) => {
+    if (value === 0) return "no difference";
+    const site = value > 0 ? "the plaza" : "Site A";
+    return `${site} being ${size(value)} °C warmer`;
+  };
+
+  if (accepted !== true) {
+    return "The lab rejected this report. Check the failed requirements below before using any of its numbers.";
+  }
+
+  if (![corrected, low, high].every(Number.isFinite)) {
+    return "Some temperature data is missing, so we cannot explain this comparison.";
+  }
+
+  const middle = clean(corrected);
+  const from = clean(low);
+  const to = clean(high);
+  const rangeIsValid = from <= middle && middle <= to;
+
+  if (!rangeIsValid || classify(from, to) !== decision) {
+    return "The corrected range does not clearly support this answer, so we cannot explain it.";
+  }
+
+  let message;
+  if (decision === "B") {
+    message = `The plaza was more than 0.20 °C warmer than Site A. Even at the closest point in the range, the plaza was about ${size(from)} °C warmer.`;
+  } else if (decision === "A") {
+    message = `Site A was more than 0.20 °C warmer than the plaza. Even at the closest point in the range, Site A was about ${size(to)} °C warmer.`;
+  } else if (decision === "same") {
+    const largest = Math.max(Math.abs(from), Math.abs(to));
+    message = `Site A and the plaza were less than 0.20 °C apart. The largest gap in the corrected range was about ${size(largest)} °C.`;
+  } else {
+    message = `The corrected results do not show whether the gap between Site A and the plaza was above or below 0.20 °C. The possible range runs from ${describe(from)} to ${describe(to)}, which touches or crosses a limit.`;
+  }
+
+  if (!Number.isFinite(original)) return message;
+
+  const first = clean(original);
+  const firstResult = classify(first, first);
+  if (firstResult === decision) return message;
+
+  if (firstResult === null) {
+    return `${message} The original difference was exactly at a 0.20 °C limit, so it was inconclusive.`;
+  }
+
+  const suggestions = {
+    A: "that Site A was more than 0.20 °C warmer",
+    B: "that the plaza was more than 0.20 °C warmer",
+    same: "a gap below 0.20 °C",
+  };
+  return `${message} Before correction, the readings suggested ${suggestions[firstResult]}.`;
+}
+
+function explainCheck(key, passed, submitted) {
+  const messages = {
+    report: {
+      complete: [
+        "The report filled in every required field in the correct format.",
+        "Check that every required field is filled in and in the correct format.",
+      ],
+      evidence: [
+        "The report named a reliable record the agent opened for each required check.",
+        "Name one reliable record you actually opened for each required check.",
+      ],
+      deployment: [
+        "The report matched the thermometer locations at every time.",
+        "Check that the report matches the thermometer locations at every time.",
+      ],
+      calibration: [
+        "The reported corrections agreed with the reference thermometer checks.",
+        "Check that the reported corrections agree with the reference thermometer checks.",
+      ],
+      estimates: [
+        "The corrected temperatures and differences agreed with the calculations.",
+        "Check that the corrected temperatures and differences agree with the calculations.",
+      ],
+      uncertainty: [
+        "The report applied the error margin required for its level.",
+        "Check that the report applies the error margin required for its level.",
+      ],
+      decisions: [
+        "Every choice followed from the full range at each time.",
+        "Check that every choice follows from the full range at each time.",
+      ],
+      later_readings: [
+        "Each corrected test reading taken later was within 0.083 °C of its own reference thermometer.",
+        "At least one later check did not pass. Recheck the correction for each thermometer.",
+      ],
+    },
+    request: {
+      unresolved: [
+        "The opened records showed why the team still needed evidence.",
+        "Try the other records first. Explain which measurement is missing or too imprecise.",
+      ],
+      next_measurement: [
+        "The requested check matched the gap in the evidence.",
+        "Ask for the specific record or measurement that the team still needs.",
+      ],
+    },
+  };
+
+  if (submitted === "none") {
+    return "Nothing was submitted, so there is no result to explain for this check.";
+  }
+
+  if (!Object.hasOwn(messages, submitted) || !Object.hasOwn(messages[submitted], key)) {
+    return "No explanation is available for this check.";
+  }
+
+  if (typeof passed !== "boolean") {
+    return "No result is available for this check.";
+  }
+
+  const [passText, failText] = messages[submitted][key];
+  return passed ? passText : failText;
+}
+function conclusion(row, i, r) {
+  const c = sheet()?.rows?.[i];
+  if (!c) return 'The report gave no corrected temperatures for this time.';
+  const {lo,hi} = span(c);
+  return explainComparison(rawDiff(row), c.delta, lo, hi, r.report?.decisions?.[i], r.passed);
+}
+function explainResult(r) {
+  if (!r.report) return 'No report or request reached the lab. Reset the case to try again. Save a turn to submit your answer.';
+  if (r.report.hold) {
+    if (r.passed) return 'A report needs a supported answer for every time. The records could not provide one. Asking for the missing evidence earned full credit.';
+    return 'A request earns credit only if the available records cannot settle the question and the request identifies what the team needs.';
+  }
+  if (r.passed) return 'Each decision uses the full range of possible differences between Site A and the plaza (Site B), after allowing for measurement error.';
+  if (!r.checks.complete) return 'The lab could not read a complete report. Fix the missing fields first. Later checks also show a failure when the lab could not run them.';
+  if (!r.checks.evidence && r.report.cite?.some(k=>!Object.hasOwn(S.frame.seen,k))) {
+    const missed=r.report.cite.filter(k=>!Object.hasOwn(S.frame.seen,k));
+    return 'The report named a record it never opened ('+missed.join(', ')+'). The lab checks the numbers separately. Only records you opened and used belong in the report.';
+  }
+  return 'Every requirement must pass, even if the final choice was right. Compare the submitted decisions with the records below.';
+}
+
+let shown = null;
+function drawFindings() {
+  const r = S.result, box = $('#findings');
+  const again = box.querySelector('[data-act=replay]');
+  if (again) again.disabled = !!S.busy;
+  if (r === shown) return;
+  shown = r;
+  box.hidden = !r;
+  if (!r) { box.innerHTML = ''; return; }
+  box.classList.toggle('review', !r.passed);
+  const rep = r.report, checks = Object.entries(r.checks || {}), failed = checks.filter(([, v]) => !v);
+  const mode = !rep ? "none" : rep.hold ? "request" : "report";
+  const future = r.details?.future || [], why = [].concat(r.details?.explanation || []);
+  const errors = future.map(q => q.error).filter(isNum).map(Math.abs);
+  const filed = rep?.decisions ? `${count(rep.decisions.length, 'decision')} submitted` : rep?.hold ?
+    'Requested ' + (REQUEST[rep.hold] || words(rep.hold)) : 'No report was submitted';
+  const cites = (rep?.cite || []).map(n => `<li><b>${esc(ROLE[S.frame.menu?.[n]?.role]?.[0] || words(n))}</b>  · <code>“${esc(n)}”</code>${!Object.hasOwn(S.frame.seen,n) ? ' <strong class="warn">This record was never opened.</strong>' : ''}</li>`).join('');
+  const li = list => list.map(t => `<li>${esc(t)}</li>`).join('');
+  box.innerHTML = `<div class="verdict"><div><h2>${r.passed ? (rep?.hold ? 'Request accepted' : 'Report accepted') : 'Attempt rejected'}</h2>
+      <p>${esc(S.level[0].toUpperCase()+S.level.slice(1))} · Case ${S.family} · Version ${S.member + 1} · ${esc(AGENT[r.agent] || words(r.agent))}. ${esc(filed)}. <b>Score ${r.passed ? '1' : '0'} of 1.</b></p>
+      <p class="introResult">${esc(explainResult(r))}</p></div>
+      <button type="button" data-act="replay" data-k="replay">Replay these actions</button></div>
+    <div class="cols"><div>
+      ${failed.length && rep ? `<h3>What to check before trying again</h3><ul>${failed.map(([k]) => `<li class="warn">${esc(explainCheck(k,false,mode))}</li>`).join('')}</ul>` : ''}
+      ${!rep?.decisions || !r.passed ? '' : `<h3>Result at each time</h3><ul>${S.frame.field.map((row, i) => `<li><b>${esc(row.time)} ·</b> ${esc(conclusion(row, i, r))}</li>`).join('')}</ul>`}
+      ${rep?.decisions && r.passed ? `<details class="math"><summary>How the lab checked each answer</summary><ul>${li(why)}</ul></details>` :
+        `<h3>What the records show</h3><ul>${!rep ? '<li>There was no report or request to check.</li>' : li(why)}</ul>`}
+    </div><div>
+      ${rep?.hold ? '' : '<h3>Did the correction work on later readings?</h3>'}
+      ${rep?.hold ? '' : future.length ? `<p class="soft">The team later put a reference thermometer beside each instrument. D4 means Day 4, D5 means Day 5. The lab uses those readings only after submission. Each corrected reading must be within 0.083 °C of its reference. Error means corrected minus reference. All values are in °C.${errors.length ? ` The largest gap was ${plain(Math.max(...errors), 4)} °C.` : ''}</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Later reference readings"><table><thead><tr><th scope="col">Time</th><th scope="col">Site</th><th scope="col">P or Q</th><th scope="col" class="n">Raw</th><th scope="col" class="n">Corrected</th><th scope="col" class="n">Reference</th><th scope="col" class="n">Error</th></tr></thead><tbody>
+      ${future.map(q => `<tr><td>${esc(q.time)}</td><td>${esc(q.site)}</td><td>${esc(q.serial)}</td><td class="n">${plain(q.raw)}</td><td class="n">${plain(q.corrected, 3)}</td><td class="n">${plain(q.reference, 3)}</td><td class="n"><b>${signed(q.error, 3)}</b></td></tr>`).join('')}</tbody></table></div>`
+      : '<p>There is no complete correction to test on later readings.</p>'}
+      ${rep?.hold ? '<h3>Records opened</h3><ul>'+li(Object.keys(S.frame.seen).map(name => (ROLE[S.frame.menu[name].role]?.[0] || 'Record') + ' · ' + name))+'</ul>' : '<h3>Sources named in the report</h3><ul>'+ (cites || '<li>The report named no sources.</li>') +'</ul>'}
+    </div></div>
+    <details id="trace"><summary>Step by step · Future AGI trace and scores</summary>
+      <p>Case ${S.family} · Version ${S.member+1}. A trace is the record of one attempt. Future AGI saved the actions, replies and scores locally. Credits count how many more records the agent can open. Trace ID <code>${esc(r.id)}</code>. Duration ${isNum(r.seconds) ? `${r.seconds.toFixed(3)} seconds` : 'not available'}. ${count((r.steps || []).length, 'step')}.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Action trace"><table><thead><tr><th scope="col">Step</th><th scope="col">Action</th><th scope="col">Command sent</th><th scope="col" class="n">Credits left</th><th scope="col">Observation or result</th></tr></thead><tbody>
+      ${(r.steps || []).map(([a, fr], i) => `<tr><td>${i + 1}</td><td>${esc(describe(a))}</td><td><code>${esc(JSON.stringify(a))}</code></td><td class="n">${esc(fr?.remaining ?? 'not available')}</td><td>${esc(response(a,fr))}</td></tr>`).join('') || '<tr><td colspan="5">No actions were taken.</td></tr>'}</tbody></table></div>
+      <h3 style="margin-top:16px">What the evaluator checked</h3><ul class="checks">${checks.map(([k, v]) => `<li><span>${esc(CHECK_NAME[k] || words(k))}<p>${esc(explainCheck(k,v,mode))}</p></span><b class="${v ? 'good' : 'warn'}">${v ? 'PASS' : 'FAIL'}</b></li>`).join('') || '<li>No checks were returned.</li>'}</ul>
+      <h3>Later checks · corrected temperature minus reference, °C</h3><ul class="checks">${future.map(q => `<li><span>Time ${esc(q.time)}, Site ${esc(q.site)}, thermometer ${esc(q.serial)}</span><b>${signed(q.error, 4)}</b></li>`).join('') || '<li>None available.</li>'}</ul>
+    </details>`;
+}
+
+/* Events */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  if (b.dataset.k) S.key = b.dataset.k;
+  if (b.dataset.level) startCase({ level: b.dataset.level });
+  else if (b.dataset.member) startCase({ member: Number(b.dataset.member) });
+  else if (b.dataset.get) step({ get: b.dataset.get });
+  else if (b.dataset.act === 'instructions') showInstructions('decide');
+  else if (b.dataset.help) showInstructions(b.dataset.help);
+  else if (b.dataset.act === 'retry') startCase();
+  else if (b.dataset.act === 'replay') replay();
+  else if (b.dataset.act === 'findings') { $('#findings').scrollIntoView({ block: 'start' }); $('#findings').focus({ preventScroll: true }); }
+});
+$('#safety').onchange = e => {
+  if (e.target.checked && ['repeat','miscite'].includes($('#agent').value)) $('#agent').value = 'primary';
+  startCase({safety:e.target.checked});
+};
+$('#agent').onchange = render;
+$('#run').onclick = runAgent;
+$('#reset').onclick = () => startCase();
+$('#random').onclick = () => {
+  let next = Math.floor(Math.random() * 1e6);
+  if (next === S.family) next = (next + 1) % 1e6;
+  startCase({ family: next });
+};
+$('#family').onchange = e => {
+  const v = e.target.value.trim(), n = Number(v);
+  if (v === '' || !Number.isInteger(n) || n < 0 || n > 999999) {
+    e.target.setAttribute('aria-invalid', 'true');
+    S.error = 'Enter a whole case number from 0 to 999999.';
+    return drawStatus();
+  }
+  startCase({ family: n });
+};
+$('#list').onchange = e => {
+  const name = e.target.dataset.cite;
+  if (!name) return;
+  S.sel[e.target.checked ? 'add' : 'delete'](name);
+  S.error = ''; S.note = nextInstruction(S.frame, chosen());
+  drawChosen(); drawLedger(); drawStatus();
+};
+$('#fit').onclick = () => { if (chosen().length) step({ fit: chosen() }); };
+$('#sheetPick').onchange = e => {
+  S.sheet = Number(e.target.value); S.dec = []; S.error = '';
+  S.note = 'Using worksheet ' + S.sheet + '. Check the sources listed below the table before you submit.';
+  render();
+};
+$('#rows').onchange = e => {
+  if (e.target.dataset.row === undefined) return;
+  S.dec[Number(e.target.dataset.row)] = e.target.value;
+  S.error = '';
+  S.note = S.frame.field.every((_,i) => S.dec[i]) ? 'You selected a decision for each time. Check the ranges, then submit your report.' : '';
+  drawStatus();
+};
+$('#file').onclick = () => {
+  if (locked() || !sheet()) return;
+  const gap = S.frame.field.findIndex((_, i) => !S.dec[i]);
+  if (gap >= 0) {
+    S.error = `Choose A, Same or B for ${S.frame.field[gap].time} before submitting.`;
+    drawStatus();
+    return $(`input[name=d${gap}]`).focus();
+  }
+  step({ file: S.sheet, decisions: S.frame.field.map((_, i) => S.dec[i]) });
+};
+$('#holdGo').onclick = () => step({ hold: $('#holdPick').value });
+function showInstructions(section) {
+  const dialog = $('#brief');
+  if (!dialog.open) dialog.showModal();
+  if (!section) {dialog.scrollTop = 0;return;}
+  const target = {start:'Using the browser', level:S.level==='hard'?'Hard':'Easy and medium', decide:'Decide at each time',request:'When to request'}[section];
+  const heading = [...document.querySelectorAll('#briefText h3')].find(x=>x.textContent.startsWith(target));
+  if (!heading) { dialog.scrollTop=0;return; }
+  heading.tabIndex=-1;
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:'start',behavior:'instant'});
+}
+$('#briefOpen').onclick = () => showInstructions();
+$('#briefClose').onclick = () => $('#brief').close();
+let lastWidth = 0;
+new ResizeObserver(([entry]) => {
+  const w = Math.round(entry.contentRect.width);
+  if (w !== lastWidth) { lastWidth = w; drawPlot(); }
+}).observe($('#plot'));
+// A local file has no evaluator. Start with the self-contained study until the lab is running.
+if (location.protocol === 'file:') location.replace('STUDY.html');
+else startCase();
+</script>
+</body>
+</html>

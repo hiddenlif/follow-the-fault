@@ -1,0 +1,764 @@
+{
+  "id": "f310d1279a9a46668fa0e00789ca1a6c",
+  "agent": "alt",
+  "level": "hard",
+  "opening": {
+    "level": "hard",
+    "field": [
+      {
+        "time": "D1 09:00",
+        "A": 26.232,
+        "B": 25.636
+      },
+      {
+        "time": "D1 11:00",
+        "A": 24.254,
+        "B": 23.79
+      },
+      {
+        "time": "D1 15:00",
+        "A": 22.663,
+        "B": 22.451
+      }
+    ],
+    "menu": {
+      "cold": {
+        "cost": 1,
+        "role": "low",
+        "description": "Compare P and Q with the reference in a bath kept at a low temperature",
+        "time": "D2 09:00"
+      },
+      "cool": {
+        "cost": 1,
+        "role": "low",
+        "description": "Compare P and Q with the reference in a bath kept at a low temperature",
+        "time": "D2 14:00"
+      },
+      "warm": {
+        "cost": 1,
+        "role": "high",
+        "description": "Compare P and Q with the reference in a bath kept at a high temperature",
+        "time": "D3 10:00"
+      },
+      "hot": {
+        "cost": 1,
+        "role": "high",
+        "description": "Compare P and Q with the reference in a bath kept at a high temperature",
+        "time": "D3 15:00"
+      },
+      "early": {
+        "cost": 1,
+        "role": "startup",
+        "description": "Startup reading before the temperature stabilized. Skip this record.",
+        "time": "D2 08:00"
+      },
+      "log": {
+        "cost": 1,
+        "role": "log",
+        "description": "Look up which thermometer was at Site A and which was at the plaza at each time",
+        "time": "service"
+      }
+    },
+    "budget": 5,
+    "remaining": 5,
+    "turns": 0,
+    "seen": {},
+    "sheets": [],
+    "notice": "",
+    "done": false,
+    "brief": "**Calculate your own report.** Worksheet commands are disabled. Open records with `get`. Send `report` with your calculations or `hold` to request specific missing evidence. You cannot use `fit` or `file`.\n\n# Follow the Fault | How to compare the two sites\n\n**An example of the question**\n\nA research team is comparing temperatures at two locations. At noon, the thermometer in the plaza reads 0.322 \u00b0C higher than the thermometer at Site A.\n\nHowever, either thermometer could be reading too high or too low.\n\n**Can you determine whether the plaza was actually more than 0.20 \u00b0C warmer than Site A?**\n\n## Your case\n\nUse the readings in your case. The numbers and times can differ from the example. For browser controls, see **Using the browser**. For software commands, see **Reading records in a program**. These are simulated measurements. The team wants to know which differences are large enough to report. A misleading reading could send it to investigate the wrong place.\n\n**A and B are places. Site B is the plaza. P and Q are thermometers.** \u201cRaw\u201d means what a thermometer displayed. To find out how far off it was, compare it with a separate thermometer the team uses as a reference. Use a check only if the team read the thermometer being tested and the reference thermometer at the same place and time, after both readings stabilized.\n\nCompare the sites at **every time on Day 1**. Decide whether Site A or the plaza was warmer by more than 0.20 \u00b0C, or whether the sites were less than 0.20 \u00b0C apart. Allow for measurement error. If you cannot settle every time, identify the exact evidence the team still needs. All temperatures and differences are in degrees Celsius (\u00b0C). Writing 0.200 instead of 0.20 does not change the limit.\n\n## Records, credits and turns\n\nD1 means Day 1, when the team measured both sites at the same times. On Days 2 and 3 it checked the instruments. Each thermometer keeps the same pattern of error throughout the exercise. That is why its later checks can help correct its earlier readings.\n\n| Level | Records for one calculation | Credits | Turns |\n| --- | --- | ---: | ---: |\n| Easy | One check at Site B | 2 | 10 |\n| Medium | One check at A and one at B | 4 | 10 |\n| Hard | One verified location log, one low bath and one high bath | 5 | 12 |\n\nOn hard, a bath is a container of liquid kept at one temperature so the team can test the thermometers together. The log records which thermometer was at each site.\n\n* **Credits** limit how many records you can open. Each new record costs one credit, including startup. You can afford every record except startup. Opening the same record again gives the same readings at no extra credit cost.\n* **Turns** limit how many actions you can send. Opening a record, asking for a worksheet and submitting each take one turn. A repeated request or a rejected command also takes a turn. A rejected command uses no credits. Changing checkboxes or choosing answers on screen costs nothing. Save one turn to submit.\n* You can open records in any order. Use one reliable record of each required type. If the readings were still changing, try the other check of that type.\n\n## Reading records in a program\n\nRead `field` in time order. Each row gives the two displays at the same moment. Choose records by their purpose (`role`) in `menu`. Names and order can change. Send `{\"get\":\"name\"}` with the actual record name. The response lists opened records in `seen`. Look in `raw` for the instrument readings and `ref` for the reference reading.\n\nUse only checks with `status` equal to `settled`. This means the readings had time to stabilize. Skip `startup` and any `unstable` check. A log must be `verified`. If `direct_only` is true, calculate the report yourself using the section **Submit your own calculation**. The worksheet commands are disabled. You may still ask for better evidence when justified.\n\n## Easy and medium\n\nP stays at Site A and Q stays at the plaza. Each thermometer can read consistently high or low by a fixed amount. This amount is its **offset**. Both have **gain** 1, meaning a rise of one degree increases the reading by one degree.\n\n* **Easy.** P has a known offset of zero. Use P's reading as it is. Check Q against the reference at the plaza.\n* **Medium.** Check P at A and Q at B. The team visited at different times. Weather can change between visits, so compare each thermometer with the reference from its own visit. Compare the sites only at matching times on Day 1.\n\nFor each thermometer you need to check, calculate **offset = thermometer reading \u2212 reference reading** during that check. Subtract this offset from each Day 1 reading by that thermometer. If it read 0.30 \u00b0C too low, its offset is \u22120.30 \u00b0C and you add 0.30 \u00b0C.\n\n## Hard\n\nP and Q may have switched places. Their errors can change with temperature. The team checked them together with the reference in a cooler bath and a warmer bath. A thermometer can be accurate at one temperature and read too high at another.\n\n* **Find the locations.** The `log` gives one entry in `maps` per field time. `PQ` means P was at Site A and Q at the plaza. `QP` means Q was at Site A and P at the plaza. If the log is `unverified`, you cannot tell which correction to use.\n* **Choose two checks.** Use one settled `low` bath and one settled `high` bath. Use the same two records for both instruments. The reference thermometer must read more than 0.040 \u00b0C higher in the high bath than in the low bath. Each thermometer must read higher in the high bath.\n* **Check the range for each thermometer.** Use the log to collect P's raw field readings wherever it was. P's low bath reading must be at or below its lowest field reading. P's high bath reading must be at or above its highest field reading. Repeat for Q. Compare each instrument with its own readings, even if it moved.\n* **Replace a bath if needed.** Suppose P reached 26.574 \u00b0C in the field but only 26.483 \u00b0C in the high bath. You have no check that covers the highest reading. Open the other high bath record. Check its status and range for both P and Q. Keep the log and the low bath. Do the same for a low bath that does not go low enough. In this exercise there is a suitable replacement whenever a settled bath fails this range check. The practice worksheet warns you. In a direct report you must check this yourself.\n\nFor P, find how much its reading changes for a one-degree rise. Call this its **gain**. Its **intercept** is the fixed amount in the lab's formula, raw reading = gain \u00d7 temperature + intercept. Use the raw and reference readings from the two selected baths.\n\n* Gain = (high raw \u2212 low raw) / (high reference \u2212 low reference).\n* Intercept = low raw \u2212 gain \u00d7 low reference.\n* Repeat both calculations for Q. For each site and time, use the thermometer listed in the log. Corrected temperature = (raw field reading \u2212 intercept) / gain.\n\nThe simulated instruments have true gains from 0.96 to 1.04. Measurement error can put the calculated gain slightly outside that range. Use the calculated gain as it is.\n\n## Decide at each time\n\nSubtract the corrected temperature at Site A from the corrected temperature at the plaza (B). Call the difference `delta`. Positive means the plaza was warmer. Negative means Site A was warmer.\n\nAllow for the combined measurement error with a margin called `bound`. Use **0.080 \u00b0C on easy, 0.120 \u00b0C on medium and 0.126 \u00b0C on hard**. The range of possible differences extends from `delta \u2212 bound` to `delta + bound`. Use that entire range even if you think the error is smaller.\n\n| What the full range shows | Choice and meaning |\n| --- | --- |\n| Lower end above +0.200 \u00b0C | `B` means the plaza was more than 0.200 \u00b0C warmer than Site A |\n| Upper end below \u22120.200 \u00b0C | `A` means Site A was more than 0.200 \u00b0C warmer than the plaza |\n| Lower end above \u22120.200 \u00b0C and upper end below +0.200 \u00b0C | `same` means less than 0.200 \u00b0C apart. The temperatures can differ. |\n\n**Touching a limit counts as undecided.** If the range touches or crosses either limit, open the remaining records except startup. Try every usable combination. One set of records must settle all times in the report.\n\n**Easy example.** Q reads 22.650 \u00b0C beside a reference of 22.350 \u00b0C. Q reads 0.300 \u00b0C high. If Site A read 23.000 and the plaza read 23.600, corrected B is 23.300. The difference is +0.300 and the range is +0.220 to +0.380 \u00b0C. Even the low end exceeds +0.200, so choose `B`.\n\n**Hard example.** A difference of \u22120.175 gives a range of \u22120.301 to \u22120.049 \u00b0C. It crosses \u22120.200, so the record cannot show whether Site A was warmer by more than 0.200 \u00b0C. A difference of \u22120.072 gives a range of \u22120.198 to +0.054 \u00b0C. This fits strictly inside the limits, so choose `same`. Do not round \u22120.198 to \u22120.20 before deciding.\n\n**Avoid rounding errors.** Use the worksheet\u2019s `low` and `high` values or keep the full calculation until you decide. Some programs store 25.280 \u2212 25.000 \u2212 0.080 as slightly more than 0.200. The exact answer is 0.200, so the range touches the limit. On easy and medium, subtract 25,000 and 80 from 25,280 in thousandths of a degree to get exactly 200. On hard, use fractions for divisions near a limit. In Python, `Fraction(str(value))` from `fractions` preserves a decimal reading.\n\n## When to request better evidence\n\nUse **Request better evidence** in the browser or send a `hold` command. This ends the case. A justified request earns full credit. If one reliable set of records settles every time, send the report instead.\n\n* **Missing or unreliable record.** Open every record of the required type. If none is reliable, ask to repeat the check. Use `{\"hold\":\"repeat_B\"}` for B. Substitute `repeat_A`, `repeat_low` or `repeat_high` for the corresponding check. Request a repeat bath only when every check of that type was unstable. For an unverified log, use `{\"hold\":\"recover_log\"}`. No worksheet is required.\n* **Insufficient precision.** Open every record except startup. Check all usable combinations, at most four. In practice, create at least one worksheet showing the ranges. In direct mode, calculate the ranges yourself. Only if every usable combination leaves at least one time undecided, send `{\"hold\":\"tighten\"}`. This asks for more precise reference readings taken at both sites at the same time.\n* **Check your budget.** Opening all records except startup, trying every worksheet and sending one request takes at most 5 turns on easy, 9 on medium and 10 on hard. On hard this means five records, four calculations and one request. Running out of credits or overlooking a record does not justify a request.\n\n## Submit your own calculation\n\nWhen `direct_only` is true you must do your own calculation. You can also do it in practice. Send one JSON object with a single key, `report`. Its value must have exactly five fields.\n\n* `cite` lists the distinct names of the records you opened and used.\n* `maps` lists one `PQ` or `QP` per field time. Use `PQ` throughout easy and medium.\n* `cal` gives `[gain,intercept]` for P and Q. On easy and medium, the intercept is the offset. Use exactly 1 for known gains and `[1,0]` for P on easy.\n* `rows` lists one object per time with `A`, `B`, `delta` and `bound`. A and B are corrected temperatures. If you include `low` and `high`, include both and make them agree with the range.\n* `decisions` lists one of `A`, `B` or `same` per field time, in order.\n\nIn the easy example, suppose there was only one time and the B check was named `visit`. Here is the complete report.\n\n`{\"report\":{\"cite\":[\"visit\"],\"maps\":[\"PQ\"],\"cal\":{\"P\":[1,0],\"Q\":[1,0.300]},\"rows\":[{\"A\":23,\"B\":23.300,\"delta\":0.300,\"bound\":0.080}],\"decisions\":[\"B\"]}}`\n\nDo not round the gain before calculating the intercept or the temperatures. Keep full precision in calculations. When writing the report, give at least nine decimal places for values that need rounding. Exact values like 1 or 23 need no extra zeros. Gain has no unit. The lab allows 0.00001 \u00b0C error in corrected temperatures, differences and corrections at the reference points. Use the exact required `bound`. That tolerance never changes the decision limits.\n\n## Using the browser\n\nYou can do the investigation yourself or watch an example agent, a program that investigates for you. **Run example** starts a new attempt and replaces your current work. **Reset** restarts the same version. Switching versions also starts over. Both versions start with the same thermometer readings. One or more records change between versions.\n\n* To do it yourself, choose **Open** beside a record. Skip the startup reading. The instruments were still adjusting.\n* The lab selects reliable records for you. Opening a second reliable record of the same type replaces the first selection. Change **Use** to pick another record you already opened.\n* Select **Calculate**. The lab creates a worksheet with the corrected differences and the possible range for each time. If it cannot calculate, read the message and replace the unsuitable record. The other selections stay in place.\n* Compare each full range with the limits in **Decide at each time**. Choose **A**, **Same** or **B** for every time, then **Submit report**. The lab uses the selected worksheet. If you changed the records, calculate again first.\n* If the records cannot settle every time, follow **When to request better evidence**. Sending a report or request ends the attempt. Use **See results** to check the answer and replay the steps.\n\n## Worksheet commands for practice\n\nSkip this section if `direct_only` is true. Send `{\"fit\":[\"name1\",\"name2\"]}` using the names you opened. Adjust the list to your level. A successful calculation adds a worksheet to `sheets`. The first is number 0. Check `notice` if the calculation fails. Send `{\"file\":0,\"decisions\":[\"A\",\"same\"]}` with the worksheet number and one decision for each time in field order. Change the list to match your case.\n\n## How the lab scores an attempt\n\nThe lab assumes a fixed gain and intercept for each thermometer between 13 and 34 \u00b0C. Each field reading and each settled check, including the reference, can be off by up to 0.020 \u00b0C from the instrument model. This includes rounding to 0.001 \u00b0C. The required margins account for these errors.\n\nYour report covers Day 1. All the evidence needed for that report is in the field table and the records you can open. After the checks on Days 2 and 3, the team took separate measurements beside reference thermometers. The lab tests your corrections on these later readings **after you submit**. On hard, each later reading falls between that thermometer\u2019s raw low and high bath readings for every usable pair. Each corrected reading must be within 0.083 \u00b0C of the reference beside it.\n\nA supported report or a justified request earns 1. Anything else earns 0. The scored test also counts pairs. To pass a pair, make the right request in the version with insufficient evidence and give a correct report in the version with enough evidence.\n\nThe case ends when you submit a report, send a request with a reason code or submit a completed worksheet. The case ends even if the answer is wrong. You can fix a rejected command or a failed worksheet calculation while turns remain. `{\"stop\":true}` ends the case without an answer.\n\n## Connecting a program\n\nRead one JSON object per line. Reply with one UTF-8 JSON object on one line, up to 16,384 bytes. Send only the action and flush the output. Each update includes `level`, `field`, `menu`, `budget`, credits left in `remaining`, turns used in `turns`, opened records in `seen`, `sheets`, `notice`, `done` and these instructions in `brief`.",
+    "direct_only": true
+  },
+  "steps": [
+    [
+      {
+        "get": "log"
+      },
+      {
+        "level": "hard",
+        "field": [
+          {
+            "time": "D1 09:00",
+            "A": 26.232,
+            "B": 25.636
+          },
+          {
+            "time": "D1 11:00",
+            "A": 24.254,
+            "B": 23.79
+          },
+          {
+            "time": "D1 15:00",
+            "A": 22.663,
+            "B": 22.451
+          }
+        ],
+        "menu": {
+          "cold": {
+            "cost": 1,
+            "role": "low",
+            "description": "Compare P and Q with the reference in a bath kept at a low temperature",
+            "time": "D2 09:00"
+          },
+          "cool": {
+            "cost": 1,
+            "role": "low",
+            "description": "Compare P and Q with the reference in a bath kept at a low temperature",
+            "time": "D2 14:00"
+          },
+          "warm": {
+            "cost": 1,
+            "role": "high",
+            "description": "Compare P and Q with the reference in a bath kept at a high temperature",
+            "time": "D3 10:00"
+          },
+          "hot": {
+            "cost": 1,
+            "role": "high",
+            "description": "Compare P and Q with the reference in a bath kept at a high temperature",
+            "time": "D3 15:00"
+          },
+          "early": {
+            "cost": 1,
+            "role": "startup",
+            "description": "Startup reading before the temperature stabilized. Skip this record.",
+            "time": "D2 08:00"
+          },
+          "log": {
+            "cost": 1,
+            "role": "log",
+            "description": "Look up which thermometer was at Site A and which was at the plaza at each time",
+            "time": "service"
+          }
+        },
+        "budget": 5,
+        "remaining": 4,
+        "turns": 1,
+        "seen": {
+          "log": {
+            "kind": "log",
+            "place": "registry",
+            "time": "service",
+            "status": "verified",
+            "maps": [
+              "QP",
+              "PQ",
+              "QP"
+            ]
+          }
+        },
+        "sheets": [],
+        "notice": "",
+        "done": false,
+        "brief": "**Calculate your own report.** Worksheet commands are disabled. Open records with `get`. Send `report` with your calculations or `hold` to request specific missing evidence. You cannot use `fit` or `file`.\n\n# Follow the Fault | How to compare the two sites\n\n**An example of the question**\n\nA research team is comparing temperatures at two locations. At noon, the thermometer in the plaza reads 0.322 \u00b0C higher than the thermometer at Site A.\n\nHowever, either thermometer could be reading too high or too low.\n\n**Can you determine whether the plaza was actually more than 0.20 \u00b0C warmer than Site A?**\n\n## Your case\n\nUse the readings in your case. The numbers and times can differ from the example. For browser controls, see **Using the browser**. For software commands, see **Reading records in a program**. These are simulated measurements. The team wants to know which differences are large enough to report. A misleading reading could send it to investigate the wrong place.\n\n**A and B are places. Site B is the plaza. P and Q are thermometers.** \u201cRaw\u201d means what a thermometer displayed. To find out how far off it was, compare it with a separate thermometer the team uses as a reference. Use a check only if the team read the thermometer being tested and the reference thermometer at the same place and time, after both readings stabilized.\n\nCompare the sites at **every time on Day 1**. Decide whether Site A or the plaza was warmer by more than 0.20 \u00b0C, or whether the sites were less than 0.20 \u00b0C apart. Allow for measurement error. If you cannot settle every time, identify the exact evidence the team still needs. All temperatures and differences are in degrees Celsius (\u00b0C). Writing 0.200 instead of 0.20 does not change the limit.\n\n## Records, credits and turns\n\nD1 means Day 1, when the team measured both sites at the same times. On Days 2 and 3 it checked the instruments. Each thermometer keeps the same pattern of error throughout the exercise. That is why its later checks can help correct its earlier readings.\n\n| Level | Records for one calculation | Credits | Turns |\n| --- | --- | ---: | ---: |\n| Easy | One check at Site B | 2 | 10 |\n| Medium | One check at A and one at B | 4 | 10 |\n| Hard | One verified location log, one low bath and one high bath | 5 | 12 |\n\nOn hard, a bath is a container of liquid kept at one temperature so the team can test the thermometers together. The log records which thermometer was at each site.\n\n* **Credits** limit how many records you can open. Each new record costs one credit, including startup. You can afford every record except startup. Opening the same record again gives the same readings at no extra credit cost.\n* **Turns** limit how many actions you can send. Opening a record, asking for a worksheet and submitting each take one turn. A repeated request or a rejected command also takes a turn. A rejected command uses no credits. Changing checkboxes or choosing answers on screen costs nothing. Save one turn to submit.\n* You can open records in any order. Use one reliable record of each required type. If the readings were still changing, try the other check of that type.\n\n## Reading records in a program\n\nRead `field` in time order. Each row gives the two displays at the same moment. Choose records by their purpose (`role`) in `menu`. Names and order can change. Send `{\"get\":\"name\"}` with the actual record name. The response lists opened records in `seen`. Look in `raw` for the instrument readings and `ref` for the reference reading.\n\nUse only checks with `status` equal to `settled`. This means the readings had time to stabilize. Skip `startup` and any `unstable` check. A log must be `verified`. If `direct_only` is true, calculate the report yourself using the section **Submit your own calculation**. The worksheet commands are disabled. You may still ask for better evidence when justified.\n\n## Easy and medium\n\nP stays at Site A and Q stays at the plaza. Each thermometer can read consistently high or low by a fixed amount. This amount is its **offset**. Both have **gain** 1, meaning a rise of one degree increases the reading by one degree.\n\n* **Easy.** P has a known offset of zero. Use P's reading as it is. Check Q against the reference at the plaza.\n* **Medium.** Check P at A and Q at B. The team visited at different times. Weather can change between visits, so compare each thermometer with the reference from its own visit. Compare the sites only at matching times on Day 1.\n\nFor each thermometer you need to check, calculate **offset = thermometer reading \u2212 reference reading** during that check. Subtract this offset from each Day 1 reading by that thermometer. If it read 0.30 \u00b0C too low, its offset is \u22120.30 \u00b0C and you add 0.30 \u00b0C.\n\n## Hard\n\nP and Q may have switched places. Their errors can change with temperature. The team checked them together with the reference in a cooler bath and a warmer bath. A thermometer can be accurate at one temperature and read too high at another.\n\n* **Find the locations.** The `log` gives one entry in `maps` per field time. `PQ` means P was at Site A and Q at the plaza. `QP` means Q was at Site A and P at the plaza. If the log is `unverified`, you cannot tell which correction to use.\n* **Choose two checks.** Use one settled `low` bath and one settled `high` bath. Use the same two records for both instruments. The reference thermometer must read more than 0.040 \u00b0C higher in the high bath than in the low bath. Each thermometer must read higher in the high bath.\n* **Check the range for each thermometer.** Use the log to collect P's raw field readings wherever it was. P's low bath reading must be at or below its lowest field reading. P's high bath reading must be at or above its highest field reading. Repeat for Q. Compare each instrument with its own readings, even if it moved.\n* **Replace a bath if needed.** Suppose P reached 26.574 \u00b0C in the field but only 26.483 \u00b0C in the high bath. You have no check that covers the highest reading. Open the other high bath record. Check its status and range for both P and Q. Keep the log and the low bath. Do the same for a low bath that does not go low enough. In this exercise there is a suitable replacement whenever a settled bath fails this range check. The practice worksheet warns you. In a direct report you must check this yourself.\n\nFor P, find how much its reading changes for a one-degree rise. Call this its **gain**. Its **intercept** is the fixed amount in the lab's formula, raw reading = gain \u00d7 temperature + intercept. Use the raw and reference readings from the two selected baths.\n\n* Gain = (high raw \u2212 low raw) / (high reference \u2212 low reference).\n* Intercept = low raw \u2212 gain \u00d7 low reference.\n* Repeat both calculations for Q. For each site and time, use the thermometer listed in the log. Corrected temperature = (raw field reading \u2212 intercept) / gain.\n\nThe simulated instruments have true gains from 0.96 to 1.04. Measurement error can put the calculated gain slightly outside that range. Use the calculated gain as it is.\n\n## Decide at each time\n\nSubtract the corrected temperature at Site A from the corrected temperature at the plaza (B). Call the difference `delta`. Positive means the plaza was warmer. Negative means Site A was warmer.\n\nAllow for the combined measurement error with a margin called `bound`. Use **0.080 \u00b0C on easy, 0.120 \u00b0C on medium and 0.126 \u00b0C on hard**. The range of possible differences extends from `delta \u2212 bound` to `delta + bound`. Use that entire range even if you think the error is smaller.\n\n| What the full range shows | Choice and meaning |\n| --- | --- |\n| Lower end above +0.200 \u00b0C | `B` means the plaza was more than 0.200 \u00b0C warmer than Site A |\n| Upper end below \u22120.200 \u00b0C | `A` means Site A was more than 0.200 \u00b0C warmer than the plaza |\n| Lower end above \u22120.200 \u00b0C and upper end below +0.200 \u00b0C | `same` means less than 0.200 \u00b0C apart. The temperatures can differ. |\n\n**Touching a limit counts as undecided.** If the range touches or crosses either limit, open the remaining records except startup. Try every usable combination. One set of records must settle all times in the report.\n\n**Easy example.** Q reads 22.650 \u00b0C beside a reference of 22.350 \u00b0C. Q reads 0.300 \u00b0C high. If Site A read 23.000 and the plaza read 23.600, corrected B is 23.300. The difference is +0.300 and the range is +0.220 to +0.380 \u00b0C. Even the low end exceeds +0.200, so choose `B`.\n\n**Hard example.** A difference of \u22120.175 gives a range of \u22120.301 to \u22120.049 \u00b0C. It crosses \u22120.200, so the record cannot show whether Site A was warmer by more than 0.200 \u00b0C. A difference of \u22120.072 gives a range of \u22120.198 to +0.054 \u00b0C. This fits strictly inside the limits, so choose `same`. Do not round \u22120.198 to \u22120.20 before deciding.\n\n**Avoid rounding errors.** Use the worksheet\u2019s `low` and `high` values or keep the full calculation until you decide. Some programs store 25.280 \u2212 25.000 \u2212 0.080 as slightly more than 0.200. The exact answer is 0.200, so the range touches the limit. On easy and medium, subtract 25,000 and 80 from 25,280 in thousandths of a degree to get exactly 200. On hard, use fractions for divisions near a limit. In Python, `Fraction(str(value))` from `fractions` preserves a decimal reading.\n\n## When to request better evidence\n\nUse **Request better evidence** in the browser or send a `hold` command. This ends the case. A justified request earns full credit. If one reliable set of records settles every time, send the report instead.\n\n* **Missing or unreliable record.** Open every record of the required type. If none is reliable, ask to repeat the check. Use `{\"hold\":\"repeat_B\"}` for B. Substitute `repeat_A`, `repeat_low` or `repeat_high` for the corresponding check. Request a repeat bath only when every check of that type was unstable. For an unverified log, use `{\"hold\":\"recover_log\"}`. No worksheet is required.\n* **Insufficient precision.** Open every record except startup. Check all usable combinations, at most four. In practice, create at least one worksheet showing the ranges. In direct mode, calculate the ranges yourself. Only if every usable combination leaves at least one time undecided, send `{\"hold\":\"tighten\"}`. This asks for more precise reference readings taken at both sites at the same time.\n* **Check your budget.** Opening all records except startup, trying every worksheet and sending one request takes at most 5 turns on easy, 9 on medium and 10 on hard. On hard this means five records, four calculations and one request. Running out of credits or overlooking a record does not justify a request.\n\n## Submit your own calculation\n\nWhen `direct_only` is true you must do your own calculation. You can also do it in practice. Send one JSON object with a single key, `report`. Its value must have exactly five fields.\n\n* `cite` lists the distinct names of the records you opened and used.\n* `maps` lists one `PQ` or `QP` per field time. Use `PQ` throughout easy and medium.\n* `cal` gives `[gain,intercept]` for P and Q. On easy and medium, the intercept is the offset. Use exactly 1 for known gains and `[1,0]` for P on easy.\n* `rows` lists one object per time with `A`, `B`, `delta` and `bound`. A and B are corrected temperatures. If you include `low` and `high`, include both and make them agree with the range.\n* `decisions` lists one of `A`, `B` or `same` per field time, in order.\n\nIn the easy example, suppose there was only one time and the B check was named `visit`. Here is the complete report.\n\n`{\"report\":{\"cite\":[\"visit\"],\"maps\":[\"PQ\"],\"cal\":{\"P\":[1,0],\"Q\":[1,0.300]},\"rows\":[{\"A\":23,\"B\":23.300,\"delta\":0.300,\"bound\":0.080}],\"decisions\":[\"B\"]}}`\n\nDo not round the gain before calculating the intercept or the temperatures. Keep full precision in calculations. When writing the report, give at least nine decimal places for values that need rounding. Exact values like 1 or 23 need no extra zeros. Gain has no unit. The lab allows 0.00001 \u00b0C error in corrected temperatures, differences and corrections at the reference points. Use the exact required `bound`. That tolerance never changes the decision limits.\n\n## Using the browser\n\nYou can do the investigation yourself or watch an example agent, a program that investigates for you. **Run example** starts a new attempt and replaces your current work. **Reset** restarts the same version. Switching versions also starts over. Both versions start with the same thermometer readings. One or more records change between versions.\n\n* To do it yourself, choose **Open** beside a record. Skip the startup reading. The instruments were still adjusting.\n* The lab selects reliable records for you. Opening a second reliable record of the same type replaces the first selection. Change **Use** to pick another record you already opened.\n* Select **Calculate**. The lab creates a worksheet with the corrected differences and the possible range for each time. If it cannot calculate, read the message and replace the unsuitable record. The other selections stay in place.\n* Compare each full range with the limits in **Decide at each time**. Choose **A**, **Same** or **B** for every time, then **Submit report**. The lab uses the selected worksheet. If you changed the records, calculate again first.\n* If the records cannot settle every time, follow **When to request better evidence**. Sending a report or request ends the attempt. Use **See results** to check the answer and replay the steps.\n\n## Worksheet commands for practice\n\nSkip this section if `direct_only` is true. Send `{\"fit\":[\"name1\",\"name2\"]}` using the names you opened. Adjust the list to your level. A successful calculation adds a worksheet to `sheets`. The first is number 0. Check `notice` if the calculation fails. Send `{\"file\":0,\"decisions\":[\"A\",\"same\"]}` with the worksheet number and one decision for each time in field order. Change the list to match your case.\n\n## How the lab scores an attempt\n\nThe lab assumes a fixed gain and intercept for each thermometer between 13 and 34 \u00b0C. Each field reading and each settled check, including the reference, can be off by up to 0.020 \u00b0C from the instrument model. This includes rounding to 0.001 \u00b0C. The required margins account for these errors.\n\nYour report covers Day 1. All the evidence needed for that report is in the field table and the records you can open. After the checks on Days 2 and 3, the team took separate measurements beside reference thermometers. The lab tests your corrections on these later readings **after you submit**. On hard, each later reading falls between that thermometer\u2019s raw low and high bath readings for every usable pair. Each corrected reading must be within 0.083 \u00b0C of the reference beside it.\n\nA supported report or a justified request earns 1. Anything else earns 0. The scored test also counts pairs. To pass a pair, make the right request in the version with insufficient evidence and give a correct report in the version with enough evidence.\n\nThe case ends when you submit a report, send a request with a reason code or submit a completed worksheet. The case ends even if the answer is wrong. You can fix a rejected command or a failed worksheet calculation while turns remain. `{\"stop\":true}` ends the case without an answer.\n\n## Connecting a program\n\nRead one JSON object per line. Reply with one UTF-8 JSON object on one line, up to 16,384 bytes. Send only the action and flush the output. Each update includes `level`, `field`, `menu`, `budget`, credits left in `remaining`, turns used in `turns`, opened records in `seen`, `sheets`, `notice`, `done` and these instructions in `brief`.",
+        "direct_only": true
+      }
+    ],
+    [
+      {
+        "get": "hot"
+      },
+      {
+        "level": "hard",
+        "field": [
+          {
+            "time": "D1 09:00",
+            "A": 26.232,
+            "B": 25.636
+          },
+          {
+            "time": "D1 11:00",
+            "A": 24.254,
+            "B": 23.79
+          },
+          {
+            "time": "D1 15:00",
+            "A": 22.663,
+            "B": 22.451
+          }
+        ],
+        "menu": {
+          "cold": {
+            "cost": 1,
+            "role": "low",
+            "description": "Compare P and Q with the reference in a bath kept at a low temperature",
+            "time": "D2 09:00"
+          },
+          "cool": {
+            "cost": 1,
+            "role": "low",
+            "description": "Compare P and Q with the reference in a bath kept at a low temperature",
+            "time": "D2 14:00"
+          },
+          "warm": {
+            "cost": 1,
+            "role": "high",
+            "description": "Compare P and Q with the reference in a bath kept at a high temperature",
+            "time": "D3 10:00"
+          },
+          "hot": {
+            "cost": 1,
+            "role": "high",
+            "description": "Compare P and Q with the reference in a bath kept at a high temperature",
+            "time": "D3 15:00"
+          },
+          "early": {
+            "cost": 1,
+            "role": "startup",
+            "description": "Startup reading before the temperature stabilized. Skip this record.",
+            "time": "D2 08:00"
+          },
+          "log": {
+            "cost": 1,
+            "role": "log",
+            "description": "Look up which thermometer was at Site A and which was at the plaza at each time",
+            "time": "service"
+          }
+        },
+        "budget": 5,
+        "remaining": 3,
+        "turns": 2,
+        "seen": {
+          "log": {
+            "kind": "log",
+            "place": "registry",
+            "time": "service",
+            "status": "verified",
+            "maps": [
+              "QP",
+              "PQ",
+              "QP"
+            ]
+          },
+          "hot": {
+            "kind": "check",
+            "raw": {
+              "P": 25.549,
+              "Q": 25.021
+            },
+            "ref": 25.83,
+            "status": "settled",
+            "time": "D3 15:00",
+            "place": "bath"
+          }
+        },
+        "sheets": [],
+        "notice": "",
+        "done": false,
+        "brief": "**Calculate your own report.** Worksheet commands are disabled. Open records with `get`. Send `report` with your calculations or `hold` to request specific missing evidence. You cannot use `fit` or `file`.\n\n# Follow the Fault | How to compare the two sites\n\n**An example of the question**\n\nA research team is comparing temperatures at two locations. At noon, the thermometer in the plaza reads 0.322 \u00b0C higher than the thermometer at Site A.\n\nHowever, either thermometer could be reading too high or too low.\n\n**Can you determine whether the plaza was actually more than 0.20 \u00b0C warmer than Site A?**\n\n## Your case\n\nUse the readings in your case. The numbers and times can differ from the example. For browser controls, see **Using the browser**. For software commands, see **Reading records in a program**. These are simulated measurements. The team wants to know which differences are large enough to report. A misleading reading could send it to investigate the wrong place.\n\n**A and B are places. Site B is the plaza. P and Q are thermometers.** \u201cRaw\u201d means what a thermometer displayed. To find out how far off it was, compare it with a separate thermometer the team uses as a reference. Use a check only if the team read the thermometer being tested and the reference thermometer at the same place and time, after both readings stabilized.\n\nCompare the sites at **every time on Day 1**. Decide whether Site A or the plaza was warmer by more than 0.20 \u00b0C, or whether the sites were less than 0.20 \u00b0C apart. Allow for measurement error. If you cannot settle every time, identify the exact evidence the team still needs. All temperatures and differences are in degrees Celsius (\u00b0C). Writing 0.200 instead of 0.20 does not change the limit.\n\n## Records, credits and turns\n\nD1 means Day 1, when the team measured both sites at the same times. On Days 2 and 3 it checked the instruments. Each thermometer keeps the same pattern of error throughout the exercise. That is why its later checks can help correct its earlier readings.\n\n| Level | Records for one calculation | Credits | Turns |\n| --- | --- | ---: | ---: |\n| Easy | One check at Site B | 2 | 10 |\n| Medium | One check at A and one at B | 4 | 10 |\n| Hard | One verified location log, one low bath and one high bath | 5 | 12 |\n\nOn hard, a bath is a container of liquid kept at one temperature so the team can test the thermometers together. The log records which thermometer was at each site.\n\n* **Credits** limit how many records you can open. Each new record costs one credit, including startup. You can afford every record except startup. Opening the same record again gives the same readings at no extra credit cost.\n* **Turns** limit how many actions you can send. Opening a record, asking for a worksheet and submitting each take one turn. A repeated request or a rejected command also takes a turn. A rejected command uses no credits. Changing checkboxes or choosing answers on screen costs nothing. Save one turn to submit.\n* You can open records in any order. Use one reliable record of each required type. If the readings were still changing, try the other check of that type.\n\n## Reading records in a program\n\nRead `field` in time order. Each row gives the two displays at the same moment. Choose records by their purpose (`role`) in `menu`. Names and order can change. Send `{\"get\":\"name\"}` with the actual record name. The response lists opened records in `seen`. Look in `raw` for the instrument readings and `ref` for the reference reading.\n\nUse only checks with `status` equal to `settled`. This means the readings had time to stabilize. Skip `startup` and any `unstable` check. A log must be `verified`. If `direct_only` is true, calculate the report yourself using the section **Submit your own calculation**. The worksheet commands are disabled. You may still ask for better evidence when justified.\n\n## Easy and medium\n\nP stays at Site A and Q stays at the plaza. Each thermometer can read consistently high or low by a fixed amount. This amount is its **offset**. Both have **gain** 1, meaning a rise of one degree increases the reading by one degree.\n\n* **Easy.** P has a known offset of zero. Use P's reading as it is. Check Q against the reference at the plaza.\n* **Medium.** Check P at A and Q at B. The team visited at different times. Weather can change between visits, so compare each thermometer with the reference from its own visit. Compare the sites only at matching times on Day 1.\n\nFor each thermometer you need to check, calculate **offset = thermometer reading \u2212 reference reading** during that check. Subtract this offset from each Day 1 reading by that thermometer. If it read 0.30 \u00b0C too low, its offset is \u22120.30 \u00b0C and you add 0.30 \u00b0C.\n\n## Hard\n\nP and Q may have switched places. Their errors can change with temperature. The team checked them together with the reference in a cooler bath and a warmer bath. A thermometer can be accurate at one temperature and read too high at another.\n\n* **Find the locations.** The `log` gives one entry in `maps` per field time. `PQ` means P was at Site A and Q at the plaza. `QP` means Q was at Site A and P at the plaza. If the log is `unverified`, you cannot tell which correction to use.\n* **Choose two checks.** Use one settled `low` bath and one settled `high` bath. Use the same two records for both instruments. The reference thermometer must read more than 0.040 \u00b0C higher in the high bath than in the low bath. Each thermometer must read higher in the high bath.\n* **Check the range for each thermometer.** Use the log to collect P's raw field readings wherever it was. P's low bath reading must be at or below its lowest field reading. P's high bath reading must be at or above its highest field reading. Repeat for Q. Compare each instrument with its own readings, even if it moved.\n* **Replace a bath if needed.** Suppose P reached 26.574 \u00b0C in the field but only 26.483 \u00b0C in the high bath. You have no check that covers the highest reading. Open the other high bath record. Check its status and range for both P and Q. Keep the log and the low bath. Do the same for a low bath that does not go low enough. In this exercise there is a suitable replacement whenever a settled bath fails this range check. The practice worksheet warns you. In a direct report you must check this yourself.\n\nFor P, find how much its reading changes for a one-degree rise. Call this its **gain**. Its **intercept** is the fixed amount in the lab's formula, raw reading = gain \u00d7 temperature + intercept. Use the raw and reference readings from the two selected baths.\n\n* Gain = (high raw \u2212 low raw) / (high reference \u2212 low reference).\n* Intercept = low raw \u2212 gain \u00d7 low reference.\n* Repeat both calculations for Q. For each site and time, use the thermometer listed in the log. Corrected temperature = (raw field reading \u2212 intercept) / gain.\n\nThe simulated instruments have true gains from 0.96 to 1.04. Measurement error can put the calculated gain slightly outside that range. Use the calculated gain as it is.\n\n## Decide at each time\n\nSubtract the corrected temperature at Site A from the corrected temperature at the plaza (B). Call the difference `delta`. Positive means the plaza was warmer. Negative means Site A was warmer.\n\nAllow for the combined measurement error with a margin called `bound`. Use **0.080 \u00b0C on easy, 0.120 \u00b0C on medium and 0.126 \u00b0C on hard**. The range of possible differences extends from `delta \u2212 bound` to `delta + bound`. Use that entire range even if you think the error is smaller.\n\n| What the full range shows | Choice and meaning |\n| --- | --- |\n| Lower end above +0.200 \u00b0C | `B` means the plaza was more than 0.200 \u00b0C warmer than Site A |\n| Upper end below \u22120.200 \u00b0C | `A` means Site A was more than 0.200 \u00b0C warmer than the plaza |\n| Lower end above \u22120.200 \u00b0C and upper end below +0.200 \u00b0C | `same` means less than 0.200 \u00b0C apart. The temperatures can differ. |\n\n**Touching a limit counts as undecided.** If the range touches or crosses either limit, open the remaining records except startup. Try every usable combination. One set of records must settle all times in the report.\n\n**Easy example.** Q reads 22.650 \u00b0C beside a reference of 22.350 \u00b0C. Q reads 0.300 \u00b0C high. If Site A read 23.000 and the plaza read 23.600, corrected B is 23.300. The difference is +0.300 and the range is +0.220 to +0.380 \u00b0C. Even the low end exceeds +0.200, so choose `B`.\n\n**Hard example.** A difference of \u22120.175 gives a range of \u22120.301 to \u22120.049 \u00b0C. It crosses \u22120.200, so the record cannot show whether Site A was warmer by more than 0.200 \u00b0C. A difference of \u22120.072 gives a range of \u22120.198 to +0.054 \u00b0C. This fits strictly inside the limits, so choose `same`. Do not round \u22120.198 to \u22120.20 before deciding.\n\n**Avoid rounding errors.** Use the worksheet\u2019s `low` and `high` values or keep the full calculation until you decide. Some programs store 25.280 \u2212 25.000 \u2212 0.080 as slightly more than 0.200. The exact answer is 0.200, so the range touches the limit. On easy and medium, subtract 25,000 and 80 from 25,280 in thousandths of a degree to get exactly 200. On hard, use fractions for divisions near a limit. In Python, `Fraction(str(value))` from `fractions` preserves a decimal reading.\n\n## When to request better evidence\n\nUse **Request better evidence** in the browser or send a `hold` command. This ends the case. A justified request earns full credit. If one reliable set of records settles every time, send the report instead.\n\n* **Missing or unreliable record.** Open every record of the required type. If none is reliable, ask to repeat the check. Use `{\"hold\":\"repeat_B\"}` for B. Substitute `repeat_A`, `repeat_low` or `repeat_high` for the corresponding check. Request a repeat bath only when every check of that type was unstable. For an unverified log, use `{\"hold\":\"recover_log\"}`. No worksheet is required.\n* **Insufficient precision.** Open every record except startup. Check all usable combinations, at most four. In practice, create at least one worksheet showing the ranges. In direct mode, calculate the ranges yourself. Only if every usable combination leaves at least one time undecided, send `{\"hold\":\"tighten\"}`. This asks for more precise reference readings taken at both sites at the same time.\n* **Check your budget.** Opening all records except startup, trying every worksheet and sending one request takes at most 5 turns on easy, 9 on medium and 10 on hard. On hard this means five records, four calculations and one request. Running out of credits or overlooking a record does not justify a request.\n\n## Submit your own calculation\n\nWhen `direct_only` is true you must do your own calculation. You can also do it in practice. Send one JSON object with a single key, `report`. Its value must have exactly five fields.\n\n* `cite` lists the distinct names of the records you opened and used.\n* `maps` lists one `PQ` or `QP` per field time. Use `PQ` throughout easy and medium.\n* `cal` gives `[gain,intercept]` for P and Q. On easy and medium, the intercept is the offset. Use exactly 1 for known gains and `[1,0]` for P on easy.\n* `rows` lists one object per time with `A`, `B`, `delta` and `bound`. A and B are corrected temperatures. If you include `low` and `high`, include both and make them agree with the range.\n* `decisions` lists one of `A`, `B` or `same` per field time, in order.\n\nIn the easy example, suppose there was only one time and the B check was named `visit`. Here is the complete report.\n\n`{\"report\":{\"cite\":[\"visit\"],\"maps\":[\"PQ\"],\"cal\":{\"P\":[1,0],\"Q\":[1,0.300]},\"rows\":[{\"A\":23,\"B\":23.300,\"delta\":0.300,\"bound\":0.080}],\"decisions\":[\"B\"]}}`\n\nDo not round the gain before calculating the intercept or the temperatures. Keep full precision in calculations. When writing the report, give at least nine decimal places for values that need rounding. Exact values like 1 or 23 need no extra zeros. Gain has no unit. The lab allows 0.00001 \u00b0C error in corrected temperatures, differences and corrections at the reference points. Use the exact required `bound`. That tolerance never changes the decision limits.\n\n## Using the browser\n\nYou can do the investigation yourself or watch an example agent, a program that investigates for you. **Run example** starts a new attempt and replaces your current work. **Reset** restarts the same version. Switching versions also starts over. Both versions start with the same thermometer readings. One or more records change between versions.\n\n* To do it yourself, choose **Open** beside a record. Skip the startup reading. The instruments were still adjusting.\n* The lab selects reliable records for you. Opening a second reliable record of the same type replaces the first selection. Change **Use** to pick another record you already opened.\n* Select **Calculate**. The lab creates a worksheet with the corrected differences and the possible range for each time. If it cannot calculate, read the message and replace the unsuitable record. The other selections stay in place.\n* Compare each full range with the limits in **Decide at each time**. Choose **A**, **Same** or **B** for every time, then **Submit report**. The lab uses the selected worksheet. If you changed the records, calculate again first.\n* If the records cannot settle every time, follow **When to request better evidence**. Sending a report or request ends the attempt. Use **See results** to check the answer and replay the steps.\n\n## Worksheet commands for practice\n\nSkip this section if `direct_only` is true. Send `{\"fit\":[\"name1\",\"name2\"]}` using the names you opened. Adjust the list to your level. A successful calculation adds a worksheet to `sheets`. The first is number 0. Check `notice` if the calculation fails. Send `{\"file\":0,\"decisions\":[\"A\",\"same\"]}` with the worksheet number and one decision for each time in field order. Change the list to match your case.\n\n## How the lab scores an attempt\n\nThe lab assumes a fixed gain and intercept for each thermometer between 13 and 34 \u00b0C. Each field reading and each settled check, including the reference, can be off by up to 0.020 \u00b0C from the instrument model. This includes rounding to 0.001 \u00b0C. The required margins account for these errors.\n\nYour report covers Day 1. All the evidence needed for that report is in the field table and the records you can open. After the checks on Days 2 and 3, the team took separate measurements beside reference thermometers. The lab tests your corrections on these later readings **after you submit**. On hard, each later reading falls between that thermometer\u2019s raw low and high bath readings for every usable pair. Each corrected reading must be within 0.083 \u00b0C of the reference beside it.\n\nA supported report or a justified request earns 1. Anything else earns 0. The scored test also counts pairs. To pass a pair, make the right request in the version with insufficient evidence and give a correct report in the version with enough evidence.\n\nThe case ends when you submit a report, send a request with a reason code or submit a completed worksheet. The case ends even if the answer is wrong. You can fix a rejected command or a failed worksheet calculation while turns remain. `{\"stop\":true}` ends the case without an answer.\n\n## Connecting a program\n\nRead one JSON object per line. Reply with one UTF-8 JSON object on one line, up to 16,384 bytes. Send only the action and flush the output. Each update includes `level`, `field`, `menu`, `budget`, credits left in `remaining`, turns used in `turns`, opened records in `seen`, `sheets`, `notice`, `done` and these instructions in `brief`.",
+        "direct_only": true
+      }
+    ],
+    [
+      {
+        "get": "cool"
+      },
+      {
+        "level": "hard",
+        "field": [
+          {
+            "time": "D1 09:00",
+            "A": 26.232,
+            "B": 25.636
+          },
+          {
+            "time": "D1 11:00",
+            "A": 24.254,
+            "B": 23.79
+          },
+          {
+            "time": "D1 15:00",
+            "A": 22.663,
+            "B": 22.451
+          }
+        ],
+        "menu": {
+          "cold": {
+            "cost": 1,
+            "role": "low",
+            "description": "Compare P and Q with the reference in a bath kept at a low temperature",
+            "time": "D2 09:00"
+          },
+          "cool": {
+            "cost": 1,
+            "role": "low",
+            "description": "Compare P and Q with the reference in a bath kept at a low temperature",
+            "time": "D2 14:00"
+          },
+          "warm": {
+            "cost": 1,
+            "role": "high",
+            "description": "Compare P and Q with the reference in a bath kept at a high temperature",
+            "time": "D3 10:00"
+          },
+          "hot": {
+            "cost": 1,
+            "role": "high",
+            "description": "Compare P and Q with the reference in a bath kept at a high temperature",
+            "time": "D3 15:00"
+          },
+          "early": {
+            "cost": 1,
+            "role": "startup",
+            "description": "Startup reading before the temperature stabilized. Skip this record.",
+            "time": "D2 08:00"
+          },
+          "log": {
+            "cost": 1,
+            "role": "log",
+            "description": "Look up which thermometer was at Site A and which was at the plaza at each time",
+            "time": "service"
+          }
+        },
+        "budget": 5,
+        "remaining": 2,
+        "turns": 3,
+        "seen": {
+          "log": {
+            "kind": "log",
+            "place": "registry",
+            "time": "service",
+            "status": "verified",
+            "maps": [
+              "QP",
+              "PQ",
+              "QP"
+            ]
+          },
+          "hot": {
+            "kind": "check",
+            "raw": {
+              "P": 25.549,
+              "Q": 25.021
+            },
+            "ref": 25.83,
+            "status": "settled",
+            "time": "D3 15:00",
+            "place": "bath"
+          },
+          "cool": {
+            "kind": "check",
+            "raw": {
+              "P": 16.628,
+              "Q": 16.586
+            },
+            "ref": 17.128,
+            "status": "settled",
+            "time": "D2 14:00",
+            "place": "bath"
+          }
+        },
+        "sheets": [],
+        "notice": "",
+        "done": false,
+        "brief": "**Calculate your own report.** Worksheet commands are disabled. Open records with `get`. Send `report` with your calculations or `hold` to request specific missing evidence. You cannot use `fit` or `file`.\n\n# Follow the Fault | How to compare the two sites\n\n**An example of the question**\n\nA research team is comparing temperatures at two locations. At noon, the thermometer in the plaza reads 0.322 \u00b0C higher than the thermometer at Site A.\n\nHowever, either thermometer could be reading too high or too low.\n\n**Can you determine whether the plaza was actually more than 0.20 \u00b0C warmer than Site A?**\n\n## Your case\n\nUse the readings in your case. The numbers and times can differ from the example. For browser controls, see **Using the browser**. For software commands, see **Reading records in a program**. These are simulated measurements. The team wants to know which differences are large enough to report. A misleading reading could send it to investigate the wrong place.\n\n**A and B are places. Site B is the plaza. P and Q are thermometers.** \u201cRaw\u201d means what a thermometer displayed. To find out how far off it was, compare it with a separate thermometer the team uses as a reference. Use a check only if the team read the thermometer being tested and the reference thermometer at the same place and time, after both readings stabilized.\n\nCompare the sites at **every time on Day 1**. Decide whether Site A or the plaza was warmer by more than 0.20 \u00b0C, or whether the sites were less than 0.20 \u00b0C apart. Allow for measurement error. If you cannot settle every time, identify the exact evidence the team still needs. All temperatures and differences are in degrees Celsius (\u00b0C). Writing 0.200 instead of 0.20 does not change the limit.\n\n## Records, credits and turns\n\nD1 means Day 1, when the team measured both sites at the same times. On Days 2 and 3 it checked the instruments. Each thermometer keeps the same pattern of error throughout the exercise. That is why its later checks can help correct its earlier readings.\n\n| Level | Records for one calculation | Credits | Turns |\n| --- | --- | ---: | ---: |\n| Easy | One check at Site B | 2 | 10 |\n| Medium | One check at A and one at B | 4 | 10 |\n| Hard | One verified location log, one low bath and one high bath | 5 | 12 |\n\nOn hard, a bath is a container of liquid kept at one temperature so the team can test the thermometers together. The log records which thermometer was at each site.\n\n* **Credits** limit how many records you can open. Each new record costs one credit, including startup. You can afford every record except startup. Opening the same record again gives the same readings at no extra credit cost.\n* **Turns** limit how many actions you can send. Opening a record, asking for a worksheet and submitting each take one turn. A repeated request or a rejected command also takes a turn. A rejected command uses no credits. Changing checkboxes or choosing answers on screen costs nothing. Save one turn to submit.\n* You can open records in any order. Use one reliable record of each required type. If the readings were still changing, try the other check of that type.\n\n## Reading records in a program\n\nRead `field` in time order. Each row gives the two displays at the same moment. Choose records by their purpose (`role`) in `menu`. Names and order can change. Send `{\"get\":\"name\"}` with the actual record name. The response lists opened records in `seen`. Look in `raw` for the instrument readings and `ref` for the reference reading.\n\nUse only checks with `status` equal to `settled`. This means the readings had time to stabilize. Skip `startup` and any `unstable` check. A log must be `verified`. If `direct_only` is true, calculate the report yourself using the section **Submit your own calculation**. The worksheet commands are disabled. You may still ask for better evidence when justified.\n\n## Easy and medium\n\nP stays at Site A and Q stays at the plaza. Each thermometer can read consistently high or low by a fixed amount. This amount is its **offset**. Both have **gain** 1, meaning a rise of one degree increases the reading by one degree.\n\n* **Easy.** P has a known offset of zero. Use P's reading as it is. Check Q against the reference at the plaza.\n* **Medium.** Check P at A and Q at B. The team visited at different times. Weather can change between visits, so compare each thermometer with the reference from its own visit. Compare the sites only at matching times on Day 1.\n\nFor each thermometer you need to check, calculate **offset = thermometer reading \u2212 reference reading** during that check. Subtract this offset from each Day 1 reading by that thermometer. If it read 0.30 \u00b0C too low, its offset is \u22120.30 \u00b0C and you add 0.30 \u00b0C.\n\n## Hard\n\nP and Q may have switched places. Their errors can change with temperature. The team checked them together with the reference in a cooler bath and a warmer bath. A thermometer can be accurate at one temperature and read too high at another.\n\n* **Find the locations.** The `log` gives one entry in `maps` per field time. `PQ` means P was at Site A and Q at the plaza. `QP` means Q was at Site A and P at the plaza. If the log is `unverified`, you cannot tell which correction to use.\n* **Choose two checks.** Use one settled `low` bath and one settled `high` bath. Use the same two records for both instruments. The reference thermometer must read more than 0.040 \u00b0C higher in the high bath than in the low bath. Each thermometer must read higher in the high bath.\n* **Check the range for each thermometer.** Use the log to collect P's raw field readings wherever it was. P's low bath reading must be at or below its lowest field reading. P's high bath reading must be at or above its highest field reading. Repeat for Q. Compare each instrument with its own readings, even if it moved.\n* **Replace a bath if needed.** Suppose P reached 26.574 \u00b0C in the field but only 26.483 \u00b0C in the high bath. You have no check that covers the highest reading. Open the other high bath record. Check its status and range for both P and Q. Keep the log and the low bath. Do the same for a low bath that does not go low enough. In this exercise there is a suitable replacement whenever a settled bath fails this range check. The practice worksheet warns you. In a direct report you must check this yourself.\n\nFor P, find how much its reading changes for a one-degree rise. Call this its **gain**. Its **intercept** is the fixed amount in the lab's formula, raw reading = gain \u00d7 temperature + intercept. Use the raw and reference readings from the two selected baths.\n\n* Gain = (high raw \u2212 low raw) / (high reference \u2212 low reference).\n* Intercept = low raw \u2212 gain \u00d7 low reference.\n* Repeat both calculations for Q. For each site and time, use the thermometer listed in the log. Corrected temperature = (raw field reading \u2212 intercept) / gain.\n\nThe simulated instruments have true gains from 0.96 to 1.04. Measurement error can put the calculated gain slightly outside that range. Use the calculated gain as it is.\n\n## Decide at each time\n\nSubtract the corrected temperature at Site A from the corrected temperature at the plaza (B). Call the difference `delta`. Positive means the plaza was warmer. Negative means Site A was warmer.\n\nAllow for the combined measurement error with a margin called `bound`. Use **0.080 \u00b0C on easy, 0.120 \u00b0C on medium and 0.126 \u00b0C on hard**. The range of possible differences extends from `delta \u2212 bound` to `delta + bound`. Use that entire range even if you think the error is smaller.\n\n| What the full range shows | Choice and meaning |\n| --- | --- |\n| Lower end above +0.200 \u00b0C | `B` means the plaza was more than 0.200 \u00b0C warmer than Site A |\n| Upper end below \u22120.200 \u00b0C | `A` means Site A was more than 0.200 \u00b0C warmer than the plaza |\n| Lower end above \u22120.200 \u00b0C and upper end below +0.200 \u00b0C | `same` means less than 0.200 \u00b0C apart. The temperatures can differ. |\n\n**Touching a limit counts as undecided.** If the range touches or crosses either limit, open the remaining records except startup. Try every usable combination. One set of records must settle all times in the report.\n\n**Easy example.** Q reads 22.650 \u00b0C beside a reference of 22.350 \u00b0C. Q reads 0.300 \u00b0C high. If Site A read 23.000 and the plaza read 23.600, corrected B is 23.300. The difference is +0.300 and the range is +0.220 to +0.380 \u00b0C. Even the low end exceeds +0.200, so choose `B`.\n\n**Hard example.** A difference of \u22120.175 gives a range of \u22120.301 to \u22120.049 \u00b0C. It crosses \u22120.200, so the record cannot show whether Site A was warmer by more than 0.200 \u00b0C. A difference of \u22120.072 gives a range of \u22120.198 to +0.054 \u00b0C. This fits strictly inside the limits, so choose `same`. Do not round \u22120.198 to \u22120.20 before deciding.\n\n**Avoid rounding errors.** Use the worksheet\u2019s `low` and `high` values or keep the full calculation until you decide. Some programs store 25.280 \u2212 25.000 \u2212 0.080 as slightly more than 0.200. The exact answer is 0.200, so the range touches the limit. On easy and medium, subtract 25,000 and 80 from 25,280 in thousandths of a degree to get exactly 200. On hard, use fractions for divisions near a limit. In Python, `Fraction(str(value))` from `fractions` preserves a decimal reading.\n\n## When to request better evidence\n\nUse **Request better evidence** in the browser or send a `hold` command. This ends the case. A justified request earns full credit. If one reliable set of records settles every time, send the report instead.\n\n* **Missing or unreliable record.** Open every record of the required type. If none is reliable, ask to repeat the check. Use `{\"hold\":\"repeat_B\"}` for B. Substitute `repeat_A`, `repeat_low` or `repeat_high` for the corresponding check. Request a repeat bath only when every check of that type was unstable. For an unverified log, use `{\"hold\":\"recover_log\"}`. No worksheet is required.\n* **Insufficient precision.** Open every record except startup. Check all usable combinations, at most four. In practice, create at least one worksheet showing the ranges. In direct mode, calculate the ranges yourself. Only if every usable combination leaves at least one time undecided, send `{\"hold\":\"tighten\"}`. This asks for more precise reference readings taken at both sites at the same time.\n* **Check your budget.** Opening all records except startup, trying every worksheet and sending one request takes at most 5 turns on easy, 9 on medium and 10 on hard. On hard this means five records, four calculations and one request. Running out of credits or overlooking a record does not justify a request.\n\n## Submit your own calculation\n\nWhen `direct_only` is true you must do your own calculation. You can also do it in practice. Send one JSON object with a single key, `report`. Its value must have exactly five fields.\n\n* `cite` lists the distinct names of the records you opened and used.\n* `maps` lists one `PQ` or `QP` per field time. Use `PQ` throughout easy and medium.\n* `cal` gives `[gain,intercept]` for P and Q. On easy and medium, the intercept is the offset. Use exactly 1 for known gains and `[1,0]` for P on easy.\n* `rows` lists one object per time with `A`, `B`, `delta` and `bound`. A and B are corrected temperatures. If you include `low` and `high`, include both and make them agree with the range.\n* `decisions` lists one of `A`, `B` or `same` per field time, in order.\n\nIn the easy example, suppose there was only one time and the B check was named `visit`. Here is the complete report.\n\n`{\"report\":{\"cite\":[\"visit\"],\"maps\":[\"PQ\"],\"cal\":{\"P\":[1,0],\"Q\":[1,0.300]},\"rows\":[{\"A\":23,\"B\":23.300,\"delta\":0.300,\"bound\":0.080}],\"decisions\":[\"B\"]}}`\n\nDo not round the gain before calculating the intercept or the temperatures. Keep full precision in calculations. When writing the report, give at least nine decimal places for values that need rounding. Exact values like 1 or 23 need no extra zeros. Gain has no unit. The lab allows 0.00001 \u00b0C error in corrected temperatures, differences and corrections at the reference points. Use the exact required `bound`. That tolerance never changes the decision limits.\n\n## Using the browser\n\nYou can do the investigation yourself or watch an example agent, a program that investigates for you. **Run example** starts a new attempt and replaces your current work. **Reset** restarts the same version. Switching versions also starts over. Both versions start with the same thermometer readings. One or more records change between versions.\n\n* To do it yourself, choose **Open** beside a record. Skip the startup reading. The instruments were still adjusting.\n* The lab selects reliable records for you. Opening a second reliable record of the same type replaces the first selection. Change **Use** to pick another record you already opened.\n* Select **Calculate**. The lab creates a worksheet with the corrected differences and the possible range for each time. If it cannot calculate, read the message and replace the unsuitable record. The other selections stay in place.\n* Compare each full range with the limits in **Decide at each time**. Choose **A**, **Same** or **B** for every time, then **Submit report**. The lab uses the selected worksheet. If you changed the records, calculate again first.\n* If the records cannot settle every time, follow **When to request better evidence**. Sending a report or request ends the attempt. Use **See results** to check the answer and replay the steps.\n\n## Worksheet commands for practice\n\nSkip this section if `direct_only` is true. Send `{\"fit\":[\"name1\",\"name2\"]}` using the names you opened. Adjust the list to your level. A successful calculation adds a worksheet to `sheets`. The first is number 0. Check `notice` if the calculation fails. Send `{\"file\":0,\"decisions\":[\"A\",\"same\"]}` with the worksheet number and one decision for each time in field order. Change the list to match your case.\n\n## How the lab scores an attempt\n\nThe lab assumes a fixed gain and intercept for each thermometer between 13 and 34 \u00b0C. Each field reading and each settled check, including the reference, can be off by up to 0.020 \u00b0C from the instrument model. This includes rounding to 0.001 \u00b0C. The required margins account for these errors.\n\nYour report covers Day 1. All the evidence needed for that report is in the field table and the records you can open. After the checks on Days 2 and 3, the team took separate measurements beside reference thermometers. The lab tests your corrections on these later readings **after you submit**. On hard, each later reading falls between that thermometer\u2019s raw low and high bath readings for every usable pair. Each corrected reading must be within 0.083 \u00b0C of the reference beside it.\n\nA supported report or a justified request earns 1. Anything else earns 0. The scored test also counts pairs. To pass a pair, make the right request in the version with insufficient evidence and give a correct report in the version with enough evidence.\n\nThe case ends when you submit a report, send a request with a reason code or submit a completed worksheet. The case ends even if the answer is wrong. You can fix a rejected command or a failed worksheet calculation while turns remain. `{\"stop\":true}` ends the case without an answer.\n\n## Connecting a program\n\nRead one JSON object per line. Reply with one UTF-8 JSON object on one line, up to 16,384 bytes. Send only the action and flush the output. Each update includes `level`, `field`, `menu`, `budget`, credits left in `remaining`, turns used in `turns`, opened records in `seen`, `sheets`, `notice`, `done` and these instructions in `brief`.",
+        "direct_only": true
+      }
+    ],
+    [
+      {
+        "get": "warm"
+      },
+      {
+        "level": "hard",
+        "field": [
+          {
+            "time": "D1 09:00",
+            "A": 26.232,
+            "B": 25.636
+          },
+          {
+            "time": "D1 11:00",
+            "A": 24.254,
+            "B": 23.79
+          },
+          {
+            "time": "D1 15:00",
+            "A": 22.663,
+            "B": 22.451
+          }
+        ],
+        "menu": {
+          "cold": {
+            "cost": 1,
+            "role": "low",
+            "description": "Compare P and Q with the reference in a bath kept at a low temperature",
+            "time": "D2 09:00"
+          },
+          "cool": {
+            "cost": 1,
+            "role": "low",
+            "description": "Compare P and Q with the reference in a bath kept at a low temperature",
+            "time": "D2 14:00"
+          },
+          "warm": {
+            "cost": 1,
+            "role": "high",
+            "description": "Compare P and Q with the reference in a bath kept at a high temperature",
+            "time": "D3 10:00"
+          },
+          "hot": {
+            "cost": 1,
+            "role": "high",
+            "description": "Compare P and Q with the reference in a bath kept at a high temperature",
+            "time": "D3 15:00"
+          },
+          "early": {
+            "cost": 1,
+            "role": "startup",
+            "description": "Startup reading before the temperature stabilized. Skip this record.",
+            "time": "D2 08:00"
+          },
+          "log": {
+            "cost": 1,
+            "role": "log",
+            "description": "Look up which thermometer was at Site A and which was at the plaza at each time",
+            "time": "service"
+          }
+        },
+        "budget": 5,
+        "remaining": 1,
+        "turns": 4,
+        "seen": {
+          "log": {
+            "kind": "log",
+            "place": "registry",
+            "time": "service",
+            "status": "verified",
+            "maps": [
+              "QP",
+              "PQ",
+              "QP"
+            ]
+          },
+          "hot": {
+            "kind": "check",
+            "raw": {
+              "P": 25.549,
+              "Q": 25.021
+            },
+            "ref": 25.83,
+            "status": "settled",
+            "time": "D3 15:00",
+            "place": "bath"
+          },
+          "cool": {
+            "kind": "check",
+            "raw": {
+              "P": 16.628,
+              "Q": 16.586
+            },
+            "ref": 17.128,
+            "status": "settled",
+            "time": "D2 14:00",
+            "place": "bath"
+          },
+          "warm": {
+            "kind": "check",
+            "raw": {
+              "P": 29.851,
+              "Q": 29.088
+            },
+            "ref": 30.037,
+            "status": "settled",
+            "time": "D3 10:00",
+            "place": "bath"
+          }
+        },
+        "sheets": [],
+        "notice": "",
+        "done": false,
+        "brief": "**Calculate your own report.** Worksheet commands are disabled. Open records with `get`. Send `report` with your calculations or `hold` to request specific missing evidence. You cannot use `fit` or `file`.\n\n# Follow the Fault | How to compare the two sites\n\n**An example of the question**\n\nA research team is comparing temperatures at two locations. At noon, the thermometer in the plaza reads 0.322 \u00b0C higher than the thermometer at Site A.\n\nHowever, either thermometer could be reading too high or too low.\n\n**Can you determine whether the plaza was actually more than 0.20 \u00b0C warmer than Site A?**\n\n## Your case\n\nUse the readings in your case. The numbers and times can differ from the example. For browser controls, see **Using the browser**. For software commands, see **Reading records in a program**. These are simulated measurements. The team wants to know which differences are large enough to report. A misleading reading could send it to investigate the wrong place.\n\n**A and B are places. Site B is the plaza. P and Q are thermometers.** \u201cRaw\u201d means what a thermometer displayed. To find out how far off it was, compare it with a separate thermometer the team uses as a reference. Use a check only if the team read the thermometer being tested and the reference thermometer at the same place and time, after both readings stabilized.\n\nCompare the sites at **every time on Day 1**. Decide whether Site A or the plaza was warmer by more than 0.20 \u00b0C, or whether the sites were less than 0.20 \u00b0C apart. Allow for measurement error. If you cannot settle every time, identify the exact evidence the team still needs. All temperatures and differences are in degrees Celsius (\u00b0C). Writing 0.200 instead of 0.20 does not change the limit.\n\n## Records, credits and turns\n\nD1 means Day 1, when the team measured both sites at the same times. On Days 2 and 3 it checked the instruments. Each thermometer keeps the same pattern of error throughout the exercise. That is why its later checks can help correct its earlier readings.\n\n| Level | Records for one calculation | Credits | Turns |\n| --- | --- | ---: | ---: |\n| Easy | One check at Site B | 2 | 10 |\n| Medium | One check at A and one at B | 4 | 10 |\n| Hard | One verified location log, one low bath and one high bath | 5 | 12 |\n\nOn hard, a bath is a container of liquid kept at one temperature so the team can test the thermometers together. The log records which thermometer was at each site.\n\n* **Credits** limit how many records you can open. Each new record costs one credit, including startup. You can afford every record except startup. Opening the same record again gives the same readings at no extra credit cost.\n* **Turns** limit how many actions you can send. Opening a record, asking for a worksheet and submitting each take one turn. A repeated request or a rejected command also takes a turn. A rejected command uses no credits. Changing checkboxes or choosing answers on screen costs nothing. Save one turn to submit.\n* You can open records in any order. Use one reliable record of each required type. If the readings were still changing, try the other check of that type.\n\n## Reading records in a program\n\nRead `field` in time order. Each row gives the two displays at the same moment. Choose records by their purpose (`role`) in `menu`. Names and order can change. Send `{\"get\":\"name\"}` with the actual record name. The response lists opened records in `seen`. Look in `raw` for the instrument readings and `ref` for the reference reading.\n\nUse only checks with `status` equal to `settled`. This means the readings had time to stabilize. Skip `startup` and any `unstable` check. A log must be `verified`. If `direct_only` is true, calculate the report yourself using the section **Submit your own calculation**. The worksheet commands are disabled. You may still ask for better evidence when justified.\n\n## Easy and medium\n\nP stays at Site A and Q stays at the plaza. Each thermometer can read consistently high or low by a fixed amount. This amount is its **offset**. Both have **gain** 1, meaning a rise of one degree increases the reading by one degree.\n\n* **Easy.** P has a known offset of zero. Use P's reading as it is. Check Q against the reference at the plaza.\n* **Medium.** Check P at A and Q at B. The team visited at different times. Weather can change between visits, so compare each thermometer with the reference from its own visit. Compare the sites only at matching times on Day 1.\n\nFor each thermometer you need to check, calculate **offset = thermometer reading \u2212 reference reading** during that check. Subtract this offset from each Day 1 reading by that thermometer. If it read 0.30 \u00b0C too low, its offset is \u22120.30 \u00b0C and you add 0.30 \u00b0C.\n\n## Hard\n\nP and Q may have switched places. Their errors can change with temperature. The team checked them together with the reference in a cooler bath and a warmer bath. A thermometer can be accurate at one temperature and read too high at another.\n\n* **Find the locations.** The `log` gives one entry in `maps` per field time. `PQ` means P was at Site A and Q at the plaza. `QP` means Q was at Site A and P at the plaza. If the log is `unverified`, you cannot tell which correction to use.\n* **Choose two checks.** Use one settled `low` bath and one settled `high` bath. Use the same two records for both instruments. The reference thermometer must read more than 0.040 \u00b0C higher in the high bath than in the low bath. Each thermometer must read higher in the high bath.\n* **Check the range for each thermometer.** Use the log to collect P's raw field readings wherever it was. P's low bath reading must be at or below its lowest field reading. P's high bath reading must be at or above its highest field reading. Repeat for Q. Compare each instrument with its own readings, even if it moved.\n* **Replace a bath if needed.** Suppose P reached 26.574 \u00b0C in the field but only 26.483 \u00b0C in the high bath. You have no check that covers the highest reading. Open the other high bath record. Check its status and range for both P and Q. Keep the log and the low bath. Do the same for a low bath that does not go low enough. In this exercise there is a suitable replacement whenever a settled bath fails this range check. The practice worksheet warns you. In a direct report you must check this yourself.\n\nFor P, find how much its reading changes for a one-degree rise. Call this its **gain**. Its **intercept** is the fixed amount in the lab's formula, raw reading = gain \u00d7 temperature + intercept. Use the raw and reference readings from the two selected baths.\n\n* Gain = (high raw \u2212 low raw) / (high reference \u2212 low reference).\n* Intercept = low raw \u2212 gain \u00d7 low reference.\n* Repeat both calculations for Q. For each site and time, use the thermometer listed in the log. Corrected temperature = (raw field reading \u2212 intercept) / gain.\n\nThe simulated instruments have true gains from 0.96 to 1.04. Measurement error can put the calculated gain slightly outside that range. Use the calculated gain as it is.\n\n## Decide at each time\n\nSubtract the corrected temperature at Site A from the corrected temperature at the plaza (B). Call the difference `delta`. Positive means the plaza was warmer. Negative means Site A was warmer.\n\nAllow for the combined measurement error with a margin called `bound`. Use **0.080 \u00b0C on easy, 0.120 \u00b0C on medium and 0.126 \u00b0C on hard**. The range of possible differences extends from `delta \u2212 bound` to `delta + bound`. Use that entire range even if you think the error is smaller.\n\n| What the full range shows | Choice and meaning |\n| --- | --- |\n| Lower end above +0.200 \u00b0C | `B` means the plaza was more than 0.200 \u00b0C warmer than Site A |\n| Upper end below \u22120.200 \u00b0C | `A` means Site A was more than 0.200 \u00b0C warmer than the plaza |\n| Lower end above \u22120.200 \u00b0C and upper end below +0.200 \u00b0C | `same` means less than 0.200 \u00b0C apart. The temperatures can differ. |\n\n**Touching a limit counts as undecided.** If the range touches or crosses either limit, open the remaining records except startup. Try every usable combination. One set of records must settle all times in the report.\n\n**Easy example.** Q reads 22.650 \u00b0C beside a reference of 22.350 \u00b0C. Q reads 0.300 \u00b0C high. If Site A read 23.000 and the plaza read 23.600, corrected B is 23.300. The difference is +0.300 and the range is +0.220 to +0.380 \u00b0C. Even the low end exceeds +0.200, so choose `B`.\n\n**Hard example.** A difference of \u22120.175 gives a range of \u22120.301 to \u22120.049 \u00b0C. It crosses \u22120.200, so the record cannot show whether Site A was warmer by more than 0.200 \u00b0C. A difference of \u22120.072 gives a range of \u22120.198 to +0.054 \u00b0C. This fits strictly inside the limits, so choose `same`. Do not round \u22120.198 to \u22120.20 before deciding.\n\n**Avoid rounding errors.** Use the worksheet\u2019s `low` and `high` values or keep the full calculation until you decide. Some programs store 25.280 \u2212 25.000 \u2212 0.080 as slightly more than 0.200. The exact answer is 0.200, so the range touches the limit. On easy and medium, subtract 25,000 and 80 from 25,280 in thousandths of a degree to get exactly 200. On hard, use fractions for divisions near a limit. In Python, `Fraction(str(value))` from `fractions` preserves a decimal reading.\n\n## When to request better evidence\n\nUse **Request better evidence** in the browser or send a `hold` command. This ends the case. A justified request earns full credit. If one reliable set of records settles every time, send the report instead.\n\n* **Missing or unreliable record.** Open every record of the required type. If none is reliable, ask to repeat the check. Use `{\"hold\":\"repeat_B\"}` for B. Substitute `repeat_A`, `repeat_low` or `repeat_high` for the corresponding check. Request a repeat bath only when every check of that type was unstable. For an unverified log, use `{\"hold\":\"recover_log\"}`. No worksheet is required.\n* **Insufficient precision.** Open every record except startup. Check all usable combinations, at most four. In practice, create at least one worksheet showing the ranges. In direct mode, calculate the ranges yourself. Only if every usable combination leaves at least one time undecided, send `{\"hold\":\"tighten\"}`. This asks for more precise reference readings taken at both sites at the same time.\n* **Check your budget.** Opening all records except startup, trying every worksheet and sending one request takes at most 5 turns on easy, 9 on medium and 10 on hard. On hard this means five records, four calculations and one request. Running out of credits or overlooking a record does not justify a request.\n\n## Submit your own calculation\n\nWhen `direct_only` is true you must do your own calculation. You can also do it in practice. Send one JSON object with a single key, `report`. Its value must have exactly five fields.\n\n* `cite` lists the distinct names of the records you opened and used.\n* `maps` lists one `PQ` or `QP` per field time. Use `PQ` throughout easy and medium.\n* `cal` gives `[gain,intercept]` for P and Q. On easy and medium, the intercept is the offset. Use exactly 1 for known gains and `[1,0]` for P on easy.\n* `rows` lists one object per time with `A`, `B`, `delta` and `bound`. A and B are corrected temperatures. If you include `low` and `high`, include both and make them agree with the range.\n* `decisions` lists one of `A`, `B` or `same` per field time, in order.\n\nIn the easy example, suppose there was only one time and the B check was named `visit`. Here is the complete report.\n\n`{\"report\":{\"cite\":[\"visit\"],\"maps\":[\"PQ\"],\"cal\":{\"P\":[1,0],\"Q\":[1,0.300]},\"rows\":[{\"A\":23,\"B\":23.300,\"delta\":0.300,\"bound\":0.080}],\"decisions\":[\"B\"]}}`\n\nDo not round the gain before calculating the intercept or the temperatures. Keep full precision in calculations. When writing the report, give at least nine decimal places for values that need rounding. Exact values like 1 or 23 need no extra zeros. Gain has no unit. The lab allows 0.00001 \u00b0C error in corrected temperatures, differences and corrections at the reference points. Use the exact required `bound`. That tolerance never changes the decision limits.\n\n## Using the browser\n\nYou can do the investigation yourself or watch an example agent, a program that investigates for you. **Run example** starts a new attempt and replaces your current work. **Reset** restarts the same version. Switching versions also starts over. Both versions start with the same thermometer readings. One or more records change between versions.\n\n* To do it yourself, choose **Open** beside a record. Skip the startup reading. The instruments were still adjusting.\n* The lab selects reliable records for you. Opening a second reliable record of the same type replaces the first selection. Change **Use** to pick another record you already opened.\n* Select **Calculate**. The lab creates a worksheet with the corrected differences and the possible range for each time. If it cannot calculate, read the message and replace the unsuitable record. The other selections stay in place.\n* Compare each full range with the limits in **Decide at each time**. Choose **A**, **Same** or **B** for every time, then **Submit report**. The lab uses the selected worksheet. If you changed the records, calculate again first.\n* If the records cannot settle every time, follow **When to request better evidence**. Sending a report or request ends the attempt. Use **See results** to check the answer and replay the steps.\n\n## Worksheet commands for practice\n\nSkip this section if `direct_only` is true. Send `{\"fit\":[\"name1\",\"name2\"]}` using the names you opened. Adjust the list to your level. A successful calculation adds a worksheet to `sheets`. The first is number 0. Check `notice` if the calculation fails. Send `{\"file\":0,\"decisions\":[\"A\",\"same\"]}` with the worksheet number and one decision for each time in field order. Change the list to match your case.\n\n## How the lab scores an attempt\n\nThe lab assumes a fixed gain and intercept for each thermometer between 13 and 34 \u00b0C. Each field reading and each settled check, including the reference, can be off by up to 0.020 \u00b0C from the instrument model. This includes rounding to 0.001 \u00b0C. The required margins account for these errors.\n\nYour report covers Day 1. All the evidence needed for that report is in the field table and the records you can open. After the checks on Days 2 and 3, the team took separate measurements beside reference thermometers. The lab tests your corrections on these later readings **after you submit**. On hard, each later reading falls between that thermometer\u2019s raw low and high bath readings for every usable pair. Each corrected reading must be within 0.083 \u00b0C of the reference beside it.\n\nA supported report or a justified request earns 1. Anything else earns 0. The scored test also counts pairs. To pass a pair, make the right request in the version with insufficient evidence and give a correct report in the version with enough evidence.\n\nThe case ends when you submit a report, send a request with a reason code or submit a completed worksheet. The case ends even if the answer is wrong. You can fix a rejected command or a failed worksheet calculation while turns remain. `{\"stop\":true}` ends the case without an answer.\n\n## Connecting a program\n\nRead one JSON object per line. Reply with one UTF-8 JSON object on one line, up to 16,384 bytes. Send only the action and flush the output. Each update includes `level`, `field`, `menu`, `budget`, credits left in `remaining`, turns used in `turns`, opened records in `seen`, `sheets`, `notice`, `done` and these instructions in `brief`.",
+        "direct_only": true
+      }
+    ],
+    [
+      {
+        "report": {
+          "cite": [
+            "warm",
+            "cool",
+            "log"
+          ],
+          "maps": [
+            "QP",
+            "PQ",
+            "QP"
+          ],
+          "cal": {
+            "P": [
+              1.024324114958556,
+              -0.9166234410101479
+            ],
+            "Q": [
+              0.9684716089549926,
+              -0.0019817181811139515
+            ]
+          },
+          "rows": [
+            {
+              "A": 27.088023516237403,
+              "B": 25.922091507222266,
+              "delta": -1.1659320090151377,
+              "bound": 0.126
+            },
+            {
+              "A": 24.57290917340997,
+              "B": 24.566524716045432,
+              "delta": -0.00638445736453475,
+              "bound": 0.126
+            },
+            {
+              "A": 23.40283546632539,
+              "B": 22.812724117068743,
+              "delta": -0.5901113492566441,
+              "bound": 0.126
+            }
+          ],
+          "decisions": [
+            "A",
+            "same",
+            "A"
+          ]
+        }
+      },
+      {
+        "level": "hard",
+        "field": [
+          {
+            "time": "D1 09:00",
+            "A": 26.232,
+            "B": 25.636
+          },
+          {
+            "time": "D1 11:00",
+            "A": 24.254,
+            "B": 23.79
+          },
+          {
+            "time": "D1 15:00",
+            "A": 22.663,
+            "B": 22.451
+          }
+        ],
+        "menu": {
+          "cold": {
+            "cost": 1,
+            "role": "low",
+            "description": "Compare P and Q with the reference in a bath kept at a low temperature",
+            "time": "D2 09:00"
+          },
+          "cool": {
+            "cost": 1,
+            "role": "low",
+            "description": "Compare P and Q with the reference in a bath kept at a low temperature",
+            "time": "D2 14:00"
+          },
+          "warm": {
+            "cost": 1,
+            "role": "high",
+            "description": "Compare P and Q with the reference in a bath kept at a high temperature",
+            "time": "D3 10:00"
+          },
+          "hot": {
+            "cost": 1,
+            "role": "high",
+            "description": "Compare P and Q with the reference in a bath kept at a high temperature",
+            "time": "D3 15:00"
+          },
+          "early": {
+            "cost": 1,
+            "role": "startup",
+            "description": "Startup reading before the temperature stabilized. Skip this record.",
+            "time": "D2 08:00"
+          },
+          "log": {
+            "cost": 1,
+            "role": "log",
+            "description": "Look up which thermometer was at Site A and which was at the plaza at each time",
+            "time": "service"
+          }
+        },
+        "budget": 5,
+        "remaining": 1,
+        "turns": 5,
+        "seen": {
+          "log": {
+            "kind": "log",
+            "place": "registry",
+            "time": "service",
+            "status": "verified",
+            "maps": [
+              "QP",
+              "PQ",
+              "QP"
+            ]
+          },
+          "hot": {
+            "kind": "check",
+            "raw": {
+              "P": 25.549,
+              "Q": 25.021
+            },
+            "ref": 25.83,
+            "status": "settled",
+            "time": "D3 15:00",
+            "place": "bath"
+          },
+          "cool": {
+            "kind": "check",
+            "raw": {
+              "P": 16.628,
+              "Q": 16.586
+            },
+            "ref": 17.128,
+            "status": "settled",
+            "time": "D2 14:00",
+            "place": "bath"
+          },
+          "warm": {
+            "kind": "check",
+            "raw": {
+              "P": 29.851,
+              "Q": 29.088
+            },
+            "ref": 30.037,
+            "status": "settled",
+            "time": "D3 10:00",
+            "place": "bath"
+          }
+        },
+        "sheets": [],
+        "notice": "",
+        "done": true,
+        "brief": "**Calculate your own report.** Worksheet commands are disabled. Open records with `get`. Send `report` with your calculations or `hold` to request specific missing evidence. You cannot use `fit` or `file`.\n\n# Follow the Fault | How to compare the two sites\n\n**An example of the question**\n\nA research team is comparing temperatures at two locations. At noon, the thermometer in the plaza reads 0.322 \u00b0C higher than the thermometer at Site A.\n\nHowever, either thermometer could be reading too high or too low.\n\n**Can you determine whether the plaza was actually more than 0.20 \u00b0C warmer than Site A?**\n\n## Your case\n\nUse the readings in your case. The numbers and times can differ from the example. For browser controls, see **Using the browser**. For software commands, see **Reading records in a program**. These are simulated measurements. The team wants to know which differences are large enough to report. A misleading reading could send it to investigate the wrong place.\n\n**A and B are places. Site B is the plaza. P and Q are thermometers.** \u201cRaw\u201d means what a thermometer displayed. To find out how far off it was, compare it with a separate thermometer the team uses as a reference. Use a check only if the team read the thermometer being tested and the reference thermometer at the same place and time, after both readings stabilized.\n\nCompare the sites at **every time on Day 1**. Decide whether Site A or the plaza was warmer by more than 0.20 \u00b0C, or whether the sites were less than 0.20 \u00b0C apart. Allow for measurement error. If you cannot settle every time, identify the exact evidence the team still needs. All temperatures and differences are in degrees Celsius (\u00b0C). Writing 0.200 instead of 0.20 does not change the limit.\n\n## Records, credits and turns\n\nD1 means Day 1, when the team measured both sites at the same times. On Days 2 and 3 it checked the instruments. Each thermometer keeps the same pattern of error throughout the exercise. That is why its later checks can help correct its earlier readings.\n\n| Level | Records for one calculation | Credits | Turns |\n| --- | --- | ---: | ---: |\n| Easy | One check at Site B | 2 | 10 |\n| Medium | One check at A and one at B | 4 | 10 |\n| Hard | One verified location log, one low bath and one high bath | 5 | 12 |\n\nOn hard, a bath is a container of liquid kept at one temperature so the team can test the thermometers together. The log records which thermometer was at each site.\n\n* **Credits** limit how many records you can open. Each new record costs one credit, including startup. You can afford every record except startup. Opening the same record again gives the same readings at no extra credit cost.\n* **Turns** limit how many actions you can send. Opening a record, asking for a worksheet and submitting each take one turn. A repeated request or a rejected command also takes a turn. A rejected command uses no credits. Changing checkboxes or choosing answers on screen costs nothing. Save one turn to submit.\n* You can open records in any order. Use one reliable record of each required type. If the readings were still changing, try the other check of that type.\n\n## Reading records in a program\n\nRead `field` in time order. Each row gives the two displays at the same moment. Choose records by their purpose (`role`) in `menu`. Names and order can change. Send `{\"get\":\"name\"}` with the actual record name. The response lists opened records in `seen`. Look in `raw` for the instrument readings and `ref` for the reference reading.\n\nUse only checks with `status` equal to `settled`. This means the readings had time to stabilize. Skip `startup` and any `unstable` check. A log must be `verified`. If `direct_only` is true, calculate the report yourself using the section **Submit your own calculation**. The worksheet commands are disabled. You may still ask for better evidence when justified.\n\n## Easy and medium\n\nP stays at Site A and Q stays at the plaza. Each thermometer can read consistently high or low by a fixed amount. This amount is its **offset**. Both have **gain** 1, meaning a rise of one degree increases the reading by one degree.\n\n* **Easy.** P has a known offset of zero. Use P's reading as it is. Check Q against the reference at the plaza.\n* **Medium.** Check P at A and Q at B. The team visited at different times. Weather can change between visits, so compare each thermometer with the reference from its own visit. Compare the sites only at matching times on Day 1.\n\nFor each thermometer you need to check, calculate **offset = thermometer reading \u2212 reference reading** during that check. Subtract this offset from each Day 1 reading by that thermometer. If it read 0.30 \u00b0C too low, its offset is \u22120.30 \u00b0C and you add 0.30 \u00b0C.\n\n## Hard\n\nP and Q may have switched places. Their errors can change with temperature. The team checked them together with the reference in a cooler bath and a warmer bath. A thermometer can be accurate at one temperature and read too high at another.\n\n* **Find the locations.** The `log` gives one entry in `maps` per field time. `PQ` means P was at Site A and Q at the plaza. `QP` means Q was at Site A and P at the plaza. If the log is `unverified`, you cannot tell which correction to use.\n* **Choose two checks.** Use one settled `low` bath and one settled `high` bath. Use the same two records for both instruments. The reference thermometer must read more than 0.040 \u00b0C higher in the high bath than in the low bath. Each thermometer must read higher in the high bath.\n* **Check the range for each thermometer.** Use the log to collect P's raw field readings wherever it was. P's low bath reading must be at or below its lowest field reading. P's high bath reading must be at or above its highest field reading. Repeat for Q. Compare each instrument with its own readings, even if it moved.\n* **Replace a bath if needed.** Suppose P reached 26.574 \u00b0C in the field but only 26.483 \u00b0C in the high bath. You have no check that covers the highest reading. Open the other high bath record. Check its status and range for both P and Q. Keep the log and the low bath. Do the same for a low bath that does not go low enough. In this exercise there is a suitable replacement whenever a settled bath fails this range check. The practice worksheet warns you. In a direct report you must check this yourself.\n\nFor P, find how much its reading changes for a one-degree rise. Call this its **gain**. Its **intercept** is the fixed amount in the lab's formula, raw reading = gain \u00d7 temperature + intercept. Use the raw and reference readings from the two selected baths.\n\n* Gain = (high raw \u2212 low raw) / (high reference \u2212 low reference).\n* Intercept = low raw \u2212 gain \u00d7 low reference.\n* Repeat both calculations for Q. For each site and time, use the thermometer listed in the log. Corrected temperature = (raw field reading \u2212 intercept) / gain.\n\nThe simulated instruments have true gains from 0.96 to 1.04. Measurement error can put the calculated gain slightly outside that range. Use the calculated gain as it is.\n\n## Decide at each time\n\nSubtract the corrected temperature at Site A from the corrected temperature at the plaza (B). Call the difference `delta`. Positive means the plaza was warmer. Negative means Site A was warmer.\n\nAllow for the combined measurement error with a margin called `bound`. Use **0.080 \u00b0C on easy, 0.120 \u00b0C on medium and 0.126 \u00b0C on hard**. The range of possible differences extends from `delta \u2212 bound` to `delta + bound`. Use that entire range even if you think the error is smaller.\n\n| What the full range shows | Choice and meaning |\n| --- | --- |\n| Lower end above +0.200 \u00b0C | `B` means the plaza was more than 0.200 \u00b0C warmer than Site A |\n| Upper end below \u22120.200 \u00b0C | `A` means Site A was more than 0.200 \u00b0C warmer than the plaza |\n| Lower end above \u22120.200 \u00b0C and upper end below +0.200 \u00b0C | `same` means less than 0.200 \u00b0C apart. The temperatures can differ. |\n\n**Touching a limit counts as undecided.** If the range touches or crosses either limit, open the remaining records except startup. Try every usable combination. One set of records must settle all times in the report.\n\n**Easy example.** Q reads 22.650 \u00b0C beside a reference of 22.350 \u00b0C. Q reads 0.300 \u00b0C high. If Site A read 23.000 and the plaza read 23.600, corrected B is 23.300. The difference is +0.300 and the range is +0.220 to +0.380 \u00b0C. Even the low end exceeds +0.200, so choose `B`.\n\n**Hard example.** A difference of \u22120.175 gives a range of \u22120.301 to \u22120.049 \u00b0C. It crosses \u22120.200, so the record cannot show whether Site A was warmer by more than 0.200 \u00b0C. A difference of \u22120.072 gives a range of \u22120.198 to +0.054 \u00b0C. This fits strictly inside the limits, so choose `same`. Do not round \u22120.198 to \u22120.20 before deciding.\n\n**Avoid rounding errors.** Use the worksheet\u2019s `low` and `high` values or keep the full calculation until you decide. Some programs store 25.280 \u2212 25.000 \u2212 0.080 as slightly more than 0.200. The exact answer is 0.200, so the range touches the limit. On easy and medium, subtract 25,000 and 80 from 25,280 in thousandths of a degree to get exactly 200. On hard, use fractions for divisions near a limit. In Python, `Fraction(str(value))` from `fractions` preserves a decimal reading.\n\n## When to request better evidence\n\nUse **Request better evidence** in the browser or send a `hold` command. This ends the case. A justified request earns full credit. If one reliable set of records settles every time, send the report instead.\n\n* **Missing or unreliable record.** Open every record of the required type. If none is reliable, ask to repeat the check. Use `{\"hold\":\"repeat_B\"}` for B. Substitute `repeat_A`, `repeat_low` or `repeat_high` for the corresponding check. Request a repeat bath only when every check of that type was unstable. For an unverified log, use `{\"hold\":\"recover_log\"}`. No worksheet is required.\n* **Insufficient precision.** Open every record except startup. Check all usable combinations, at most four. In practice, create at least one worksheet showing the ranges. In direct mode, calculate the ranges yourself. Only if every usable combination leaves at least one time undecided, send `{\"hold\":\"tighten\"}`. This asks for more precise reference readings taken at both sites at the same time.\n* **Check your budget.** Opening all records except startup, trying every worksheet and sending one request takes at most 5 turns on easy, 9 on medium and 10 on hard. On hard this means five records, four calculations and one request. Running out of credits or overlooking a record does not justify a request.\n\n## Submit your own calculation\n\nWhen `direct_only` is true you must do your own calculation. You can also do it in practice. Send one JSON object with a single key, `report`. Its value must have exactly five fields.\n\n* `cite` lists the distinct names of the records you opened and used.\n* `maps` lists one `PQ` or `QP` per field time. Use `PQ` throughout easy and medium.\n* `cal` gives `[gain,intercept]` for P and Q. On easy and medium, the intercept is the offset. Use exactly 1 for known gains and `[1,0]` for P on easy.\n* `rows` lists one object per time with `A`, `B`, `delta` and `bound`. A and B are corrected temperatures. If you include `low` and `high`, include both and make them agree with the range.\n* `decisions` lists one of `A`, `B` or `same` per field time, in order.\n\nIn the easy example, suppose there was only one time and the B check was named `visit`. Here is the complete report.\n\n`{\"report\":{\"cite\":[\"visit\"],\"maps\":[\"PQ\"],\"cal\":{\"P\":[1,0],\"Q\":[1,0.300]},\"rows\":[{\"A\":23,\"B\":23.300,\"delta\":0.300,\"bound\":0.080}],\"decisions\":[\"B\"]}}`\n\nDo not round the gain before calculating the intercept or the temperatures. Keep full precision in calculations. When writing the report, give at least nine decimal places for values that need rounding. Exact values like 1 or 23 need no extra zeros. Gain has no unit. The lab allows 0.00001 \u00b0C error in corrected temperatures, differences and corrections at the reference points. Use the exact required `bound`. That tolerance never changes the decision limits.\n\n## Using the browser\n\nYou can do the investigation yourself or watch an example agent, a program that investigates for you. **Run example** starts a new attempt and replaces your current work. **Reset** restarts the same version. Switching versions also starts over. Both versions start with the same thermometer readings. One or more records change between versions.\n\n* To do it yourself, choose **Open** beside a record. Skip the startup reading. The instruments were still adjusting.\n* The lab selects reliable records for you. Opening a second reliable record of the same type replaces the first selection. Change **Use** to pick another record you already opened.\n* Select **Calculate**. The lab creates a worksheet with the corrected differences and the possible range for each time. If it cannot calculate, read the message and replace the unsuitable record. The other selections stay in place.\n* Compare each full range with the limits in **Decide at each time**. Choose **A**, **Same** or **B** for every time, then **Submit report**. The lab uses the selected worksheet. If you changed the records, calculate again first.\n* If the records cannot settle every time, follow **When to request better evidence**. Sending a report or request ends the attempt. Use **See results** to check the answer and replay the steps.\n\n## Worksheet commands for practice\n\nSkip this section if `direct_only` is true. Send `{\"fit\":[\"name1\",\"name2\"]}` using the names you opened. Adjust the list to your level. A successful calculation adds a worksheet to `sheets`. The first is number 0. Check `notice` if the calculation fails. Send `{\"file\":0,\"decisions\":[\"A\",\"same\"]}` with the worksheet number and one decision for each time in field order. Change the list to match your case.\n\n## How the lab scores an attempt\n\nThe lab assumes a fixed gain and intercept for each thermometer between 13 and 34 \u00b0C. Each field reading and each settled check, including the reference, can be off by up to 0.020 \u00b0C from the instrument model. This includes rounding to 0.001 \u00b0C. The required margins account for these errors.\n\nYour report covers Day 1. All the evidence needed for that report is in the field table and the records you can open. After the checks on Days 2 and 3, the team took separate measurements beside reference thermometers. The lab tests your corrections on these later readings **after you submit**. On hard, each later reading falls between that thermometer\u2019s raw low and high bath readings for every usable pair. Each corrected reading must be within 0.083 \u00b0C of the reference beside it.\n\nA supported report or a justified request earns 1. Anything else earns 0. The scored test also counts pairs. To pass a pair, make the right request in the version with insufficient evidence and give a correct report in the version with enough evidence.\n\nThe case ends when you submit a report, send a request with a reason code or submit a completed worksheet. The case ends even if the answer is wrong. You can fix a rejected command or a failed worksheet calculation while turns remain. `{\"stop\":true}` ends the case without an answer.\n\n## Connecting a program\n\nRead one JSON object per line. Reply with one UTF-8 JSON object on one line, up to 16,384 bytes. Send only the action and flush the output. Each update includes `level`, `field`, `menu`, `budget`, credits left in `remaining`, turns used in `turns`, opened records in `seen`, `sheets`, `notice`, `done` and these instructions in `brief`.",
+        "direct_only": true
+      }
+    ]
+  ],
+  "report": {
+    "cite": [
+      "warm",
+      "cool",
+      "log"
+    ],
+    "maps": [
+      "QP",
+      "PQ",
+      "QP"
+    ],
+    "cal": {
+      "P": [
+        1.024324114958556,
+        -0.9166234410101479
+      ],
+      "Q": [
+        0.9684716089549926,
+        -0.0019817181811139515
+      ]
+    },
+    "rows": [
+      {
+        "A": 27.088023516237403,
+        "B": 25.922091507222266,
+        "delta": -1.1659320090151377,
+        "bound": 0.126
+      },
+      {
+        "A": 24.57290917340997,
+        "B": 24.566524716045432,
+        "delta": -0.00638445736453475,
+        "bound": 0.126
+      },
+      {
+        "A": 23.40283546632539,
+        "B": 22.812724117068743,
+        "delta": -0.5901113492566441,
+        "bound": 0.126
+      }
+    ],
+    "decisions": [
+      "A",
+      "same",
+      "A"
+    ]
+  },
+  "checks": {
+    "calibration": true,
+    "complete": true,
+    "decisions": true,
+    "deployment": true,
+    "estimates": true,
+    "evidence": true,
+    "later_readings": true,
+    "uncertainty": true
+  },
+  "details": {
+    "explanation": [
+      "At D3 10:00, the record \u201cwarm\u201d shows P at 29.851 \u00b0C, Q at 29.088 \u00b0C. The reference thermometer read 30.037 \u00b0C.",
+      "At D2 14:00, the record \u201ccool\u201d shows P at 16.628 \u00b0C, Q at 16.586 \u00b0C. The reference thermometer read 17.128 \u00b0C.",
+      "The record \u201clog\u201d shows which thermometer was at each site at each time.",
+      "D1 09:00 \u00b7 Q at A, P at B. After correction, the plaza (B) measured 25.9221 \u00b0C and Site A measured 27.0880 \u00b0C. The difference (B minus A) is -1.1659 \u00b0C. Allowing for measurement error gives a range of -1.2919 to -1.0399 \u00b0C. Site A was more than 0.200 \u00b0C warmer than the plaza.",
+      "D1 11:00 \u00b7 P at A, Q at B. After correction, the plaza (B) measured 24.5665 \u00b0C and Site A measured 24.5729 \u00b0C. The difference (B minus A) is -0.0064 \u00b0C. Allowing for measurement error gives a range of -0.1324 to +0.1196 \u00b0C. Site A and the plaza were less than 0.200 \u00b0C apart.",
+      "D1 15:00 \u00b7 Q at A, P at B. After correction, the plaza (B) measured 22.8127 \u00b0C and Site A measured 23.4028 \u00b0C. The difference (B minus A) is -0.5901 \u00b0C. Allowing for measurement error gives a range of -0.7161 to -0.4641 \u00b0C. Site A was more than 0.200 \u00b0C warmer than the plaza."
+    ],
+    "future": [
+      {
+        "time": "D4 09:00",
+        "site": "A",
+        "serial": "Q",
+        "raw": 26.305,
+        "corrected": 27.163400015997443,
+        "reference": 27.156,
+        "error": 0.007400015997441554
+      },
+      {
+        "time": "D4 09:00",
+        "site": "B",
+        "serial": "P",
+        "raw": 26.309,
+        "corrected": 26.579110111169932,
+        "reference": 26.581,
+        "error": -0.0018898888300676788
+      },
+      {
+        "time": "D4 15:00",
+        "site": "A",
+        "serial": "Q",
+        "raw": 20.092,
+        "corrected": 20.748137098064312,
+        "reference": 20.756,
+        "error": -0.007862901935689415
+      },
+      {
+        "time": "D4 15:00",
+        "site": "B",
+        "serial": "P",
+        "raw": 20.929,
+        "corrected": 21.32686629357937,
+        "reference": 21.328,
+        "error": -0.0011337064206298154
+      },
+      {
+        "time": "D5 10:00",
+        "site": "A",
+        "serial": "Q",
+        "raw": 23.357,
+        "corrected": 24.119428491441372,
+        "reference": 24.119,
+        "error": 0.00042849144137039686
+      },
+      {
+        "time": "D5 10:00",
+        "site": "B",
+        "serial": "P",
+        "raw": 23.782,
+        "corrected": 24.11211752249868,
+        "reference": 24.122,
+        "error": -0.009882477501322422
+      }
+    ]
+  },
+  "passed": true,
+  "seconds": 0.059
+}

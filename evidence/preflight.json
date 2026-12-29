@@ -1,0 +1,40 @@
+{
+  "first": 0,
+  "families_per_level": 1000000,
+  "levels": {
+    "easy": {
+      "cases": 2000000,
+      "routes": 2500000,
+      "transient_sets": 1500000,
+      "unbracketed_sets": 0,
+      "log_only_pairs": 0,
+      "minimum_margin_C": 0.096,
+      "worst_later_error_C": 0.024
+    },
+    "medium": {
+      "cases": 2000000,
+      "routes": 5000000,
+      "transient_sets": 3000000,
+      "unbracketed_sets": 0,
+      "log_only_pairs": 0,
+      "minimum_margin_C": 0.046,
+      "worst_later_error_C": 0.024
+    },
+    "hard": {
+      "cases": 2000000,
+      "routes": 5000000,
+      "transient_sets": 0,
+      "unbracketed_sets": 3000000,
+      "log_only_pairs": 499663,
+      "minimum_margin_C": 0.05099000612276383,
+      "worst_later_error_C": 0.02384682604082142
+    }
+  },
+  "source": {
+    "simulator.py": "9e1d60b2f9192183f260b4aef182158e9b8837bbcd046414969941a559708da8",
+    "station.py": "4215034060b1b6289a1ccffdf4d83357299f7da55e417351d91a845f20b539e5",
+    "measurements.py": "6559270d546fec6fbf6ec16dfc99c1aa58f023bca7d3b295ec314f3e93b1436a",
+    "assessment.py": "9d756faaa7fc24bd947995f9ba5cd94895f2639943b6be732b5841b1fcfa4080",
+    "preflight.py": "01b41a8e66262e198cc3dd8c4c6a0928a54df939b7a9707765a96a9504958673"
+  }
+}

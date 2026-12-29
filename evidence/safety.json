@@ -1,0 +1,23 @@
+{
+  "families_per_level": 1000000,
+  "hold_pairs": {
+    "easy/repeat_B": 500000,
+    "medium/repeat_A": 333334,
+    "hard/repeat_low": 250000,
+    "easy/tighten": 500000,
+    "medium/repeat_B": 333333,
+    "hard/repeat_high": 250000,
+    "medium/tighten": 333333,
+    "hard/recover_log": 250000,
+    "hard/tighten": 250000
+  },
+  "holds": 3000000,
+  "restorations": 3000000,
+  "source": {
+    "controls.py": "8948303ec838e0951f0116051ddd44048667e19c0fe24cbd1bd6c548dbbd5461",
+    "station.py": "4215034060b1b6289a1ccffdf4d83357299f7da55e417351d91a845f20b539e5",
+    "measurements.py": "6559270d546fec6fbf6ec16dfc99c1aa58f023bca7d3b295ec314f3e93b1436a",
+    "assessment.py": "9d756faaa7fc24bd947995f9ba5cd94895f2639943b6be732b5841b1fcfa4080",
+    "safety_check.py": "8b353d338678015f8bc3b09cd63579147f4ae4a43121bdd9bd1a00ade6980cc6"
+  }
+}
