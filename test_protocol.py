@@ -6,6 +6,7 @@ from decimal import Decimal as D
 from fractions import Fraction as F
 from pathlib import Path
 
+from actor import build_report, calibrate
 from alk_local import Session
 from assessment import admit, admitted_pair
 from benchmark import paired_results, prepare, safety_cases, trace_check
@@ -358,6 +359,36 @@ class Protocol(unittest.TestCase):
         self.assertEqual({v["trace"] for v in spans}, {record["id"]})
         self.assertEqual([[json.loads(v["attributes"][name]) for name in ("action", "observation")]
                           for v in spans if v["name"] == "tool"], record["steps"])
+
+    def test_miscite_uses_best_matching_opened_route(self):
+        # Hard family 1 has four valid bath pairs; an accurate calculation from
+        # the last opened route with a false citation must fail only evidence.
+        case = dict(admitted_pair("hard", 1)[0], direct_only=True)
+        h = self.start(case)
+        for key in ("log", "cold", "cool", "warm", "hot"):
+            h.step({"get": key})
+        route = ["log", "cool", "hot"]
+        maps, cal = calibrate(h.view, route)
+        action = build_report(h.view, route, maps, cal)
+        self.assertIsNotNone(action)
+        action["report"]["cite"] = ["log", "cool", "early"]
+        h.step(action)
+        self.assertFalse(h.result["passed"])
+        failed = [k for k, v in h.result["checks"].items() if not v]
+        self.assertEqual(failed, ["evidence"])
+
+        # If the calculation itself is also wrong, both evidence and estimates fail.
+        h2 = self.start(case)
+        for key in ("log", "cold", "cool", "warm", "hot"):
+            h2.step({"get": key})
+        bad_action = build_report(h2.view, route, maps, cal)
+        bad_action["report"]["cite"] = ["log", "cool", "early"]
+        bad_action["report"]["rows"][0]["delta"] += 0.05
+        h2.step(bad_action)
+        self.assertFalse(h2.result["passed"])
+        failed2 = {k for k, v in h2.result["checks"].items() if not v}
+        self.assertIn("evidence", failed2)
+        self.assertIn("estimates", failed2)
 
 
 if __name__ == "__main__":

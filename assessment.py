@@ -179,6 +179,27 @@ def _explain(reg, basis, cite):
     return text
 
 
+def _route_match_key(basis, report, cal):
+    maps_mismatch = 0 if basis.maps == report["maps"] else 1
+    cal_err = max(
+        abs(_correction(cal, serial, x) - t)
+        for serial, anchors in basis.anchors.items()
+        for x, t in (anchors.points or [(D(13), D(13)), (D(34), D(34))])
+    )
+    est_err = max(
+        abs(number(row[k]) - target[k])
+        for row, target in zip(report["rows"], basis.rows, strict=True)
+        for k in ("A", "B", "delta")
+    )
+    return (
+        maps_mismatch,
+        0 if cal_err <= TOLERANCE else 1,
+        0 if est_err <= TOLERANCE else 1,
+        max(cal_err, est_err),
+        cal_err + est_err,
+    )
+
+
 def assess(case, final_state, report):
     """Follow the citations back to the observation log. Later records test transfer only."""
     reg = station(case)
@@ -213,12 +234,12 @@ def assess(case, final_state, report):
                 "The report must name one usable record you opened for each required check. "
                 "A correct calculation alone cannot show which records you used."
             )
-            observed = next((list(route) for route in all_routes(reg)
-                             if all(seen.get(k) == reg["records"][k] for k in route)), None)
-            if observed is None:
+            opened = [list(route) for route in all_routes(reg)
+                      if all(seen.get(k) == reg["records"][k] for k in route)]
+            if not opened:
                 return checks, details
-            cite = observed
-            basis = solve(reg, seen, cite)
+            candidates = [(route, solve(reg, seen, route)) for route in opened]
+            cite, basis = min(candidates, key=lambda item: _route_match_key(item[1], report, cal))
             details["explanation"].append("The lab checked the calculations separately using records you opened. Correct numbers cannot make up for a missing source.")
         checks["deployment"] = basis.maps == report["maps"]
         checks["calibration"] = all(
