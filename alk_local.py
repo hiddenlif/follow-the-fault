@@ -25,16 +25,34 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-# These must be in place before anything from the fi packages is imported.
-os.environ.update(
-    {
-        "AGENT_LEARNING_TELEMETRY": "off",
-        "ALK_TELEMETRY": "off",
-        "FI_TRACES_URL": "http://127.0.0.1:1/v1/traces",
-        "FI_AUTO_INSTRUMENT": "false",
-    }
-)
+# Load optional local .env without overriding explicit environment variables.
+try:
+    from dotenv import load_dotenv as _load_dotenv
 
+    _load_dotenv(override=False)
+except ImportError:
+    pass
+
+
+def cloud_tracing_enabled() -> bool:
+    """True only when FI_API_KEY and FI_SECRET_KEY are set and cloud export is not disabled."""
+    flag = os.environ.get("FTF_FI_CLOUD", "1").strip().lower()
+    if flag in ("0", "false", "no", "off"):
+        return False
+    return bool(
+        os.environ.get("FI_API_KEY", "").strip()
+        and os.environ.get("FI_SECRET_KEY", "").strip()
+    )
+
+
+# Keep telemetry and auto-instrumentation off before importing fi packages.
+os.environ.setdefault("AGENT_LEARNING_TELEMETRY", "off")
+os.environ.setdefault("ALK_TELEMETRY", "off")
+os.environ.setdefault("FI_AUTO_INSTRUMENT", "false")
+if not cloud_tracing_enabled():
+    os.environ.setdefault("FI_TRACES_URL", "http://127.0.0.1:1/v1/traces")
+
+import fi_instrumentation  # noqa: E402
 from fi.alk.simulate import (  # noqa: E402
     AgentInput,
     AgentResponse,
@@ -46,7 +64,8 @@ from fi.simulate.simulation.goal_machine import (  # noqa: E402
     VerificationSpec,
     evaluate_settle,
 )
-from fi_instrumentation import SimpleSpanProcessor, TracerProvider  # noqa: E402
+from fi_instrumentation import SimpleSpanProcessor  # noqa: E402
+from fi_instrumentation.fi_types import ProjectType  # noqa: E402
 from opentelemetry import trace  # noqa: E402
 from opentelemetry.context import Context  # noqa: E402
 from opentelemetry.sdk.trace.export import SpanExporter, SpanExportResult  # noqa: E402
@@ -55,7 +74,7 @@ from assessment import assess  # noqa: E402
 from field import Field, TURN_LIMITS  # noqa: E402
 from station import public_view, station  # noqa: E402
 
-__all__ = ["AgentInput", "AgentResponse", "AgentWrapper", "Session"]
+__all__ = ["AgentInput", "AgentResponse", "AgentWrapper", "Session", "cloud_tracing_enabled"]
 
 SINGLE_KEYS = frozenset({"get", "fit", "report", "stop", "hold"})
 FILE_KEYS = frozenset({"file", "decisions"})
@@ -341,12 +360,28 @@ class Session:
 
     def _open_trace(self) -> None:
         self._exporter = JsonlExporter(self._outdir / "spans.jsonl")
-        processor = SimpleSpanProcessor(self._exporter)
-        self._provider = TracerProvider(verbose=False)
-        self._provider.add_span_processor(processor)
-        active = tuple(self._provider._active_span_processor._span_processors)
-        if len(active) != 1 or active[0] is not processor:
-            raise RuntimeError("the local exporter must be the only exporter")
+        project_name = os.environ.get("FI_PROJECT_NAME", "").strip() or "follow-the-fault"
+        if cloud_tracing_enabled():
+            self._provider = fi_instrumentation.register(
+                project_name=project_name,
+                project_type=ProjectType.OBSERVE,
+                batch=True,
+                set_global_tracer_provider=False,
+                verbose=False,
+            )
+            self._provider.add_span_processor(SimpleSpanProcessor(self._exporter))
+        else:
+            self._provider = fi_instrumentation.register(
+                project_name=project_name,
+                project_type=ProjectType.OBSERVE,
+                span_exporter=self._exporter,
+                batch=False,
+                set_global_tracer_provider=False,
+                verbose=False,
+            )
+            active = tuple(self._provider._active_span_processor._span_processors)
+            if len(active) != 1 or active[0].span_exporter is not self._exporter:
+                raise RuntimeError("the local exporter must be the only exporter")
         self._tracer = self._provider.get_tracer("follow-the-fault")
         # An empty context stops an ambient span from becoming the parent.
         self._root = self._tracer.start_span(
