@@ -77,7 +77,7 @@ REPORT_SCHEMA: dict[str, Any] = {
         "decisions": {
             "type": "array",
             "minItems": 1,
-            "items": {"type": "string", "enum": ["A", "B", "same", "hold"]},
+            "items": {"type": "string", "enum": ["A", "B", "same"]},
         },
     },
 }

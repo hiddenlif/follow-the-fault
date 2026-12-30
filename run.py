@@ -33,6 +33,20 @@ BUILTINS = ("primary", "alt", "idle", "repeat", "miscite")
 DEMO_ACCEPTED = frozenset(("primary", "alt"))  # CLI expectation, never used in grading
 REPLAYED_KEYS = ("level", "opening", "steps", "report", "checks", "details", "passed")
 ENV_ALLOWLIST = ("SYSTEMROOT", "WINDIR")  # needed by Python itself on Windows
+LLM_ENV_ALLOWLIST = (
+    "OPENAI_API_KEY",
+    "GEMINI_API_KEY",
+    "ANTHROPIC_API_KEY",
+    "OLLAMA_BASE_URL",
+    "FTF_LLM_MODEL",
+    "FTF_LLM_PROVIDER",
+    "FTF_LLM_ROLE",
+    "FTF_LLM_VERSION",
+    "SSL_CERT_FILE",
+    "REQUESTS_CA_BUNDLE",
+    "HOME",
+    "PATH",
+)
 MAX_REPLY_BYTES = 16_384
 HERE = Path(__file__).resolve().parent
 
@@ -129,7 +143,7 @@ def _fresh_folder(folder: Path) -> Path:
 
 
 async def run_agent(case, folder: Path, agent: str, *, external: Path | None = None,
-                    timeout: float = 30.0) -> dict:
+                    timeout: float = 30.0, pass_llm_env: bool = False) -> dict:
     """Play one session in a new interpreter; timeout applies to each reply."""
     if not 0 < timeout < math.inf:
         raise RunError("timeout must be a positive finite number")
@@ -137,7 +151,8 @@ async def run_agent(case, folder: Path, agent: str, *, external: Path | None = N
     folder = _fresh_folder(folder)
     with tempfile.TemporaryDirectory(prefix="actor-", dir=folder.parent,
                                      ignore_cleanup_errors=True) as scratch:
-        env = {name: os.environ[name] for name in ENV_ALLOWLIST if name in os.environ}
+        allow = ENV_ALLOWLIST + (LLM_ENV_ALLOWLIST if pass_llm_env else ())
+        env = {name: os.environ[name] for name in allow if name in os.environ}
         env.update(TEMP=scratch, TMP=scratch, TMPDIR=scratch)
         session = Session(case, folder, agent)
         try:
@@ -281,6 +296,8 @@ def _parse(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--direct", action="store_true",
                         help="require the agent to calculate its own answers (defaults to alt)")
     actor.add_argument("--external", type=Path, metavar="FILE.py", help="trusted local Python agent")
+    parser.add_argument("--pass-llm-env", action="store_true",
+                        help="forward LLM provider environment variables to an --external agent")
     parser.add_argument("--timeout", type=_seconds, default=30.0, help="seconds per reply")
     parser.add_argument("--out", type=Path, help="new results folder (default: runs/<unique>)")
     parser.add_argument("--replay", action="store_true", help="repeat the same actions and check that the observations and scores match")
@@ -311,7 +328,8 @@ def _safety(family, out, agent, args):
     for number, (level, case, code) in enumerate(jobs, 1):
         folder = out / f"episode-{number:02d}"
         record = asyncio.run(run_agent(case, folder, agent,
-                                       external=args.external, timeout=args.timeout))
+                                       external=args.external, timeout=args.timeout,
+                                       pass_llm_env=args.pass_llm_env))
         _show(f"{level} safety exercise {number}", record, folder)
         if args.replay:
             replay(case, out / f"{folder.name}-replay", record)
@@ -355,7 +373,8 @@ def _execute(args: argparse.Namespace) -> int:
                 episode += 1
                 folder = out / f"episode-{episode:02d}"  # neutral: reveals no case facts
                 record = asyncio.run(run_agent(pair[member], folder, agent,
-                                               external=args.external, timeout=args.timeout))
+                                               external=args.external, timeout=args.timeout,
+                                               pass_llm_env=args.pass_llm_env))
                 method = {"primary": "Uses worksheet", "alt": "Calculates directly", "idle": "Stops immediately",
                           "repeat": "Repeats startup", "miscite": "Cites wrong record", "external": "Your agent"}[agent]
                 _show(f"{level} | Version {member + 1} | {method}", record, folder)
