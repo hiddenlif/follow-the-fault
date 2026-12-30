@@ -197,6 +197,25 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIsNotNone(replayed["result"])
         self.assertTrue(replayed["result"]["passed"])
+        self.assertIn("alk_evals", ran)
+        self.assertTrue(ran["alk_evals"]["all_local_passed"])
+        self.assertIn("alk_evals", replayed)
+
+    def test_request_only_agent_and_track05_report_route(self) -> None:
+        status, ran = self._post_json(
+            "/api/run",
+            {"level": "easy", "family": 839479, "member": 0, "agent": "request_only", "safety": False},
+        )
+        self.assertEqual(status, 200)
+        self.assertFalse(ran["result"]["passed"])
+        self.assertIn("alk_evals", ran)
+        names = {item["name"] for item in ran["alk_evals"]["alk_local_evals"]}
+        self.assertEqual(names, {"json_schema", "contains_all", "contains_none"})
+
+        r_status, r_headers, r_body = self._request("GET", "/evidence/track05/report.html")
+        self.assertEqual(r_status, 200)
+        self.assertEqual(r_headers.get("content-type"), "text/html; charset=utf-8")
+        self.assertIn(b"Track 05 Three-Agent Verification", r_body)
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import html
 import json
 import secrets
 import sys
@@ -188,6 +189,126 @@ def _render_markdown(summary: dict[str, Any]) -> str:
     lines.append("")
     lines.append(f"Overall Track 05 gate: **{'PASSED' if summary['gate_passed'] else 'FAILED'}**")
     return "\n".join(lines) + "\n"
+
+
+def _render_html(summary: dict[str, Any], eval_rows: list[dict[str, Any]]) -> str:
+    family = summary["family"]
+    gate_text = "PASSED" if summary["gate_passed"] else "FAILED"
+    gate_cls = "ok" if summary["gate_passed"] else "bad"
+
+    by_agent: dict[str, dict[str, int]] = {}
+    for row in eval_rows:
+        name = str(row.get("agent") or row.get("meta", {}).get("agent") or "unknown")
+        bucket = by_agent.setdefault(
+            name, {"total": 0, "json_schema": 0, "contains_all": 0, "contains_none": 0, "all_local": 0}
+        )
+        bucket["total"] += 1
+        if row.get("all_local_passed"):
+            bucket["all_local"] += 1
+        for item in row.get("alk_local_evals") or []:
+            mname = item.get("name")
+            if mname in bucket and item.get("passed"):
+                bucket[mname] += 1
+
+    score_rows_html = []
+    eval_rows_html = []
+    for row in summary["agents"]:
+        name = html.escape(str(row["name"]))
+        role = html.escape(str(row["track_role"]))
+        v_cls = "ok" if row["expected_met"] else "bad"
+        v_txt = "PASS" if row["expected_met"] else "FAIL"
+        score_rows_html.append(
+            f"<tr><td><code>{name}</code></td><td>{role}</td>"
+            f"<td class='num'>{row['standard_passed']}/{row['standard_total']}</td>"
+            f"<td class='num'>{row['standard_pairs_passed']}/{row['standard_pairs_total']}</td>"
+            f"<td class='num'>{row['safety_pairs_passed']}/{row['safety_pairs_total']}</td>"
+            f"<td class='num'>{row['replays_matched']}/{row['episodes_total']}</td>"
+            f"<td class='num'><span class='badge {v_cls}'>{v_txt}</span></td></tr>"
+        )
+        ev = by_agent.get(
+            row["name"], {"total": row["episodes_total"], "json_schema": 0, "contains_all": 0, "contains_none": 0, "all_local": 0}
+        )
+        t = ev["total"]
+        eval_rows_html.append(
+            f"<tr><td><code>{name}</code></td>"
+            f"<td class='num'>{ev['json_schema']}/{t}</td>"
+            f"<td class='num'>{ev['contains_all']}/{t}</td>"
+            f"<td class='num'>{ev['contains_none']}/{t}</td>"
+            f"<td class='num'><strong>{ev['all_local']}/{t}</strong></td></tr>"
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow the Fault: Track 05 Three-Agent Verification (Family {family})</title>
+<style>
+  :root {{
+    --page: #F7F4EC; --surface: #FFFDF8; --rule: #D6CFC0; --strong: #232923;
+    --ink: #232923; --muted: #586157; --primary: #145D50; --ok-bg: #E7F2EF;
+    --bad: #A13329; --bad-bg: #FCECEA;
+  }}
+  * {{ box-sizing: border-box; }}
+  body {{ margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
+  main {{ max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }}
+  h1 {{ font-family: Georgia, serif; font-size: 1.9rem; line-height: 1.2; margin: 0 0 0.5rem; }}
+  h2 {{ font-family: Georgia, serif; font-size: 1.3rem; margin: 2rem 0 0.6rem; }}
+  p {{ margin: 0 0 1rem; color: var(--muted); }}
+  .card {{ background: var(--surface); border: 1px solid var(--rule); padding: 1.2rem 1.35rem; margin: 1.25rem 0; }}
+  .meta {{ display: flex; flex-wrap: wrap; gap: 1rem 2rem; font-size: 0.9rem; border-top: 2px solid var(--strong); border-bottom: 1px solid var(--rule); padding: 0.7rem 0; margin: 1rem 0 1.5rem; }}
+  .badge {{ display: inline-block; padding: 0.12rem 0.5rem; font-size: 0.8rem; font-weight: 600; border-radius: 3px; }}
+  .badge.ok {{ background: var(--ok-bg); color: var(--primary); }}
+  .badge.bad {{ background: var(--bad-bg); color: var(--bad); }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 0.92rem; }}
+  th, td {{ padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--rule); text-align: left; }}
+  th {{ font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border-top: 2px solid var(--strong); border-bottom: 1px solid var(--strong); }}
+  th.num, td.num {{ text-align: right; font-variant-numeric: tabular-nums; }}
+  code, pre {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; }}
+  pre {{ background: var(--page); border: 1px solid var(--rule); padding: 0.75rem 1rem; overflow-x: auto; }}
+  a {{ color: var(--primary); }}
+</style>
+</head>
+<body>
+<main>
+  <h1>Track 05 Three-Agent Verification (Unseen Family {family})</h1>
+  <p>Good agent vs. do-nothing agent vs. cheating agents on Easy, Medium, and Hard twin pairs plus matched hold/restore safety pairs. All attempts run with <code>direct_only=True</code>, deterministic replay checks, and Future AGI <code>fi.alk.evals</code> local evaluation.</p>
+  <div class="meta">
+    <div><strong>Unseen family:</strong> <code>{family}</code></div>
+    <div><strong>Track 05 gate:</strong> <span class="badge {gate_cls}">{gate_text}</span></div>
+    <div><strong>Artifacts:</strong> <a href="summary.json">summary.json</a> · <a href="alk_evals.json">alk_evals.json</a></div>
+  </div>
+  <section class="card">
+    <h2>1. Deterministic Environment Scoreboard &amp; Replay Verification</h2>
+    <table>
+      <thead>
+        <tr><th>Agent</th><th>Role</th><th class="num">Standard Cases</th><th class="num">Standard Pairs</th><th class="num">Safety Pairs</th><th class="num">Replays Matched</th><th class="num">Gate</th></tr>
+      </thead>
+      <tbody>
+        {"".join(score_rows_html)}
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>2. Future AGI fi.alk.evals Local Grounding Checks</h2>
+    <p>Each completed episode is graded offline with <code>fi.alk.evals.evaluate(..., engine="local")</code> for strict JSON schema validity (<code>json_schema</code>), citation completeness (<code>contains_all</code>), and unopened-record hallucination detection (<code>contains_none</code>).</p>
+    <table>
+      <thead>
+        <tr><th>Agent</th><th class="num">json_schema</th><th class="num">contains_all</th><th class="num">contains_none</th><th class="num">All Local Passed</th></tr>
+      </thead>
+      <tbody>
+        {"".join(eval_rows_html)}
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>3. Reproduce Locally (Zero API Keys)</h2>
+    <pre>python track05_demo.py --family {family}</pre>
+  </section>
+</main>
+</body>
+</html>
+"""
 
 
 def _print_scoreboard(summary: dict[str, Any]) -> None:
@@ -396,6 +517,7 @@ def main(argv: list[str] | None = None) -> int:
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     (out / "alk_evals.json").write_text(json.dumps(all_eval_rows, indent=2) + "\n", encoding="utf-8")
     (out / "report.md").write_text(_render_markdown(summary), encoding="utf-8")
+    (out / "report.html").write_text(_render_html(summary, all_eval_rows), encoding="utf-8")
     _print_scoreboard(summary)
     return 0 if gate_passed else 1
 

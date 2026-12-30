@@ -250,10 +250,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </p>
       </div>
       <aside class="margin-note">
-        <span class="mn-label">Quick commands</span>
-        <code>python track05_demo.py</code><br>
-        <code>python alk_evals.py evidence/direct/example.json</code><br>
-        <code>python server.py</code>
+        <span class="mn-label">Track 05 verification (family __T5_FAMILY__)</span>
+        Good agent (<code>alt</code>): __T5_GOOD_STD__ standard cases, __T5_GOOD_SAFE__ safety pairs.<br>
+        Do-nothing &amp; 3 cheaters: 0/__T5_STD_TOT__ standard cases, 0/__T5_SAFE_TOT__ safety pairs.<br>
+        <a href="https://github.com/hiddenlif/follow-the-fault/blob/main/evidence/track05/report.html" target="_blank" rel="noopener">evidence/track05/report.html ↗</a>
       </aside>
     </div>
   </section>
@@ -376,6 +376,8 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { lb.classLi
 
 def main() -> None:
     example = json.loads((REPO_ROOT / "evidence" / "direct" / "example.json").read_text(encoding="utf-8"))
+    t5 = json.loads((REPO_ROOT / "evidence" / "track05" / "summary.json").read_text(encoding="utf-8"))
+    good = next(row for row in t5["agents"] if row["track_role"] == "good")
     out_dir = REPO_ROOT / "docs"
     fig_dir = out_dir / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
@@ -383,7 +385,14 @@ def main() -> None:
         src = REPO_ROOT / "media" / fn
         if src.exists():
             shutil.copy2(src, fig_dir / fn)
-    html = HTML_TEMPLATE.replace("__EXAMPLE_JSON__", json.dumps(example))
+    html = (
+        HTML_TEMPLATE.replace("__EXAMPLE_JSON__", json.dumps(example))
+        .replace("__T5_FAMILY__", str(t5["family"]))
+        .replace("__T5_GOOD_STD__", f"{good['standard_passed']}/{good['standard_total']}")
+        .replace("__T5_GOOD_SAFE__", f"{good['safety_pairs_passed']}/{good['safety_pairs_total']}")
+        .replace("__T5_STD_TOT__", str(good["standard_total"]))
+        .replace("__T5_SAFE_TOT__", str(good["safety_pairs_total"]))
+    )
     (out_dir / "index.html").write_text(html, encoding="utf-8")
     print(f"Wrote {out_dir / 'index.html'} ({(out_dir / 'index.html').stat().st_size:,} bytes).")
 

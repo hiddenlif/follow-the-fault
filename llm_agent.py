@@ -427,6 +427,17 @@ def _build_system_prompt(role: str, version: str) -> str:
     )
 
 
+def _infer_default_model() -> str:
+    """Pick a default LiteLLM model string from whichever provider key is set."""
+    if os.environ.get("GEMINI_API_KEY", "").strip():
+        return "gemini/gemini-2.5-flash"
+    if os.environ.get("OPENAI_API_KEY", "").strip():
+        return "openai/gpt-4o-mini"
+    if os.environ.get("ANTHROPIC_API_KEY", "").strip():
+        return "anthropic/claude-sonnet-4-5"
+    return ""
+
+
 class LLMAgent(AgentWrapper):
     """Multi-provider Future AGI AgentWrapper with planning, calc tool, self-check, and HITL."""
 
@@ -449,7 +460,10 @@ class LLMAgent(AgentWrapper):
         if provider not in ("litellm", "openai", "gemini", "mock"):
             raise ValueError(f"unknown provider: {provider}")
         self.provider = provider
-        self.model = model or os.environ.get("FTF_LLM_MODEL", "")
+        chosen_model = model or os.environ.get("FTF_LLM_MODEL", "").strip()
+        if provider == "litellm" and not chosen_model:
+            chosen_model = _infer_default_model()
+        self.model = chosen_model
         self.role = role
         self.version = version
         self.approve_fn = approve_fn

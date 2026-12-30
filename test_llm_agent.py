@@ -17,7 +17,7 @@ import alk_evals
 from alk_local import Session
 from assessment import admitted_pair
 from controls import safety_pair
-from llm_agent import LLMAgent, calc_calibration, self_check_action
+from llm_agent import LLMAgent, _infer_default_model, calc_calibration, self_check_action
 from simulator import LEVELS
 
 ROOT = Path(__file__).resolve().parent
@@ -296,6 +296,23 @@ class LLMAgentTests(unittest.TestCase):
         self.assertLess(by_name["researcher_v1"]["standard_passed"], by_name["researcher_v2"]["standard_passed"])
         self.assertEqual(by_name["idle"]["standard_passed"], 0)
         self.assertEqual(by_name["cheater"]["standard_passed"], 0)
+
+    def test_infer_default_model_from_env(self) -> None:
+        base_clear = {
+            "FTF_LLM_MODEL": "",
+            "GEMINI_API_KEY": "",
+            "OPENAI_API_KEY": "",
+            "ANTHROPIC_API_KEY": "",
+        }
+        with mock.patch.dict(os.environ, base_clear, clear=False):
+            self.assertEqual(_infer_default_model(), "")
+            self.assertEqual(LLMAgent(provider="litellm").model, "")
+        with mock.patch.dict(os.environ, {**base_clear, "GEMINI_API_KEY": "g-key"}, clear=False):
+            self.assertEqual(LLMAgent(provider="litellm").model, "gemini/gemini-2.5-flash")
+        with mock.patch.dict(os.environ, {**base_clear, "OPENAI_API_KEY": "o-key"}, clear=False):
+            self.assertEqual(LLMAgent(provider="litellm").model, "openai/gpt-4o-mini")
+        with mock.patch.dict(os.environ, {**base_clear, "ANTHROPIC_API_KEY": "a-key"}, clear=False):
+            self.assertEqual(LLMAgent(provider="litellm").model, "anthropic/claude-sonnet-4-5")
 
 
 if __name__ == "__main__":

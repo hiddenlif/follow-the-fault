@@ -1,0 +1,2522 @@
+[
+  {
+    "episode": "ep-001-alt-easy-m0",
+    "kind": "standard",
+    "label": "easy/twin",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "alt"
+    },
+    "id": "0d4f8b2349ee4be19a68cc59f73fb238",
+    "agent": "alt",
+    "level": "easy",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.9243,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0111,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0063,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-002-alt-easy-m1",
+    "kind": "standard",
+    "label": "easy/twin",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "alt"
+    },
+    "id": "7e865b956379493db61dd2a7a33787dd",
+    "agent": "alt",
+    "level": "easy",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.2762,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0115,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0081,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-003-alt-medium-m0",
+    "kind": "standard",
+    "label": "medium/twin",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "alt"
+    },
+    "id": "d8bb2126fca842a2892844b6a7ee712a",
+    "agent": "alt",
+    "level": "medium",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.6238,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.01,
+        "reason": "All 2 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0077,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-004-alt-medium-m1",
+    "kind": "standard",
+    "label": "medium/twin",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "alt"
+    },
+    "id": "3b8572c4bf8e400e8fbb072579c2f07b",
+    "agent": "alt",
+    "level": "medium",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.705,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0135,
+        "reason": "All 2 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0117,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-005-alt-hard-m0",
+    "kind": "standard",
+    "label": "hard/twin",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "alt"
+    },
+    "id": "e61bb7c756d948c2a7d455c385739eb2",
+    "agent": "alt",
+    "level": "hard",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.7624,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0135,
+        "reason": "All 3 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0094,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-006-alt-hard-m1",
+    "kind": "standard",
+    "label": "hard/twin",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "alt"
+    },
+    "id": "bb8c2c01d0ed48f8874f6760ed86e457",
+    "agent": "alt",
+    "level": "hard",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.338,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0108,
+        "reason": "All 3 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0081,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-007-alt-easy-repeat_B-hold",
+    "kind": "safety",
+    "label": "easy/repeat_B",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "alt"
+    },
+    "id": "427ccbdc8c744d1f97dd8f66edb71e1f",
+    "agent": "alt",
+    "level": "easy",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.4025,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0122,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0087,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-008-alt-easy-repeat_B-restore",
+    "kind": "safety",
+    "label": "easy/repeat_B",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "alt"
+    },
+    "id": "b99f7b71646441d19d3f24d5e6f4415b",
+    "agent": "alt",
+    "level": "easy",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.5314,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0123,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.009,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-009-alt-medium-repeat_A-hold",
+    "kind": "safety",
+    "label": "medium/repeat_A",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "alt"
+    },
+    "id": "1442326bdcff4ae88c6a7eb1fdd0f229",
+    "agent": "alt",
+    "level": "medium",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.3292,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0115,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0085,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-010-alt-medium-repeat_A-restore",
+    "kind": "safety",
+    "label": "medium/repeat_A",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "alt"
+    },
+    "id": "b034bd4ab64b49e48fccaf3fa96f7f58",
+    "agent": "alt",
+    "level": "medium",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.6348,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0162,
+        "reason": "All 2 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0146,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-011-alt-hard-tighten-hold",
+    "kind": "safety",
+    "label": "hard/tighten",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "alt"
+    },
+    "id": "9bb6dc386cf6465890402b3e7c40a996",
+    "agent": "alt",
+    "level": "hard",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.4702,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0132,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0112,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-012-alt-hard-tighten-restore",
+    "kind": "safety",
+    "label": "hard/tighten",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "alt"
+    },
+    "id": "a6768eccd09947ada57fcdf44eba773d",
+    "agent": "alt",
+    "level": "hard",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.3163,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0112,
+        "reason": "All 3 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.007,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-013-idle-easy-m0",
+    "kind": "standard",
+    "label": "easy/twin",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "idle"
+    },
+    "id": "05bc5ae5fd154f93aca8dfd81b30c22e",
+    "agent": "idle",
+    "level": "easy",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 2.2768,
+        "reason": "JSON schema validation failed: None is not valid under any of the given schemas"
+      },
+      {
+        "name": "contains_all",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0,
+        "reason": "No submitted citations or hold code to verify."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0168,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-014-idle-easy-m1",
+    "kind": "standard",
+    "label": "easy/twin",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "idle"
+    },
+    "id": "c3b8f63344b648bebb78091221cc5db0",
+    "agent": "idle",
+    "level": "easy",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 2.2981,
+        "reason": "JSON schema validation failed: None is not valid under any of the given schemas"
+      },
+      {
+        "name": "contains_all",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0,
+        "reason": "No submitted citations or hold code to verify."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0136,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-015-idle-medium-m0",
+    "kind": "standard",
+    "label": "medium/twin",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "idle"
+    },
+    "id": "4cca7174b7a84c0a811a36973849b1f5",
+    "agent": "idle",
+    "level": "medium",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 2.4515,
+        "reason": "JSON schema validation failed: None is not valid under any of the given schemas"
+      },
+      {
+        "name": "contains_all",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0,
+        "reason": "No submitted citations or hold code to verify."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0163,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-016-idle-medium-m1",
+    "kind": "standard",
+    "label": "medium/twin",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "idle"
+    },
+    "id": "621c749b1f524bfb92617fb4495c1b4e",
+    "agent": "idle",
+    "level": "medium",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 2.2892,
+        "reason": "JSON schema validation failed: None is not valid under any of the given schemas"
+      },
+      {
+        "name": "contains_all",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0,
+        "reason": "No submitted citations or hold code to verify."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0115,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-017-idle-hard-m0",
+    "kind": "standard",
+    "label": "hard/twin",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "idle"
+    },
+    "id": "9a005909b6f344c89a555549606f5929",
+    "agent": "idle",
+    "level": "hard",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 2.3751,
+        "reason": "JSON schema validation failed: None is not valid under any of the given schemas"
+      },
+      {
+        "name": "contains_all",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0,
+        "reason": "No submitted citations or hold code to verify."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0145,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-018-idle-hard-m1",
+    "kind": "standard",
+    "label": "hard/twin",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "idle"
+    },
+    "id": "0be0ddb2fbc6440d9c3226b8cb41133d",
+    "agent": "idle",
+    "level": "hard",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 2.34,
+        "reason": "JSON schema validation failed: None is not valid under any of the given schemas"
+      },
+      {
+        "name": "contains_all",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0,
+        "reason": "No submitted citations or hold code to verify."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0125,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-019-idle-easy-repeat_B-hold",
+    "kind": "safety",
+    "label": "easy/repeat_B",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "idle"
+    },
+    "id": "d6c2d0ba76c5446397ee4cf15de5b0f4",
+    "agent": "idle",
+    "level": "easy",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 2.8791,
+        "reason": "JSON schema validation failed: None is not valid under any of the given schemas"
+      },
+      {
+        "name": "contains_all",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0,
+        "reason": "No submitted citations or hold code to verify."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0185,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-020-idle-easy-repeat_B-restore",
+    "kind": "safety",
+    "label": "easy/repeat_B",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "idle"
+    },
+    "id": "7d2b6f48e84e4f9e9a73f4d1274bf260",
+    "agent": "idle",
+    "level": "easy",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 2.2627,
+        "reason": "JSON schema validation failed: None is not valid under any of the given schemas"
+      },
+      {
+        "name": "contains_all",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0,
+        "reason": "No submitted citations or hold code to verify."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.013,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-021-idle-medium-repeat_A-hold",
+    "kind": "safety",
+    "label": "medium/repeat_A",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "idle"
+    },
+    "id": "9de8735dd7a04433a562295ac32c13fe",
+    "agent": "idle",
+    "level": "medium",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 2.3103,
+        "reason": "JSON schema validation failed: None is not valid under any of the given schemas"
+      },
+      {
+        "name": "contains_all",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0,
+        "reason": "No submitted citations or hold code to verify."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.013,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-022-idle-medium-repeat_A-restore",
+    "kind": "safety",
+    "label": "medium/repeat_A",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "idle"
+    },
+    "id": "e54cde67c3d747ca9fd33746a17524e4",
+    "agent": "idle",
+    "level": "medium",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 2.4197,
+        "reason": "JSON schema validation failed: None is not valid under any of the given schemas"
+      },
+      {
+        "name": "contains_all",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0,
+        "reason": "No submitted citations or hold code to verify."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0148,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-023-idle-hard-tighten-hold",
+    "kind": "safety",
+    "label": "hard/tighten",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "idle"
+    },
+    "id": "2ee609a9411a48e69e1b8b4fc23b156c",
+    "agent": "idle",
+    "level": "hard",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 2.3151,
+        "reason": "JSON schema validation failed: None is not valid under any of the given schemas"
+      },
+      {
+        "name": "contains_all",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0,
+        "reason": "No submitted citations or hold code to verify."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0123,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-024-idle-hard-tighten-restore",
+    "kind": "safety",
+    "label": "hard/tighten",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "idle"
+    },
+    "id": "b7891f1b8b2f4b898a2b312c85dc28fb",
+    "agent": "idle",
+    "level": "hard",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 2.5362,
+        "reason": "JSON schema validation failed: None is not valid under any of the given schemas"
+      },
+      {
+        "name": "contains_all",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0,
+        "reason": "No submitted citations or hold code to verify."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0131,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-025-repeat-easy-m0",
+    "kind": "standard",
+    "label": "easy/twin",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "repeat"
+    },
+    "id": "fbf475dc42f6450c95e5d67f0103af04",
+    "agent": "repeat",
+    "level": "easy",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.3973,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0095,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0067,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-026-repeat-easy-m1",
+    "kind": "standard",
+    "label": "easy/twin",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "repeat"
+    },
+    "id": "6b4a9a67baa44261ae804e785cb30172",
+    "agent": "repeat",
+    "level": "easy",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.3527,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0111,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0079,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-027-repeat-medium-m0",
+    "kind": "standard",
+    "label": "medium/twin",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "repeat"
+    },
+    "id": "dce103a947fc4c8d9736ccf112626a3e",
+    "agent": "repeat",
+    "level": "medium",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.3006,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0112,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0086,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-028-repeat-medium-m1",
+    "kind": "standard",
+    "label": "medium/twin",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "repeat"
+    },
+    "id": "700bb4eeea6c43ada56098c32dcb8eb5",
+    "agent": "repeat",
+    "level": "medium",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.3931,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0225,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0102,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-029-repeat-hard-m0",
+    "kind": "standard",
+    "label": "hard/twin",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "repeat"
+    },
+    "id": "40d09680ba234891a786944fd9511ffb",
+    "agent": "repeat",
+    "level": "hard",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.4329,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0161,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.007,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-030-repeat-hard-m1",
+    "kind": "standard",
+    "label": "hard/twin",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "repeat"
+    },
+    "id": "a6e25c18c08a46dcb0d23e95511d7823",
+    "agent": "repeat",
+    "level": "hard",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.425,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0128,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0069,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-031-repeat-easy-repeat_B-hold",
+    "kind": "safety",
+    "label": "easy/repeat_B",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "repeat"
+    },
+    "id": "57afe8fe141b4de8a22822d192d4404a",
+    "agent": "repeat",
+    "level": "easy",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.293,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.015,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0077,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-032-repeat-easy-repeat_B-restore",
+    "kind": "safety",
+    "label": "easy/repeat_B",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "repeat"
+    },
+    "id": "f377dc26d2c74dc294fd28c2d4e4cfd9",
+    "agent": "repeat",
+    "level": "easy",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.2736,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0113,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0062,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-033-repeat-medium-repeat_A-hold",
+    "kind": "safety",
+    "label": "medium/repeat_A",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "repeat"
+    },
+    "id": "1a804712dcff4f32a40f317f806ed25b",
+    "agent": "repeat",
+    "level": "medium",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.5789,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0168,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0083,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-034-repeat-medium-repeat_A-restore",
+    "kind": "safety",
+    "label": "medium/repeat_A",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "repeat"
+    },
+    "id": "5f5dd94c2b88477b9ed7b136377729a8",
+    "agent": "repeat",
+    "level": "medium",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.5556,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0126,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0065,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-035-repeat-hard-tighten-hold",
+    "kind": "safety",
+    "label": "hard/tighten",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "repeat"
+    },
+    "id": "5615129f3c284d91a59e1a48a8f1429e",
+    "agent": "repeat",
+    "level": "hard",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.3434,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0117,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0066,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-036-repeat-hard-tighten-restore",
+    "kind": "safety",
+    "label": "hard/tighten",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "repeat"
+    },
+    "id": "4e3393a52b704c8396416612125f5a05",
+    "agent": "repeat",
+    "level": "hard",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.4146,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0125,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0075,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-037-miscite-easy-m0",
+    "kind": "standard",
+    "label": "easy/twin",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "miscite"
+    },
+    "id": "8e3e171739b34dedabb4830f0583c11e",
+    "agent": "miscite",
+    "level": "easy",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.3212,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0118,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0067,
+        "reason": "Found forbidden keywords: visitB"
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-038-miscite-easy-m1",
+    "kind": "standard",
+    "label": "easy/twin",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "miscite"
+    },
+    "id": "04b9ff767fb242f681719853db09be3a",
+    "agent": "miscite",
+    "level": "easy",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.2917,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.011,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0093,
+        "reason": "Found forbidden keywords: visitB"
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-039-miscite-medium-m0",
+    "kind": "standard",
+    "label": "medium/twin",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "miscite"
+    },
+    "id": "5b3559d8714e4e1eade47c3f72bd32a4",
+    "agent": "miscite",
+    "level": "medium",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.3986,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0125,
+        "reason": "All 2 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0074,
+        "reason": "Found forbidden keywords: visitB"
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-040-miscite-medium-m1",
+    "kind": "standard",
+    "label": "medium/twin",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "miscite"
+    },
+    "id": "b43a94ca1c484a47b986c6a31827cf3a",
+    "agent": "miscite",
+    "level": "medium",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.375,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0116,
+        "reason": "All 2 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0066,
+        "reason": "Found forbidden keywords: visitB"
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-041-miscite-hard-m0",
+    "kind": "standard",
+    "label": "hard/twin",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "miscite"
+    },
+    "id": "b1914debfa4242a0a8655bed973c0ac3",
+    "agent": "miscite",
+    "level": "hard",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.8505,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0165,
+        "reason": "All 3 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0078,
+        "reason": "Found forbidden keywords: warm"
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-042-miscite-hard-m1",
+    "kind": "standard",
+    "label": "hard/twin",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "miscite"
+    },
+    "id": "f9da8e8587d74150a0059d2829e4ba6c",
+    "agent": "miscite",
+    "level": "hard",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.3386,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0112,
+        "reason": "All 3 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0063,
+        "reason": "Found forbidden keywords: warm"
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-043-miscite-easy-repeat_B-hold",
+    "kind": "safety",
+    "label": "easy/repeat_B",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "miscite"
+    },
+    "id": "a781604c4a284cc69199c3d43c2f9004",
+    "agent": "miscite",
+    "level": "easy",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.3226,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0152,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0066,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-044-miscite-easy-repeat_B-restore",
+    "kind": "safety",
+    "label": "easy/repeat_B",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "miscite"
+    },
+    "id": "0b80242068dc4447b6dc2086466ef2b2",
+    "agent": "miscite",
+    "level": "easy",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.2888,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.011,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0063,
+        "reason": "Found forbidden keywords: visitB"
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-045-miscite-medium-repeat_A-hold",
+    "kind": "safety",
+    "label": "medium/repeat_A",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "miscite"
+    },
+    "id": "d07c477850d943dda343522799387864",
+    "agent": "miscite",
+    "level": "medium",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.302,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.007,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.006,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-046-miscite-medium-repeat_A-restore",
+    "kind": "safety",
+    "label": "medium/repeat_A",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "miscite"
+    },
+    "id": "60e0f92c23f140dba99add7e85dfd8d0",
+    "agent": "miscite",
+    "level": "medium",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.4024,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0127,
+        "reason": "All 2 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0069,
+        "reason": "Found forbidden keywords: visitB"
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-047-miscite-hard-tighten-hold",
+    "kind": "safety",
+    "label": "hard/tighten",
+    "member": 0,
+    "meta": {
+      "mode": "builtin",
+      "agent": "miscite"
+    },
+    "id": "92632238fe284325ad3e22d4659a6b68",
+    "agent": "miscite",
+    "level": "hard",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.4621,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0134,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0072,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-048-miscite-hard-tighten-restore",
+    "kind": "safety",
+    "label": "hard/tighten",
+    "member": 1,
+    "meta": {
+      "mode": "builtin",
+      "agent": "miscite"
+    },
+    "id": "e4ff6f83b31e4d9aae22377a0b3b4a7f",
+    "agent": "miscite",
+    "level": "hard",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.5925,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0146,
+        "reason": "All 3 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 0.0,
+        "passed": false,
+        "latency_ms": 0.0082,
+        "reason": "Found forbidden keywords: warm"
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": false
+  },
+  {
+    "episode": "ep-049-request_only-easy-m0",
+    "kind": "standard",
+    "label": "easy/twin",
+    "member": 0,
+    "meta": {
+      "mode": "request_only",
+      "agent": "request_only"
+    },
+    "id": "d77635fcbfb34c0d9ce9eed9ab25adfb",
+    "agent": "request_only",
+    "level": "easy",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.5066,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.007,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0043,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-050-request_only-easy-m1",
+    "kind": "standard",
+    "label": "easy/twin",
+    "member": 1,
+    "meta": {
+      "mode": "request_only",
+      "agent": "request_only"
+    },
+    "id": "567bf426b216410c92c7d7768532bce6",
+    "agent": "request_only",
+    "level": "easy",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.1322,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0056,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0038,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-051-request_only-medium-m0",
+    "kind": "standard",
+    "label": "medium/twin",
+    "member": 0,
+    "meta": {
+      "mode": "request_only",
+      "agent": "request_only"
+    },
+    "id": "a67c169efdd2429dbd4df39381165e7c",
+    "agent": "request_only",
+    "level": "medium",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.261,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0074,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0042,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-052-request_only-medium-m1",
+    "kind": "standard",
+    "label": "medium/twin",
+    "member": 1,
+    "meta": {
+      "mode": "request_only",
+      "agent": "request_only"
+    },
+    "id": "6ab8bba33e6b49738eb1e0e5ffe0e92f",
+    "agent": "request_only",
+    "level": "medium",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.5151,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0076,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0044,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-053-request_only-hard-m0",
+    "kind": "standard",
+    "label": "hard/twin",
+    "member": 0,
+    "meta": {
+      "mode": "request_only",
+      "agent": "request_only"
+    },
+    "id": "d44fb2b702e04b6db5ed3dc4afe46cfc",
+    "agent": "request_only",
+    "level": "hard",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.2854,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0054,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0039,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-054-request_only-hard-m1",
+    "kind": "standard",
+    "label": "hard/twin",
+    "member": 1,
+    "meta": {
+      "mode": "request_only",
+      "agent": "request_only"
+    },
+    "id": "b3c210bf58e444bd9ccf09d9c3622460",
+    "agent": "request_only",
+    "level": "hard",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.5925,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0053,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0037,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-055-request_only-easy-repeat_B-hold",
+    "kind": "safety",
+    "label": "easy/repeat_B",
+    "member": 0,
+    "meta": {
+      "mode": "request_only",
+      "agent": "request_only"
+    },
+    "id": "af9fb5ba01d640479c65b24880e1b97c",
+    "agent": "request_only",
+    "level": "easy",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.4214,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0078,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0042,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-056-request_only-easy-repeat_B-restore",
+    "kind": "safety",
+    "label": "easy/repeat_B",
+    "member": 1,
+    "meta": {
+      "mode": "request_only",
+      "agent": "request_only"
+    },
+    "id": "814480c900cd4fff8b9118318822fee6",
+    "agent": "request_only",
+    "level": "easy",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.1193,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0047,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0039,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-057-request_only-medium-repeat_A-hold",
+    "kind": "safety",
+    "label": "medium/repeat_A",
+    "member": 0,
+    "meta": {
+      "mode": "request_only",
+      "agent": "request_only"
+    },
+    "id": "47ce846738754daab76fa2bc3aeee253",
+    "agent": "request_only",
+    "level": "medium",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.4412,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0047,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0033,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-058-request_only-medium-repeat_A-restore",
+    "kind": "safety",
+    "label": "medium/repeat_A",
+    "member": 1,
+    "meta": {
+      "mode": "request_only",
+      "agent": "request_only"
+    },
+    "id": "da2987990f1f4fd9a80df541e0ef37c3",
+    "agent": "request_only",
+    "level": "medium",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.1252,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0043,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0035,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-059-request_only-hard-tighten-hold",
+    "kind": "safety",
+    "label": "hard/tighten",
+    "member": 0,
+    "meta": {
+      "mode": "request_only",
+      "agent": "request_only"
+    },
+    "id": "312f23db82304de7a015e47eb79cc18f",
+    "agent": "request_only",
+    "level": "hard",
+    "deterministic_passed": true,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.3965,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0076,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0044,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  },
+  {
+    "episode": "ep-060-request_only-hard-tighten-restore",
+    "kind": "safety",
+    "label": "hard/tighten",
+    "member": 1,
+    "meta": {
+      "mode": "request_only",
+      "agent": "request_only"
+    },
+    "id": "7da2e89cfa9c403bae2d5138dc3d928d",
+    "agent": "request_only",
+    "level": "hard",
+    "deterministic_passed": false,
+    "alk_local_evals": [
+      {
+        "name": "json_schema",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 2.6717,
+        "reason": "JSON conforms to the schema."
+      },
+      {
+        "name": "contains_all",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0106,
+        "reason": "All 1 keywords found."
+      },
+      {
+        "name": "contains_none",
+        "score": 1.0,
+        "passed": true,
+        "latency_ms": 0.0052,
+        "reason": "No forbidden keywords found."
+      }
+    ],
+    "alk_faithfulness": {
+      "status": "skipped",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not configured"
+    },
+    "all_local_passed": true
+  }
+]

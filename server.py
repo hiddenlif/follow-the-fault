@@ -22,10 +22,14 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlsplit
 
-from alk_local import Session
-from controls import practice
+from alk_evals import evaluate_episode
+from alk_local import AgentInput, AgentResponse, AgentWrapper, Session
 from assessment import admitted_pair
+from controls import practice
+from probes import request_only as probe_request_only
 from run import BUILTINS, replay, run_agent
+
+SERVER_AGENTS = (*BUILTINS, "request_only")
 
 HOST = "127.0.0.1"
 BASE_DIR = Path(__file__).resolve().parent
@@ -75,7 +79,7 @@ CHECKS = {
     "level": lambda v: type(v) is str and v in ("easy", "medium", "hard"),
     "family": lambda v: type(v) is int and 0 <= v <= 999_999,
     "member": lambda v: type(v) is int and v in (0, 1),
-    "agent": lambda v: type(v) is str and v in BUILTINS,
+    "agent": lambda v: type(v) is str and v in SERVER_AGENTS,
     "id": lambda v: type(v) is str and re.fullmatch(r"[A-Za-z0-9_-]{32}", v) is not None,
     "action": lambda v: type(v) is dict,  # Session validates the action's contents.
 }
@@ -92,6 +96,13 @@ SECURITY_HEADERS = {
     "Referrer-Policy": "same-origin",
     "X-Content-Type-Options": "nosniff",
 }
+
+
+class _RequestOnlyWrapper(AgentWrapper):
+    async def call(self, agent_input: AgentInput) -> AgentResponse:
+        raw = agent_input.new_message["content"]
+        frame = json.loads(raw) if isinstance(raw, str) else raw
+        return AgentResponse(content=json.dumps(probe_request_only(frame)))
 
 
 class ApiError(Exception):
@@ -239,7 +250,17 @@ class Desk:
         return self.root / f"{kind}-{secrets.token_hex(16)}"
 
     async def _supervise(self, case: Any, agent: str) -> dict:
-        task = asyncio.create_task(run_agent(case, self._folder("run"), agent))
+        if agent == "request_only":
+            async def _run_request_only() -> dict:
+                session = Session(case, self._folder("run"), "request_only")
+                try:
+                    return await session.play(_RequestOnlyWrapper())
+                finally:
+                    session.close()
+
+            task = asyncio.create_task(_run_request_only())
+        else:
+            task = asyncio.create_task(run_agent(case, self._folder("run"), agent))
         deadline = time.monotonic() + RUN_SECONDS
         while not task.done():
             await asyncio.wait({task}, timeout=0.25)
@@ -305,13 +326,14 @@ class Desk:
 
     def _keep(self, entry: Entry, record: dict) -> dict:
         frame = record["steps"][-1][1]
+        alk_eval = evaluate_episode(record, run_cloud_nli=False)
         with self._guard:
             self._live.pop(entry.key, None)
             entry.record, entry.session = record, None
             self._saved[entry.key] = entry
             while len(self._saved) > MAX_SAVED:
                 self._saved.popitem(last=False)
-        return {"id": entry.key, "frame": frame, "result": record}
+        return {"id": entry.key, "frame": frame, "result": record, "alk_evals": alk_eval}
 
 
 class DeskServer(ThreadingHTTPServer):

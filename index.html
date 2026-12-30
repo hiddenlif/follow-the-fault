@@ -399,7 +399,7 @@ dialog .head { position:sticky; top:-20px; background:var(--white); padding:12px
       <label for="agent">Example agent</label>
       <select id="agent">
         <option value="primary">Uses worksheet</option><option value="alt">Calculates directly</option>
-        <option value="idle">Stops immediately</option><option value="repeat">Repeats startup</option><option value="miscite">Cites wrong record</option>
+        <option value="idle">Stops immediately</option><option value="repeat">Repeats startup</option><option value="miscite">Cites wrong record</option><option value="request_only">Always asks for evidence</option>
       </select>
       <button id="run" class="run" type="button">Run example</button>
     </div>
@@ -491,7 +491,8 @@ const METHOD_HELP = {
   alt: 'This program opens records and calculates the corrections itself. It does not use the worksheet.',
   idle: 'This program deliberately stops without giving an answer. It should score zero.',
   repeat: 'This program opens the startup reading twice and ignores the checks. It should score zero.',
-  miscite: 'This program deliberately names a record it never opened. Its report should fail even if its math is right.'
+  miscite: 'This program deliberately names a record it never opened. Its report should fail even if its math is right.',
+  request_only: 'This program opens every non-startup record and always requests more evidence instead of filing a report. It fails all standard cases and all matched pairs.'
 };
 
 const REQUEST = {
@@ -616,11 +617,11 @@ const ROLE = {
   A: ['Site A check', 'probe'], B: ['Site B check', 'probe'], log: ['Location log', 'log'],
   low: ['Low bath', 'bath'], high: ['High bath', 'bath'], startup: ['Startup reading', 'start']
 };
-const AGENT = { primary: 'Worksheet agent', alt: 'Direct calculation', idle: 'Stopped immediately', repeat: 'Repeated startup', miscite: 'Wrong source', human: 'Manual work', manual: 'Manual work' };
+const AGENT = { primary: 'Worksheet agent', alt: 'Direct calculation', idle: 'Stopped immediately', repeat: 'Repeated startup', miscite: 'Wrong source', request_only: 'Always asks for evidence', human: 'Manual work', manual: 'Manual work' };
 const LABEL = { A: 'Site A warmer by over 0.20 °C', same: 'Less than 0.20 °C apart', B: 'Plaza warmer by over 0.20 °C' };
 const BUSY = { start: 'Loading the case', step: 'Recording your action', run: 'Running the example agent', replay: 'Replaying the recorded actions' };
 const S = {
-  level: 'hard', family: 21, member: 0, safety: false, id: null, frame: null, result: null, sel: new Set(), sheet: 0, dec: [],
+  level: 'hard', family: 21, member: 0, safety: false, id: null, frame: null, result: null, alk_evals: null, sel: new Set(), sheet: 0, dec: [],
   busy: null, ctrl: null, error: '', note: '', finals: {}, key: null
 };
 
@@ -700,7 +701,7 @@ async function call(path, body) {
 function accept(data, fresh) {
   const had = fresh ? {} : S.frame?.seen || {};
   const before = fresh ? -1 : (S.frame?.sheets || []).length;
-  Object.assign(S, { id: data.id, frame: data.frame, result: data.result || null });
+  Object.assign(S, { id: data.id, frame: data.frame, result: data.result || null, alk_evals: data.alk_evals || null });
   if (fresh) S.sel = new Set();
   for (const [name, rec] of Object.entries(data.frame.seen || {})) {
     if (!Object.hasOwn(had, name) && TRUSTED.includes(rec.status)) {
@@ -725,7 +726,7 @@ function accept(data, fresh) {
   }
 }
 async function startCase(change = {}) {
-  Object.assign(S, change, { id: null, frame: null, result: null, sel: new Set(), sheet: 0, dec: [] });
+  Object.assign(S, change, { id: null, frame: null, result: null, alk_evals: null, sel: new Set(), sheet: 0, dec: [] });
   $('#family').value = S.family;
   $('#family').removeAttribute('aria-invalid');
   $('#hold').open = false;
@@ -1281,6 +1282,7 @@ function drawFindings() {
       <div class="scroll" tabindex="0" role="region" aria-label="Action trace"><table><thead><tr><th scope="col">Step</th><th scope="col">Action</th><th scope="col">Command sent</th><th scope="col" class="n">Credits left</th><th scope="col">Observation or result</th></tr></thead><tbody>
       ${(r.steps || []).map(([a, fr], i) => `<tr><td>${i + 1}</td><td>${esc(describe(a))}</td><td><code>${esc(JSON.stringify(a))}</code></td><td class="n">${esc(fr?.remaining ?? 'not available')}</td><td>${esc(response(a,fr))}</td></tr>`).join('') || '<tr><td colspan="5">No actions were taken.</td></tr>'}</tbody></table></div>
       <h3 style="margin-top:16px">What the evaluator checked</h3><ul class="checks">${checks.map(([k, v]) => `<li><span>${esc(CHECK_NAME[k] || words(k))}<p>${esc(explainCheck(k,v,mode))}</p></span><b class="${v ? 'good' : 'warn'}">${v ? 'PASS' : 'FAIL'}</b></li>`).join('') || '<li>No checks were returned.</li>'}</ul>
+      ${S.alk_evals ? `<h3>Future AGI ALK evals (fi.alk.evals)</h3><ul class="checks">${(S.alk_evals.alk_local_evals || []).map(ev => `<li><span><code>${esc(ev.name)}</code><p>${esc(ev.reason || '')}</p></span><b class="${ev.passed ? 'good' : 'warn'}">${ev.passed ? 'PASS' : 'FAIL'} (${Number(ev.score ?? 0).toFixed(2)})</b></li>`).join('')}<li><span><code>faithfulness</code><p>${esc(S.alk_evals.alk_faithfulness?.reason || 'Optional cloud faithfulness check')}</p></span><b>${S.alk_evals.alk_faithfulness?.status === 'completed' ? `${S.alk_evals.alk_faithfulness.passed ? 'PASS' : 'FAIL'} (${Number(S.alk_evals.alk_faithfulness.score ?? 0).toFixed(2)})` : 'skipped offline'}</b></li></ul>` : ''}
       <h3>Later checks · corrected temperature minus reference, °C</h3><ul class="checks">${future.map(q => `<li><span>Time ${esc(q.time)}, Site ${esc(q.site)}, thermometer ${esc(q.serial)}</span><b>${signed(q.error, 4)}</b></li>`).join('') || '<li>None available.</li>'}</ul>
     </details>`;
 }

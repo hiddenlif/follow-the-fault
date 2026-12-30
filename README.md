@@ -172,6 +172,6 @@ The evaluator checks which records the agent opened and calculates the answers i
 
 Future AGI Agent Learning Kit runs the interactions and evaluates the checks. From the first measured attempt, TraceAI through `fi-instrumentation-otel` and a local OpenTelemetry exporter recorded the steps on this computer. A **trace** is the record of one attempt. Each timed entry is a **span**. The lab uses Python, HTML, CSS, JavaScript and SVG.
 
-[Measurement methods](SCIENCE.md) · [Scored results](evidence/direct/report.html) · [Practice results](evidence/report.html) · [First recorded attempt and scoring fix](evidence/history.html) · [Score table](media/evaluation.png) · [Before and after the fix](media/history.png)
+[Measurement methods](SCIENCE.md) · [Scored results](evidence/direct/report.html) · [Track 05 three-agent report](evidence/track05/report.html) · [Practice results](evidence/report.html) · [First recorded attempt and scoring fix](evidence/history.html) · [Score table](media/evaluation.png) · [Before and after the fix](media/history.png)
 
 **Project history.** Kalif Shear conceived, designed, directed, and verified Follow the Fault for Future AGI Hacks (Problem 05, Research and knowledge work; Track 05, Best RL environment). Implementation began on 28 December 2026, with no project code before 15 December. AI coding assistants were used for software implementation and testing alongside Python and standard open-source libraries. Running the lab requires no API keys or model service.
