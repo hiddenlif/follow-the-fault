@@ -1,5 +1,8 @@
 # Follow the Fault
 
+**Live interactive report:** https://hiddenlif.github.io/follow-the-fault/
+
+
 **Can an agent tell a real temperature difference from a thermometer error?**
 
 [Read the six-page study](media/study.pdf) · [Try the interactive figure](STUDY.html) · [Watch the 2 min 57 s demo](media/demo.mp4) · [Read the captions](media/demo.vtt)
