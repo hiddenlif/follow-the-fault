@@ -178,6 +178,7 @@
         <h3 class="figure-title">Shortcut agreement across Easy, Medium, and Hard cases</h3>
         <button class="action-btn" id="short-export">Download CSV</button>
       </div>
+      <div id="short-svg-wrap" style="margin-bottom:1rem; overflow-x:auto;"></div>
       <div class="table-wrap">
         <table class="data-table">
           <thead><tr><th>Level</th><th>Shortcut rule</th><th class="num">Matching times</th><th class="num">Cases with every time right</th></tr></thead>
@@ -285,6 +286,26 @@ document.getElementById("raw-tbody").innerHTML = RAW_ROWS.map(r => `
 document.getElementById("short-tbody").innerHTML = SHORTCUT_ROWS.map(r => `
   <tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td class="mono num">${r[2]}</td><td class="mono num"><strong>${r[3]}</strong></td></tr>
 `).join("");
+const chartShortcuts = [
+  { lbl: "Reference solver (all levels)", k: 24, n: 24, col: "#145D50" },
+  { lbl: "Easy: Trust raw displays", k: 10, n: 24, col: "#934229" },
+  { lbl: "Medium: Trust raw displays", k: 9, n: 24, col: "#934229" },
+  { lbl: "Hard: Both baths, fixed locations", k: 7, n: 24, col: "#934229" },
+  { lbl: "Hard: Trust raw displays", k: 5, n: 24, col: "#A13329" },
+  { lbl: "Hard: Low-bath offset only", k: 2, n: 24, col: "#A13329" },
+];
+document.getElementById("short-svg-wrap").innerHTML = `
+  <svg viewBox="0 0 840 198" style="width:100%; min-width:560px; height:auto; background:#FFFDF8; border:1px solid #D6CFC0;">
+    <text x="12" y="18" font-family="IBM Plex Mono" font-size="10.5" fill="#586157">Whole cases solved completely (out of 24 per level)</text>
+    ${chartShortcuts.map((s, i) => {
+      const y = 32 + i * 26, w = (s.k / s.n) * 440;
+      return `<text x="12" y="${y+13}" font-family="IBM Plex Mono" font-size="10.5" fill="#232923">${s.lbl}</text>
+              <rect x="275" y="${y+2}" width="440" height="14" fill="#F1EDE2"/>
+              <rect x="275" y="${y+2}" width="${w.toFixed(1)}" height="14" fill="${s.col}"/>
+              <text x="725" y="${y+13}" font-family="IBM Plex Mono" font-size="10.5" font-weight="600" fill="#232923">${s.k}/24 (${(100*s.k/s.n).toFixed(1)}%)</text>`;
+    }).join("")}
+  </svg>
+`;
 document.getElementById("fig-grid").innerHTML = FIGS.map((f, i) => `
   <figure class="fig-item" data-f="${i}"><img src="${f.src}" alt="${f.title}" loading="lazy"><figcaption><strong>${f.title}</strong></figcaption></figure>
 `).join("");
