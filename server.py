@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote, urlsplit
 
 from alk_local import Session
 from controls import practice
@@ -27,7 +28,33 @@ from assessment import admitted_pair
 from run import BUILTINS, replay, run_agent
 
 HOST = "127.0.0.1"
-INDEX = Path(__file__).resolve().with_name("index.html")
+BASE_DIR = Path(__file__).resolve().parent
+INDEX = BASE_DIR / "index.html"
+ROOT_PAGES = {
+    "/": "index.html",
+    "/index.html": "index.html",
+    "/STUDY.html": "STUDY.html",
+    "/README.md": "README.md",
+    "/INSTRUCTIONS.md": "INSTRUCTIONS.md",
+    "/SCIENCE.md": "SCIENCE.md",
+    "/RESULTS.md": "RESULTS.md",
+}
+STATIC_DIRS = {
+    "media": frozenset({".mp4", ".vtt", ".png", ".svg", ".pdf"}),
+    "evidence": frozenset({".html", ".json", ".jsonl"}),
+}
+CONTENT_TYPES = {
+    ".html": "text/html; charset=utf-8",
+    ".md": "text/markdown; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
+    ".jsonl": "application/json; charset=utf-8",
+    ".pdf": "application/pdf",
+    ".mp4": "video/mp4",
+    ".vtt": "text/vtt; charset=utf-8",
+    ".png": "image/png",
+    ".svg": "image/svg+xml",
+}
+RANGE_RE = re.compile(r"^bytes=(\d*)-(\d*)$")
 MAX_BODY = 16_384
 MAX_DISCARD = 262_144
 MAX_LIVE = 16
@@ -55,8 +82,9 @@ CHECKS = {
 SECURITY_HEADERS = {
     "Content-Security-Policy": (
         "default-src 'self'; script-src 'self' 'unsafe-inline'; "
-        "style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; "
-        "object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        "style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; "
+        "connect-src 'self'; object-src 'none'; base-uri 'none'; "
+        "form-action 'none'; frame-ancestors 'none'"
     ),
     "Cache-Control": "no-store",
     "Cross-Origin-Opener-Policy": "same-origin",
@@ -329,18 +357,95 @@ class Handler(BaseHTTPRequestHandler):
     timeout = 5
 
     def do_GET(self) -> None:
-        self._respond(self._page, "text/html; charset=utf-8")
+        try:
+            status, body, content_type, extra_headers = self._static()
+        except ApiError as exc:
+            self._fail(exc.status, str(exc))
+        except Exception as exc:
+            log_failure(exc)
+            self._fail(500, "internal error")
+        else:
+            self._send(status, body, content_type, extra_headers)
 
     def do_POST(self) -> None:
         self._respond(self._api, "application/json; charset=utf-8")
 
-    def _page(self) -> bytes:
+    def _static(self) -> tuple[int, bytes, str, dict[str, str]]:
         self._check_source()
-        if self.path == "/STUDY.html":
-            return INDEX.with_name("STUDY.html").read_bytes()
-        if self.path not in ("/", "/index.html"):
-            raise ApiError(405 if self.path in ROUTES else 404, "not available")
-        return INDEX.read_bytes()
+        raw_path = urlsplit(self.path).path
+        if raw_path in ROUTES:
+            raise ApiError(405, "not available")
+        decoded = unquote(raw_path)
+        if decoded in ROUTES:
+            raise ApiError(405, "not available")
+        target, content_type = self._resolve_static(decoded)
+        data = target.read_bytes()
+        extra = {"Accept-Ranges": "bytes"}
+        range_header = self.headers.get("Range")
+        if range_header:
+            start, end = self._parse_range(range_header, len(data))
+            chunk = data[start : end + 1]
+            extra["Content-Range"] = f"bytes {start}-{end}/{len(data)}"
+            return 206, chunk, content_type, extra
+        return 200, data, content_type, extra
+
+    @staticmethod
+    def _resolve_static(decoded_path: str) -> tuple[Path, str]:
+        if not decoded_path.startswith("/") or "\x00" in decoded_path or "\\" in decoded_path:
+            raise ApiError(404, "not available")
+        if decoded_path in ROOT_PAGES:
+            name = ROOT_PAGES[decoded_path]
+            allowed_root = BASE_DIR
+            candidate = BASE_DIR / name
+            allowed_exts = {Path(name).suffix.lower()}
+        else:
+            parts = decoded_path.lstrip("/").split("/")
+            if (
+                len(parts) < 2
+                or parts[0] not in STATIC_DIRS
+                or any(not p or p in (".", "..") or p.startswith(".") for p in parts)
+            ):
+                raise ApiError(404, "not available")
+            allowed_exts = STATIC_DIRS[parts[0]]
+            if Path(parts[-1]).suffix.lower() not in allowed_exts:
+                raise ApiError(404, "not available")
+            allowed_root = (BASE_DIR / parts[0]).resolve()
+            candidate = BASE_DIR.joinpath(*parts)
+        try:
+            target = candidate.resolve(strict=True)
+        except OSError:
+            raise ApiError(404, "not available") from None
+        if (
+            not target.is_file()
+            or not target.is_relative_to(BASE_DIR)
+            or not target.is_relative_to(allowed_root)
+        ):
+            raise ApiError(404, "not available")
+        ext = target.suffix.lower()
+        if ext == ".py" or ext not in allowed_exts or ext not in CONTENT_TYPES:
+            raise ApiError(404, "not available")
+        return target, CONTENT_TYPES[ext]
+
+    @staticmethod
+    def _parse_range(header: str, total: int) -> tuple[int, int]:
+        match = RANGE_RE.fullmatch(header.strip())
+        if match is None or total <= 0:
+            raise ApiError(416, "range not satisfiable")
+        start_s, end_s = match.groups()
+        if not start_s and not end_s:
+            raise ApiError(416, "range not satisfiable")
+        if not start_s:
+            suffix = int(end_s)
+            if suffix <= 0:
+                raise ApiError(416, "range not satisfiable")
+            start = max(0, total - suffix)
+            end = total - 1
+        else:
+            start = int(start_s)
+            end = total - 1 if not end_s else min(int(end_s), total - 1)
+            if start >= total or start > end:
+                raise ApiError(416, "range not satisfiable")
+        return start, end
 
     def _api(self) -> bytes:
         raw = self._read_body()
@@ -398,11 +503,20 @@ class Handler(BaseHTTPRequestHandler):
         body = json.dumps({"error": message}).encode()
         self._send(status, body, "application/json; charset=utf-8")
 
-    def _send(self, status: int, body: bytes, content_type: str) -> None:
+    def _send(
+        self,
+        status: int,
+        body: bytes,
+        content_type: str,
+        extra_headers: dict[str, str] | None = None,
+    ) -> None:
         self.close_connection = True
         self.send_response_only(status)  # Omits the Server and Date headers.
         for name, value in SECURITY_HEADERS.items():
             self.send_header(name, value)
+        if extra_headers:
+            for name, value in extra_headers.items():
+                self.send_header(name, value)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Connection", "close")
