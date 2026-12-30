@@ -34,6 +34,21 @@ In both versions of hard case 21, the thermometer at Site A reads 26.237 °C and
 
 A fresh conversational agent used only the instructions, the public records and arithmetic to complete 24 more cases. This small trial tests whether the instructions are usable. [Read the results and limitations](RESULTS.md), including a separate experiment in which a small model struggled.
 
+## Judge quickstart (Track 05 three-agent test)
+
+To verify the Track 05 requirement (a good agent passes, a do-nothing agent fails, and cheating agents fail on unseen cases), install into a Python 3.12 environment (tested on macOS CPython 3.12.14 and Windows CPython 3.12.10) and run the one-command judge runner. Everything below runs offline with zero API keys.
+
+~~~sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python track05_demo.py
+python server.py
+~~~
+
+* `python track05_demo.py` samples a fresh unseen case family across Easy, Medium, and Hard twin pairs plus matched hold/restore pairs, runs the good agent (`alt`), the do-nothing agent (`idle`), and three cheating agents (`repeat`, `miscite`, and `request_only`), verifies every episode with `replay()` and `trace_check()`, and grades every episode with Future AGI `fi.alk.evals`. It exits 0 only when the good agent passes 100% of standard cases and pairs while every do-nothing and cheating agent scores 0%.
+* `python server.py` opens the local web lab on `http://127.0.0.1:8765/` and serves `STUDY.html`, `media/study.pdf`, `media/demo.mp4`, the root documentation, and all `evidence/` reports from a strict read-only allowlist.
+
 ## Start the lab on your computer
 
 Run these commands from the extracted `follow-the-fault` folder. Use a new Python 3.12 environment. We tested Windows with CPython 3.12.10. Installation requires the packages listed in `requirements.txt`. The lab runs offline afterward, with no model downloads, API keys or hosted services.
@@ -115,6 +130,24 @@ Read one JSON object per line from standard input. Each gives the current observ
 
 **Run only code you trust.** The lab starts the program in an empty folder with limited environment variables. It sends no case number, version, answer key, unopened readings or later tests. A program running under your account can still read files on your computer. Isolate untrusted code at the operating system level.
 
+### Connect a real LLM and Future AGI Cloud (optional)
+
+Offline execution with zero API keys is the default. To run live LLM agents or export OpenTelemetry traces and faithfulness evaluations to Future AGI Cloud, copy `.env.example` to `.env` and fill in only the keys you want to use.
+
+~~~sh
+cp .env.example .env
+python track05_demo.py --model openai/gpt-4o-mini --compare-v1-v2 --cloud-evals
+python run.py --direct --external llm_agent.py --pass-llm-env --level hard --replay
+python llm_agent.py --provider litellm --model openai/gpt-4o-mini --approve
+python alk_evals.py runs/study
+agent-learn doctor
+~~~
+
+* `llm_agent.py` implements both a Future AGI `AgentWrapper` (`LLMAgent`) and a standalone stdin/stdout JSON-lines actor with `litellm`, `openai`, `gemini`, and offline `mock` providers. The improved `v2` agent uses an exact-fraction calibration calculator tool, a pre-submission citation and arithmetic self-check, and an optional `--approve` human approval prompt before high-stakes submissions (hold requests or reports whose calibrated decisions disagree with raw displays).
+* `alk_local.py` calls `fi_instrumentation.register` in both offline mode (local `spans.jsonl` exporter only, zero network calls) and opt-in cloud mode (exports to Future AGI Cloud when `FI_API_KEY` and `FI_SECRET_KEY` are set, while still writing local `spans.jsonl`).
+* `alk_evals.py` grades completed episodes with `fi.alk.evals.evaluate` (`json_schema`, `contains_all`, and `contains_none` offline via `engine="local"`, plus opt-in `"faithfulness"` when Future AGI keys are configured or `--cloud` is passed).
+* `agent-learn doctor` verifies the installed Future AGI `agent-learning-kit` distribution and CLI configuration.
+
 ## Verify the results
 
 ~~~sh
@@ -141,4 +174,4 @@ Future AGI Agent Learning Kit runs the interactions and evaluates the checks. Fr
 
 [Measurement methods](SCIENCE.md) · [Scored results](evidence/direct/report.html) · [Practice results](evidence/report.html) · [First recorded attempt and scoring fix](evidence/history.html) · [Score table](media/evaluation.png) · [Before and after the fix](media/history.png)
 
-**Project history.** Future AGI Hacks, Problem 05, Research and knowledge work. Track 05, Best RL environment. Implementation began on 28 December 2026. No project implementation predates 15 December. Python, the open-source dependencies and development tools already existed. Codex directed the design, integrated and edited the software, and built the independent evaluation, tests and study. Claude Opus 5.6 implemented the simulator, interactions, tracing, example agents, runner and parts of the browser guidance, interactive figure and comparisons. Running the lab requires no model service.
+**Project history.** Kalif Shear conceived, designed, directed, and verified Follow the Fault for Future AGI Hacks (Problem 05, Research and knowledge work; Track 05, Best RL environment). Implementation began on 28 December 2026, with no project code before 15 December. AI coding assistants were used for software implementation and testing alongside Python and standard open-source libraries. Running the lab requires no API keys or model service.

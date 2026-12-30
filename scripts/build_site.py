@@ -112,6 +112,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <a href="#shortcuts">2. Shortcut baselines</a>
       <a href="#scored">3. Scored tests</a>
       <a href="#charts">4. Figures</a>
+      <a href="#tooling">5. Track 05 &amp; SDK</a>
       <a href="https://hiddenlif.github.io/">Portfolio index</a>
       <a href="https://github.com/hiddenlif/follow-the-fault" target="_blank" rel="noopener">GitHub repo ↗</a>
     </nav>
@@ -234,6 +235,27 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <section class="section-block" id="charts">
     <div class="sec-tag">Section 04 · Committed study figures (click any figure to enlarge)</div>
     <div class="fig-grid" id="fig-grid"></div>
+  </section>
+
+  <section class="section-block" id="tooling">
+    <div class="sec-tag">Section 05 · Track 05 runner, Future AGI SDK integration, and multi-provider LLM agent</div>
+    <div class="journal-grid">
+      <div class="prose">
+        <h2>Reproducible three-agent verification, tracing, and local or cloud evaluation</h2>
+        <p>
+          The repository ships a one-command Track 05 judge runner (<code>track05_demo.py</code>) that evaluates a good agent, a do-nothing agent, and cheating agents on unseen Easy, Medium, and Hard twin pairs plus matched hold/restore pairs, verifying every attempt with deterministic replay and trace checks.
+        </p>
+        <p>
+          Tracing in <code>alk_local.py</code> uses <code>fi_instrumentation.register</code> in both default offline mode (local <code>spans.jsonl</code> only, zero network calls) and opt-in Future AGI Cloud mode. Evaluation in <code>alk_evals.py</code> runs <code>fi.alk.evals.evaluate</code> offline for strict JSON schema and citation grounding checks, with opt-in cloud faithfulness scoring. For live model tests, <code>llm_agent.py</code> provides a multi-provider <code>AgentWrapper</code> and stdin/stdout actor with an exact-fraction calculator tool, pre-submission math and citation self-checks, and an optional human approval prompt on high-stakes decisions.
+        </p>
+      </div>
+      <aside class="margin-note">
+        <span class="mn-label">Quick commands</span>
+        <code>python track05_demo.py</code><br>
+        <code>python alk_evals.py evidence/direct/example.json</code><br>
+        <code>python server.py</code>
+      </aside>
+    </div>
   </section>
 
   <footer>
