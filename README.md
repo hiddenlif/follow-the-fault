@@ -5,7 +5,7 @@
 
 **Can an agent tell a real temperature difference from a thermometer error?**
 
-[Read the six-page study](media/study.pdf) · [Try the interactive figure](STUDY.html) · [Watch the 2 min 35 s demo](media/demo.mp4) · [Read the captions](media/demo.vtt)
+[Read the six-page study](media/study.pdf) · [Try the interactive figure](STUDY.html) · [Watch the 2 min 35 s demo (YouTube)](https://youtu.be/cmsRYVXz37c) · [Local MP4](media/demo.mp4) · [Read the captions](media/demo.vtt)
 
 A research team is comparing temperatures at two locations. At noon, the thermometer in the plaza reads 0.322 °C higher than the thermometer at Site A.
 
