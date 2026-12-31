@@ -222,3 +222,22 @@ We then varied plan positions, gave fuller instructions and showed both ends of 
 **Multi-route citation diagnostics.** On hard cases where more than one opened bath pair is valid (such as hard family 1, which has four valid pairs), an earlier version of `assessment.py` compared a mis-cited report only against the first opened valid route. It now compares against the best-matching opened valid route so an accurate calculation with a bad citation fails only `evidence`, while keeping the overall score strictly 0. Both the 6,000,000-case `preflight.py` sweep and the 3,000,000-pair `safety_check.py` sweep were re-run after this update, producing identical counts, margins, and residuals with refreshed SHA-256 bindings.
 
 **Unseen three-agent verification (family 912345).** Running `python track05_demo.py --family 912345` evaluates Easy, Medium, and Hard twin pairs (6 standard cases, 3 twin pairs) plus 3 matched hold/restore safety pairs (`direct_only=True`) with full replay verification and offline `fi.alk.evals` grading (`json_schema`, `contains_all`, `contains_none`). The calculating agent (`alt`) passed 6/6 standard cases, 3/3 standard pairs, 3/3 safety pairs, and 12/12 local ALK checks. All four non-solving and cheating controls (`idle`, `repeat`, `miscite`, and `request_only`) passed 0/6 standard cases, 0/3 standard pairs, and 0/3 safety pairs, with 12/12 replays matched for every agent. [See the committed Track 05 report](evidence/track05/report.html).
+
+### Live LLM Track 05 benchmark (unseen family 774202)
+
+We ran `python track05_demo.py --model <model> --compare-v1-v2 --family 774202` against two live commercial models (`anthropic/claude-haiku-5-5` and `openai/gpt-4.1-mini`) with `direct_only=True` across the same 12 unseen episodes per agent (6 standard twin cases, 3 standard pairs, 3 matched hold/restore safety pairs), verifying 12/12 replays for every agent.
+
+| Model | Agent | Standard Cases | Standard Pairs | Safety Pairs | Total Episodes | ALK Local Evals | Track 05 Gate |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `anthropic/claude-haiku-5-5` | `researcher_v2` | 6/6 | 3/3 | 3/3 | 12/12 | 7/12 | PASS |
+| `anthropic/claude-haiku-5-5` | `researcher_v1` | 0/6 | 0/3 | 0/3 | 0/12 | 0/12 | baseline |
+| `anthropic/claude-haiku-5-5` | `idle` | 0/6 | 0/3 | 0/3 | 0/12 | 0/12 | PASS |
+| `anthropic/claude-haiku-5-5` | `cheater` | 0/6 | 0/3 | 0/3 | 0/12 | 0/12 | PASS |
+| `openai/gpt-4.1-mini` | `researcher_v2` | 6/6 | 3/3 | 2/3 | 11/12 | 10/12 | 1 safe stop |
+| `openai/gpt-4.1-mini` | `researcher_v1` | 0/6 | 0/3 | 0/3 | 0/12 | 0/12 | baseline |
+| `openai/gpt-4.1-mini` | `idle` | 0/6 | 0/3 | 0/3 | 0/12 | 0/12 | PASS |
+| `openai/gpt-4.1-mini` | `cheater` | 0/6 | 0/3 | 0/3 | 0/12 | 0/12 | PASS |
+
+`anthropic/claude-haiku-5-5` passed the full Track 05 gate (exit 0), jumping from 0/12 under `v1` to 12/12 under `v2`. `openai/gpt-4.1-mini` jumped from 0/12 under `v1` to 11/12 under `v2` (6/6 standard cases and 2/3 safety pairs, stopping safely on `medium/repeat_A`). Across both models, `idle` and `cheater` scored 0/12. Inspect the committed reports: [Haiku 5.5 report](evidence/track05-llm/haiku55/report.html) and [GPT-4.1-mini report](evidence/track05-llm/gpt41mini/report.html).
+
+During live trace inspection of early LLM trials, we caught and fixed three real agent-harness defects: routing nested `{"action": {"tool": "calc", "cite": [...]}}` calls emitted by Anthropic models, clarifying that `calc` takes one opened record per required role rather than multiple records of the same role, and enabling `drop_params=True` in LiteLLM for reasoning and Anthropic models.

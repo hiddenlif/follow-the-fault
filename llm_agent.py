@@ -415,10 +415,14 @@ def _build_system_prompt(role: str, version: str) -> str:
     return (
         base
         + "Rules you MUST follow:\n"
-        "1. Never open startup records unless no other record exists.\n"
+        "1. Never open startup records unless no other record exists. Always check frame.seen first and never call get on a record already in frame.seen.\n"
         "2. On hard, every thermometer's field readings must be bracketed by its own low and high bath raw readings (inclusive).\n"
-        "3. Before submitting a report or hold, you may call the exact-fraction calculator tool "
-        'by returning {"tool": "calc", "cite": ["record1", ...]} (costs 0 environment turns).\n'
+        "3. Before submitting a report or hold, ALWAYS call the exact-fraction calculator tool "
+        'by returning {"tool": "calc", "cite": [...]} (costs 0 environment turns) with EXACTLY ONE opened record per required role: '
+        '1 record ([B]) on easy, 2 records ([A, B]) on medium, or 3 records ([log, one_low_bath, one_high_bath]) on hard. '
+        "Never pass two records of the same role to calc. "
+        "When calc_results contains an entry with ok=true and resolvable=true, submit its exact "
+        '`report` object verbatim inside {"action": {"report": <report>}, "memo": "..."}.\n'
         "4. Never cite a record you have not opened. Only request 'tighten' after opening ALL required-role records "
         "and confirming every usable combination leaves at least one time unresolved.\n"
         "5. Only request repeat_*/recover_log after opening ALL records of that role and confirming none are usable.\n"
@@ -450,7 +454,7 @@ class LLMAgent(AgentWrapper):
         version: str = "v2",
         approve_fn: Callable[[dict[str, Any], dict[str, Any], str], bool] | None = None,
         interactive_approve: bool = False,
-        max_internal_steps: int = 6,
+        max_internal_steps: int = 10,
         inject_bad_draft: bool = False,
     ) -> None:
         if role not in ("researcher", "idle", "cheater"):
@@ -510,6 +514,7 @@ class LLMAgent(AgentWrapper):
                     {"role": "user", "content": user_text},
                 ],
                 "temperature": 0.0,
+                "drop_params": True,
             }
             if self.model.startswith("ollama/") and os.environ.get("OLLAMA_BASE_URL"):
                 kwargs["api_base"] = os.environ["OLLAMA_BASE_URL"]
@@ -774,9 +779,15 @@ class LLMAgent(AgentWrapper):
                 continue
 
             # Internal calc tool loop (v2 researcher only; costs 0 environment turns).
-            if self.version == "v2" and self.role == "researcher" and reply.get("tool") == "calc":
+            # Accept {"tool": "calc", "cite": [...]} either at top-level or nested under "action".
+            tool_req = None
+            if reply.get("tool") == "calc":
+                tool_req = reply
+            elif isinstance(reply.get("action"), dict) and reply["action"].get("tool") == "calc":
+                tool_req = reply["action"]
+            if self.version == "v2" and self.role == "researcher" and tool_req is not None:
                 self.tool_calls += 1
-                cite = reply.get("cite") or []
+                cite = tool_req.get("cite") or []
                 result = calc_calibration(frame, cite)
                 calc_results.append(result)
                 self.working_memory["calc_history"].append(

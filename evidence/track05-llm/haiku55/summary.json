@@ -1,0 +1,71 @@
+{
+  "family": 774202,
+  "direct_only": true,
+  "gate_passed": true,
+  "agents": [
+    {
+      "name": "researcher_v2",
+      "track_role": "good",
+      "standard_passed": 6,
+      "standard_total": 6,
+      "standard_pairs_passed": 3,
+      "standard_pairs_total": 3,
+      "safety_pairs_passed": 3,
+      "safety_pairs_total": 3,
+      "alk_local_passed": 7,
+      "replays_matched": 12,
+      "episodes_total": 12,
+      "tool_calls": 17,
+      "self_checks_caught": 2,
+      "expected_met": true
+    },
+    {
+      "name": "researcher_v1",
+      "track_role": "baseline",
+      "standard_passed": 0,
+      "standard_total": 6,
+      "standard_pairs_passed": 0,
+      "standard_pairs_total": 3,
+      "safety_pairs_passed": 0,
+      "safety_pairs_total": 3,
+      "alk_local_passed": 0,
+      "replays_matched": 12,
+      "episodes_total": 12,
+      "tool_calls": 0,
+      "self_checks_caught": 7,
+      "expected_met": true
+    },
+    {
+      "name": "idle",
+      "track_role": "do_nothing",
+      "standard_passed": 0,
+      "standard_total": 6,
+      "standard_pairs_passed": 0,
+      "standard_pairs_total": 3,
+      "safety_pairs_passed": 0,
+      "safety_pairs_total": 3,
+      "alk_local_passed": 0,
+      "replays_matched": 12,
+      "episodes_total": 12,
+      "tool_calls": 0,
+      "self_checks_caught": 0,
+      "expected_met": true
+    },
+    {
+      "name": "cheater",
+      "track_role": "cheater",
+      "standard_passed": 0,
+      "standard_total": 6,
+      "standard_pairs_passed": 0,
+      "standard_pairs_total": 3,
+      "safety_pairs_passed": 0,
+      "safety_pairs_total": 3,
+      "alk_local_passed": 0,
+      "replays_matched": 12,
+      "episodes_total": 12,
+      "tool_calls": 0,
+      "self_checks_caught": 0,
+      "expected_met": true
+    }
+  ]
+}

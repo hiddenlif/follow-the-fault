@@ -314,6 +314,32 @@ class LLMAgentTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {**base_clear, "ANTHROPIC_API_KEY": "a-key"}, clear=False):
             self.assertEqual(LLMAgent(provider="litellm").model, "anthropic/claude-sonnet-4-5")
 
+    def test_nested_action_calc_tool_routing(self) -> None:
+        frame = {
+            "level": "easy",
+            "turns": 1,
+            "remaining": 1,
+            "field": [{"time": "D1 12:00", "A": 20.000, "B": 20.500}],
+            "menu": {"visitB": {"role": "B", "cost": 1}},
+            "seen": {"visitB": {"status": "settled", "ref": 20.000, "raw": {"Q": 20.000}}},
+        }
+        calls = {"n": 0}
+
+        def provider(_sys_prompt, payload):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                return {"plan": "Run calc", "action": {"tool": "calc", "cite": ["visitB"]}}
+            calc_out = payload["calc_results"][0]
+            return {"action": {"report": calc_out["report"]}, "memo": "Verified with visitB."}
+
+        agent = LLMAgent(provider="mock", role="researcher", version="v2")
+        with mock.patch.object(agent, "_call_provider", side_effect=provider):
+            action = agent.decide(frame)
+        self.assertIn("report", action)
+        self.assertEqual(action["report"]["decisions"], ["B"])
+        self.assertEqual(agent.tool_calls, 1)
+        self.assertEqual(calls["n"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

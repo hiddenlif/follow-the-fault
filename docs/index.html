@@ -235,12 +235,16 @@
         <p>
           Tracing in <code>alk_local.py</code> uses <code>fi_instrumentation.register</code> in both default offline mode (local <code>spans.jsonl</code> only, zero network calls) and opt-in Future AGI Cloud mode. Evaluation in <code>alk_evals.py</code> runs <code>fi.alk.evals.evaluate</code> offline for strict JSON schema and citation grounding checks, with opt-in cloud faithfulness scoring. For live model tests, <code>llm_agent.py</code> provides a multi-provider <code>AgentWrapper</code> and stdin/stdout actor with an exact-fraction calculator tool, pre-submission math and citation self-checks, and an optional human approval prompt on high-stakes decisions.
         </p>
+        <p>
+          In live LLM Track 05 runs on unseen family 774202 (<code>direct_only=True</code>, 12/12 replays matched per agent), <code>anthropic/claude-haiku-5-5</code> jumped from 0/6 std and 0/3 safety under baseline <code>v1</code> to 6/6 std and 3/3 safety under <code>v2</code> (passing the full Track 05 gate), and <code>openai/gpt-4.1-mini</code> jumped from 0/6 std and 0/3 safety under <code>v1</code> to 6/6 std and 2/3 safety under <code>v2</code>, while <code>idle</code> and <code>cheater</code> scored 0/12 across both models.
+        </p>
       </div>
       <aside class="margin-note">
-        <span class="mn-label">Track 05 verification (family 912345)</span>
-        Good agent (<code>alt</code>): 6/6 standard cases, 3/3 safety pairs.<br>
-        Do-nothing &amp; 3 cheaters: 0/6 standard cases, 0/3 safety pairs.<br>
-        <a href="https://github.com/hiddenlif/follow-the-fault/blob/main/evidence/track05/report.html" target="_blank" rel="noopener">evidence/track05/report.html ↗</a>
+        <span class="mn-label">Track 05 verification</span>
+        Deterministic (family 912345): <code>alt</code> 6/6 std, 3/3 safety; all 4 controls 0/6 &amp; 0/3.<br>
+        <a href="https://github.com/hiddenlif/follow-the-fault/blob/main/evidence/track05/report.html" target="_blank" rel="noopener">Deterministic report ↗</a><br>
+        <a href="https://github.com/hiddenlif/follow-the-fault/blob/main/evidence/track05-llm/haiku55/report.html" target="_blank" rel="noopener">Haiku 5.5 live report ↗</a><br>
+        <a href="https://github.com/hiddenlif/follow-the-fault/blob/main/evidence/track05-llm/gpt41mini/report.html" target="_blank" rel="noopener">GPT-4.1-mini live report ↗</a>
       </aside>
     </div>
   </section>

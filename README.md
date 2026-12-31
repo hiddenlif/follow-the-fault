@@ -5,7 +5,7 @@
 
 **Can an agent tell a real temperature difference from a thermometer error?**
 
-[Read the six-page study](media/study.pdf) · [Try the interactive figure](STUDY.html) · [Watch the 2 min 57 s demo](media/demo.mp4) · [Read the captions](media/demo.vtt)
+[Read the six-page study](media/study.pdf) · [Try the interactive figure](STUDY.html) · [Watch the 2 min 35 s demo](media/demo.mp4) · [Read the captions](media/demo.vtt)
 
 A research team is comparing temperatures at two locations. At noon, the thermometer in the plaza reads 0.322 °C higher than the thermometer at Site A.
 
@@ -147,6 +147,17 @@ agent-learn doctor
 * `alk_local.py` calls `fi_instrumentation.register` in both offline mode (local `spans.jsonl` exporter only, zero network calls) and opt-in cloud mode (exports to Future AGI Cloud when `FI_API_KEY` and `FI_SECRET_KEY` are set, while still writing local `spans.jsonl`).
 * `alk_evals.py` grades completed episodes with `fi.alk.evals.evaluate` (`json_schema`, `contains_all`, and `contains_none` offline via `engine="local"`, plus opt-in `"faithfulness"` when Future AGI keys are configured or `--cloud` is passed).
 * `agent-learn doctor` verifies the installed Future AGI `agent-learning-kit` distribution and CLI configuration.
+
+#### Live LLM Track 05 benchmark (unseen family 774202)
+
+Both models below ran via `python track05_demo.py --model <model> --compare-v1-v2 --family 774202` with `direct_only=True` and 12/12 replays verified per agent:
+
+| Model | `v1` baseline | `v2` improved | `idle` | `cheater` | Report |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `anthropic/claude-haiku-5-5` | 0/12 | **12/12** (6/6 std, 3/3 safety; gate PASSED) | 0/12 | 0/12 | [Haiku 5.5 report](evidence/track05-llm/haiku55/report.html) |
+| `openai/gpt-4.1-mini` | 0/12 | **11/12** (6/6 std, 2/3 safety) | 0/12 | 0/12 | [GPT-4.1-mini report](evidence/track05-llm/gpt41mini/report.html) |
+
+Trace inspection of early live trials also surfaced three real agent-harness fixes: accepting nested `{"action": {"tool": "calc", ...}}` tool calls, specifying one opened record per required role for `calc`, and setting `drop_params=True` for reasoning and Anthropic models.
 
 ## Verify the results
 

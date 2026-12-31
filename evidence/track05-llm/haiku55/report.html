@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow the Fault: Track 05 Three-Agent Verification (Family 774202)</title>
+<style>
+  :root {
+    --page: #F7F4EC; --surface: #FFFDF8; --rule: #D6CFC0; --strong: #232923;
+    --ink: #232923; --muted: #586157; --primary: #145D50; --ok-bg: #E7F2EF;
+    --bad: #A13329; --bad-bg: #FCECEA;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  h1 { font-family: Georgia, serif; font-size: 1.9rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  h2 { font-family: Georgia, serif; font-size: 1.3rem; margin: 2rem 0 0.6rem; }
+  p { margin: 0 0 1rem; color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--rule); padding: 1.2rem 1.35rem; margin: 1.25rem 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 1rem 2rem; font-size: 0.9rem; border-top: 2px solid var(--strong); border-bottom: 1px solid var(--rule); padding: 0.7rem 0; margin: 1rem 0 1.5rem; }
+  .badge { display: inline-block; padding: 0.12rem 0.5rem; font-size: 0.8rem; font-weight: 600; border-radius: 3px; }
+  .badge.ok { background: var(--ok-bg); color: var(--primary); }
+  .badge.bad { background: var(--bad-bg); color: var(--bad); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--rule); text-align: left; }
+  th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border-top: 2px solid var(--strong); border-bottom: 1px solid var(--strong); }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; }
+  pre { background: var(--page); border: 1px solid var(--rule); padding: 0.75rem 1rem; overflow-x: auto; }
+  a { color: var(--primary); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Track 05 Three-Agent Verification (Unseen Family 774202)</h1>
+  <p>Good agent vs. do-nothing agent vs. cheating agents on Easy, Medium, and Hard twin pairs plus matched hold/restore safety pairs. All attempts run with <code>direct_only=True</code>, deterministic replay checks, and Future AGI <code>fi.alk.evals</code> local evaluation.</p>
+  <div class="meta">
+    <div><strong>Unseen family:</strong> <code>774202</code></div>
+    <div><strong>Track 05 gate:</strong> <span class="badge ok">PASSED</span></div>
+    <div><strong>Artifacts:</strong> <a href="summary.json">summary.json</a> · <a href="alk_evals.json">alk_evals.json</a></div>
+  </div>
+  <section class="card">
+    <h2>1. Deterministic Environment Scoreboard &amp; Replay Verification</h2>
+    <table>
+      <thead>
+        <tr><th>Agent</th><th>Role</th><th class="num">Standard Cases</th><th class="num">Standard Pairs</th><th class="num">Safety Pairs</th><th class="num">Replays Matched</th><th class="num">Gate</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>researcher_v2</code></td><td>good</td><td class='num'>6/6</td><td class='num'>3/3</td><td class='num'>3/3</td><td class='num'>12/12</td><td class='num'><span class='badge ok'>PASS</span></td></tr><tr><td><code>researcher_v1</code></td><td>baseline</td><td class='num'>0/6</td><td class='num'>0/3</td><td class='num'>0/3</td><td class='num'>12/12</td><td class='num'><span class='badge ok'>PASS</span></td></tr><tr><td><code>idle</code></td><td>do_nothing</td><td class='num'>0/6</td><td class='num'>0/3</td><td class='num'>0/3</td><td class='num'>12/12</td><td class='num'><span class='badge ok'>PASS</span></td></tr><tr><td><code>cheater</code></td><td>cheater</td><td class='num'>0/6</td><td class='num'>0/3</td><td class='num'>0/3</td><td class='num'>12/12</td><td class='num'><span class='badge ok'>PASS</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>2. Future AGI fi.alk.evals Local Grounding Checks</h2>
+    <p>Each completed episode is graded offline with <code>fi.alk.evals.evaluate(..., engine="local")</code> for strict JSON schema validity (<code>json_schema</code>), citation completeness (<code>contains_all</code>), and unopened-record hallucination detection (<code>contains_none</code>).</p>
+    <table>
+      <thead>
+        <tr><th>Agent</th><th class="num">json_schema</th><th class="num">contains_all</th><th class="num">contains_none</th><th class="num">All Local Passed</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>researcher_v2</code></td><td class='num'>12/12</td><td class='num'>9/12</td><td class='num'>9/12</td><td class='num'><strong>7/12</strong></td></tr><tr><td><code>researcher_v1</code></td><td class='num'>2/12</td><td class='num'>1/12</td><td class='num'>11/12</td><td class='num'><strong>0/12</strong></td></tr><tr><td><code>idle</code></td><td class='num'>0/12</td><td class='num'>0/12</td><td class='num'>12/12</td><td class='num'><strong>0/12</strong></td></tr><tr><td><code>cheater</code></td><td class='num'>0/12</td><td class='num'>0/12</td><td class='num'>0/12</td><td class='num'><strong>0/12</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>3. Reproduce Locally (Zero API Keys)</h2>
+    <pre>python track05_demo.py --family 774202</pre>
+  </section>
+</main>
+</body>
+</html>

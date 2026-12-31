@@ -217,6 +217,11 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(r_headers.get("content-type"), "text/html; charset=utf-8")
         self.assertIn(b"Track 05 Three-Agent Verification", r_body)
 
+        l_status, l_headers, l_body = self._request("GET", "/evidence/track05-llm/haiku55/report.html")
+        self.assertEqual(l_status, 200)
+        self.assertEqual(l_headers.get("content-type"), "text/html; charset=utf-8")
+        self.assertIn(b"Track 05 Three-Agent Verification", l_body)
+
 
 if __name__ == "__main__":
     unittest.main()

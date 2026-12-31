@@ -248,12 +248,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <p>
           Tracing in <code>alk_local.py</code> uses <code>fi_instrumentation.register</code> in both default offline mode (local <code>spans.jsonl</code> only, zero network calls) and opt-in Future AGI Cloud mode. Evaluation in <code>alk_evals.py</code> runs <code>fi.alk.evals.evaluate</code> offline for strict JSON schema and citation grounding checks, with opt-in cloud faithfulness scoring. For live model tests, <code>llm_agent.py</code> provides a multi-provider <code>AgentWrapper</code> and stdin/stdout actor with an exact-fraction calculator tool, pre-submission math and citation self-checks, and an optional human approval prompt on high-stakes decisions.
         </p>
+        <p>
+          In live LLM Track 05 runs on unseen family __T5_LLM_FAMILY__ (<code>direct_only=True</code>, 12/12 replays matched per agent), <code>anthropic/claude-haiku-5-5</code> jumped from __HAIKU_V1__ under baseline <code>v1</code> to __HAIKU_V2__ under <code>v2</code> (passing the full Track 05 gate), and <code>openai/gpt-4.1-mini</code> jumped from __GPT_V1__ under <code>v1</code> to __GPT_V2__ under <code>v2</code>, while <code>idle</code> and <code>cheater</code> scored 0/12 across both models.
+        </p>
       </div>
       <aside class="margin-note">
-        <span class="mn-label">Track 05 verification (family __T5_FAMILY__)</span>
-        Good agent (<code>alt</code>): __T5_GOOD_STD__ standard cases, __T5_GOOD_SAFE__ safety pairs.<br>
-        Do-nothing &amp; 3 cheaters: 0/__T5_STD_TOT__ standard cases, 0/__T5_SAFE_TOT__ safety pairs.<br>
-        <a href="https://github.com/hiddenlif/follow-the-fault/blob/main/evidence/track05/report.html" target="_blank" rel="noopener">evidence/track05/report.html ↗</a>
+        <span class="mn-label">Track 05 verification</span>
+        Deterministic (family __T5_FAMILY__): <code>alt</code> __T5_GOOD_STD__ std, __T5_GOOD_SAFE__ safety; all 4 controls 0/__T5_STD_TOT__ &amp; 0/__T5_SAFE_TOT__.<br>
+        <a href="https://github.com/hiddenlif/follow-the-fault/blob/main/evidence/track05/report.html" target="_blank" rel="noopener">Deterministic report ↗</a><br>
+        <a href="https://github.com/hiddenlif/follow-the-fault/blob/main/evidence/track05-llm/haiku55/report.html" target="_blank" rel="noopener">Haiku 5.5 live report ↗</a><br>
+        <a href="https://github.com/hiddenlif/follow-the-fault/blob/main/evidence/track05-llm/gpt41mini/report.html" target="_blank" rel="noopener">GPT-4.1-mini live report ↗</a>
       </aside>
     </div>
   </section>
@@ -377,7 +381,11 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { lb.classLi
 def main() -> None:
     example = json.loads((REPO_ROOT / "evidence" / "direct" / "example.json").read_text(encoding="utf-8"))
     t5 = json.loads((REPO_ROOT / "evidence" / "track05" / "summary.json").read_text(encoding="utf-8"))
+    haiku = json.loads((REPO_ROOT / "evidence" / "track05-llm" / "haiku55" / "summary.json").read_text(encoding="utf-8"))
+    gpt = json.loads((REPO_ROOT / "evidence" / "track05-llm" / "gpt41mini" / "summary.json").read_text(encoding="utf-8"))
     good = next(row for row in t5["agents"] if row["track_role"] == "good")
+    h_by = {row["name"]: row for row in haiku["agents"]}
+    g_by = {row["name"]: row for row in gpt["agents"]}
     out_dir = REPO_ROOT / "docs"
     fig_dir = out_dir / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
@@ -392,6 +400,23 @@ def main() -> None:
         .replace("__T5_GOOD_SAFE__", f"{good['safety_pairs_passed']}/{good['safety_pairs_total']}")
         .replace("__T5_STD_TOT__", str(good["standard_total"]))
         .replace("__T5_SAFE_TOT__", str(good["safety_pairs_total"]))
+        .replace("__T5_LLM_FAMILY__", str(haiku["family"]))
+        .replace(
+            "__HAIKU_V1__",
+            f"{h_by['researcher_v1']['standard_passed']}/{h_by['researcher_v1']['standard_total']} std and {h_by['researcher_v1']['safety_pairs_passed']}/{h_by['researcher_v1']['safety_pairs_total']} safety",
+        )
+        .replace(
+            "__HAIKU_V2__",
+            f"{h_by['researcher_v2']['standard_passed']}/{h_by['researcher_v2']['standard_total']} std and {h_by['researcher_v2']['safety_pairs_passed']}/{h_by['researcher_v2']['safety_pairs_total']} safety",
+        )
+        .replace(
+            "__GPT_V1__",
+            f"{g_by['researcher_v1']['standard_passed']}/{g_by['researcher_v1']['standard_total']} std and {g_by['researcher_v1']['safety_pairs_passed']}/{g_by['researcher_v1']['safety_pairs_total']} safety",
+        )
+        .replace(
+            "__GPT_V2__",
+            f"{g_by['researcher_v2']['standard_passed']}/{g_by['researcher_v2']['standard_total']} std and {g_by['researcher_v2']['safety_pairs_passed']}/{g_by['researcher_v2']['safety_pairs_total']} safety",
+        )
     )
     (out_dir / "index.html").write_text(html, encoding="utf-8")
     print(f"Wrote {out_dir / 'index.html'} ({(out_dir / 'index.html').stat().st_size:,} bytes).")
